@@ -1,59 +1,9 @@
-"""Direct upper-board attachment, using the approved wooden reducing linkage."""
+"""Direct upper-board attachment with the approved, leather-safe linkage."""
 import math
-from functools import lru_cache
-from graphics.review.large_bellows import circle_joint
-
+from graphics.models.parts.large_bellows_motion import (
+    TOP_ROCKER, TOP_OUTPUT, rotate, upper_pin, top_drive, lift_length, top_state, lower_angle,
+)
 TOP_CRANK = (24, 24)
-TOP_ROCKER = (16.8, 30)
-TOP_OUTPUT = 3.0
-
-
-def rotate(vector, degrees):
-    a = math.radians(degrees)
-    return (vector[0] * math.cos(a) - vector[1] * math.sin(a),
-            vector[0] * math.sin(a) + vector[1] * math.cos(a))
-
-
-def upper_pin(fill):
-    # Native fold hinges and a clevis 1.5 units above the upper oak board.
-    vectors = (rotate((0, .4), 1.5 * fill), rotate((0, .6), 9.5 * fill),
-               rotate((14.8095, 2.5), 11.5 * fill))
-    return tuple((4, 10.8)[i] + sum(v[i] for v in vectors) for i in range(2))
-
-
-def top_drive(phase):
-    a = math.radians(phase)
-    journal = (24 + 3 * math.sin(a), 24 + 3 * math.cos(a))
-    pin, angle = circle_joint(TOP_ROCKER, (7.2, 0), journal, 7)
-    output = tuple(TOP_ROCKER[i] + TOP_OUTPUT / 7.2 * (pin[i] - TOP_ROCKER[i]) for i in range(2))
-    return journal, pin, output, angle
-
-
-@lru_cache(maxsize=1)
-def lift_length():
-    ranges = [sorted(math.dist(top_drive(p)[2], upper_pin(f)) for f in (0, 1)) for p in range(360)]
-    low, high = max(r[0] for r in ranges), min(r[1] for r in ranges)
-    if low >= high:
-        raise ValueError(f'Upper link cannot close: {low} >= {high}')
-    return (low + high) / 2
-
-
-def top_state(phase):
-    journal, input_pin, output_pin, angle = top_drive(phase)
-    low, high = 0., 1.
-    for _ in range(45):
-        middle = (low + high) / 2
-        if math.dist(output_pin, upper_pin(middle)) > lift_length():
-            low = middle
-        else:
-            high = middle
-    fill = (low + high) / 2
-    return journal, input_pin, output_pin, upper_pin(fill), angle, fill
-
-
-def lower_angle(fill):
-    """Passive lower board: suction lifts it; the return stroke admits fresh air."""
-    return -12 + 8 * fill
 
 
 def attachment_scene(document, *, top, both=False):

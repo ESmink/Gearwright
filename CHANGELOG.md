@@ -4,6 +4,8 @@ All notable changes are documented here. Each entry that changes persisted data 
 
 ## 0.1.0 - unreleased
 
+- Refined Automatic Bellow with approved A's broader iron draw straps, forked board shoes and separated frame-fitting surfaces. Moved the lower attachment clear of the native ribs. Reduced the proposed upper stroke to about 11 degrees so the three leather folds remain overlapped, including before animation frame 50; the lower chamber uses more of its existing travel. Client motion and server pumping share the revised dimensions, with released air output per turn preserved. Added native leather-gap, attachment, surface and airflow regressions. Asset codes and bellow schema 1 are unchanged.
+
 - Smoothed the Bronze Irrigator's water recording, which had near-silent gaps several times per second. It now carries continuous overlapping water detail with quieter pours spaced 7–14 seconds apart. Kept the accepted sprinkler sound and five-block irrigation fade. Added decoded continuity and runtime voice-lifecycle regressions; updated the sound rules, handbook and Wiki. No simulation or saved-state changes.
 
 - Moved pipe creaks to five seconds above 500 kPa, with a gentle 500–2000 kPa intensity ramp, quieter playback and 20–90 second spacing. Replaced sprinkler and irrigator bubble tones with filtered compositions of installed game watering/pouring recordings while retaining their five-block fade. Replaced ringing transmission contacts with short dry seating sounds, reduced bearing noise and rate-limited engagement cues. Updated source attribution, sound rules, handbook and Wiki. No saved fields or simulation rules changed.

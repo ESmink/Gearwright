@@ -17,9 +17,12 @@ internal readonly record struct BellowsPose(BellowsPoint Journal, BellowsPoint I
 /// <summary>Constant-length links; angles are radians and distances are model units.</summary>
 internal static class LargeBellowsMotion
 {
-    public const double TopLinkLength = 14.700298516216503;
-    public static readonly double AirScale = .2 / (Math.Sin(11.816307918486983 * Math.PI / 180) -
-        Math.Sin(4.005752574621118 * Math.PI / 180));
+    public const double TopLinkLength = 14.76301359801845;
+    public const double BottomLinkLength = 6.1711771479613216;
+    // Calibrated against the released air per turn; visible leverage changes
+    // must not change accumulator balance or reinterpret stored air.
+    public const double TopAirScale = 1.343087501460632;
+    public const double BottomAirScale = 1.2263196351826966;
     public static BellowsPoint Rotate(BellowsPoint p, double angle) =>
         new(p.X * Math.Cos(angle) - p.Y * Math.Sin(angle), p.X * Math.Sin(angle) + p.Y * Math.Cos(angle));
 
@@ -45,10 +48,10 @@ internal static class LargeBellowsMotion
         BellowsPoint journal = new(24 + 3 * Math.Sin(phase), -8 + shift + 3 * Math.Cos(phase));
         BellowsPoint rocker = new(16.8, -2 + shift);
         var input = Joint(rocker, new(7.2, 0), journal, 7);
-        BellowsPoint output = rocker + (input.Point - rocker) * (top ? 3.0 / 7.2 : .6);
+        BellowsPoint output = rocker + (input.Point - rocker) * ((top ? 3.3 : 3.8) / 7.2);
         if (!top)
         {
-            var plate = Joint(new(3.9095, 8.9055), new(20.9, -2), output, 6.6);
+            var plate = Joint(new(3.9095, 8.9055), new(18, -2.3), output, BottomLinkLength);
             return new(journal, input.Point, output, plate.Point, input.Angle, plate.Angle, 0);
         }
         double low = 0, high = 1;
@@ -62,7 +65,7 @@ internal static class LargeBellowsMotion
         // Suction into the lifted upper chamber draws the lower board upward.
         // As the top returns, the lower board drops and its inlet opens to refill.
         // This passive follower adds no second mechanical connection or air stroke.
-        double bottomAngle = (-12 + 8 * fill) * GameMath.DEG2RAD;
+        double bottomAngle = (-12 + 10.5 * fill) * GameMath.DEG2RAD;
         return new(journal, input.Point, output, UpperPin(fill), input.Angle, bottomAngle, fill);
     }
 
@@ -87,7 +90,7 @@ internal static class LargeBellowsMotion
         for (int i = 1; i <= steps; i++)
         {
             double next = Volume(from + travel * i / steps, top);
-            air += Math.Max(0, previous - next) * AirScale;
+            air += Math.Max(0, previous - next) * (top ? TopAirScale : BottomAirScale);
             previous = next;
         }
         return air;

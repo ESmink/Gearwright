@@ -244,21 +244,26 @@ internal static class LargeBellowsFixture
                 minBottom = Math.Min(minBottom, p.BottomAngle); maxBottom = Math.Max(maxBottom, p.BottomAngle);
                 bool intake = LargeBellowsMotion.IsTakingInAir(phase, sign * Math.PI / 180, top);
                 breathing &= intake == (next.BottomAngle < p.BottomAngle) && !LargeBellowsMotion.IsTakingInAir(phase, 0, top);
-                if (top) breathing &= intake == (next.UpperFill < p.UpperFill);
+                if (top) breathing &= intake == (next.UpperFill < p.UpperFill) && p.UpperFill >= 0 && p.UpperFill < .98;
                 closed &= Math.Abs((p.Input - p.Journal).Length - 7) < 1e-7 &&
-                    Math.Abs((p.Output - p.Plate).Length - (top ? LargeBellowsMotion.TopLinkLength : 6.6)) < 1e-6;
+                    Math.Abs((p.Output - p.Plate).Length - (top ? LargeBellowsMotion.TopLinkLength : LargeBellowsMotion.BottomLinkLength)) < 1e-6;
                 total += LargeBellowsMotion.PumpedAir(phase, phase + sign * Math.PI / 180, top);
                 if (!top)
                 {
                     var hinge = new ShapeElement { From = new[] { 3.9095, 7.9055, 1.0 },
                         RotationOrigin = new[] { 3.9095, 8.9055, 1.0 }, RotationZ = -12 };
                     float[] actual = Mat4f.MulWithVec4(LargeBellowsRenderer.ElementTransform(hinge, p.BottomAngle + 12 * GameMath.DEG2RAD).Values,
-                        new[] { 20.9f / 16, -1f / 16, 7f / 16, 1 });
+                        new[] { 18f / 16, -1.3f / 16, 7f / 16, 1 });
                     closed &= Math.Abs(actual[0] - p.Plate.X / 16) < 1e-6 && Math.Abs(actual[1] - p.Plate.Y / 16) < 1e-6 && Math.Abs(actual[2] - .5) < 1e-6;
                 }
             }
             check(closed, "Bellows " + (top ? "upper" : "lower") + " joints close over a full revolution in direction " + sign);
             check(total > .19 && total < .3, "One bellows revolution supplies a bounded stroke in either direction");
+            double releasedScale = .2 / (Math.Sin(11.816307918486983 * Math.PI / 180) - Math.Sin(4.005752574621118 * Math.PI / 180));
+            double releasedAir = top ? releasedScale * (Math.Sin(11.5 * .930048264348315 * Math.PI / 180) -
+                Math.Sin(11.5 * .06413438145979455 * Math.PI / 180)) : .2;
+            check(Math.Abs(total - releasedAir) < .00001,
+                "Reinforced bellows fittings preserve released air delivery per revolution");
             check(breathing && maxBottom - minBottom > 6 * GameMath.DEG2RAD,
                 "The lower chamber breathes and opens its inlet on expansion in either mounting and rotation direction");
         }

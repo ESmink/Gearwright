@@ -1,11 +1,12 @@
-"""Approved A linkage and the authorized direct upper-board mounting adjustment.
+"""Approved A forged draw links, forked shoes and separated mounting surfaces.
 
 Only Gearwright attachment geometry is emitted. The body stays a game asset.
 """
 from dataclasses import replace
 from gearwright_graphics.model import ModelPackage, Vec3
 from graphics.review.large_bellows import candidate_shape
-from graphics.review.large_bellows_top import TOP_ROCKER, TOP_OUTPUT, lift_length
+from graphics.models.parts.large_bellows_motion import TOP_ROCKER, TOP_OUTPUT, LOWER_OUTPUT
+from graphics.models.parts.large_bellows_fittings import repair_joints, draw_links
 from graphics.models.parts.large_bellows_frame import upper_frame
 
 DYNAMIC = {'gw-bellows-rod', 'gw-bellows-rocker', 'gw-bellows-plate-pin',
@@ -21,10 +22,11 @@ def mechanism(top=False):
     shape.animations = []
     shape._refs = {n: ref for n, ref in shape._refs.items() if n.startswith('gw-bellows-')}
     for i, element in enumerate(shape.elements):
-        if top and (element.name.startswith('gw-bellows-rocker-pin-output') or
+        if (element.name.startswith('gw-bellows-rocker-pin-output') or
                     element.name.startswith('gw-bellows-rocker-strap-') and element.name.endswith('-output')):
-            element = replace(element, from_=replace(element.from_, x=element.from_.x + TOP_OUTPUT - 4.32),
-                              to=replace(element.to, x=element.to.x + TOP_OUTPUT - 4.32))
+            output = TOP_OUTPUT if top else LOWER_OUTPUT
+            element = replace(element, from_=replace(element.from_, x=element.from_.x + output - 4.32),
+                              to=replace(element.to, x=element.to.x + output - 4.32))
             shape.elements[i] = element
         if element.name in DYNAMIC:
             position = (*((TOP_ROCKER if top else (16.8, -2)) if element.name == 'gw-bellows-rocker' else (0, 0)),
@@ -34,22 +36,15 @@ def mechanism(top=False):
                 position = (0, 0, 3.2 if element.name.endswith('front') else 12.8)
             shape.elements[i] = replace(element, from_=Vec3.of(position), to=Vec3.of(position),
                 rotation_origin=Vec3.of(position), rotation=Vec3(0, 0, 0))
-        elif top and element.name.startswith('gw-bellows-lift-'):
-            delta = (lift_length() - 6.6) / 2
-            low = element.from_.y + (-delta if element.from_.y < 0 else delta)
-            high = element.to.y + (-delta if element.to.y < 0 else delta)
-            shape.elements[i] = replace(element, from_=replace(element.from_, y=low), to=replace(element.to, y=high))
-        elif top and element.name.startswith('gw-bellows-clevis-'):
-            dz = -2 if element.name.endswith('front') else 2
-            shape.elements[i] = replace(element, from_=replace(element.from_, y=-1.55, z=element.from_.z + dz),
-                                       to=replace(element.to, y=.55, z=element.to.z + dz))
-        elif top and element.name.startswith(('gw-bellows-pin', 'gw-bellows-rocker-pin-output')):
+        elif top and element.name.startswith('gw-bellows-rocker-pin-output'):
             shape.elements[i] = replace(element, from_=replace(element.from_, z=-5.5), to=replace(element.to, z=5.5))
         elif top and element.name.startswith('gw-bellows-rocker-pin-fulcrum'):
             shape.elements[i] = replace(element, from_=replace(element.from_, z=-7.5), to=replace(element.to, z=7.5))
     if top:
         shape.elements = [e for e in shape.elements if not e.name.startswith('gw-bellows-fulcrum-hanger-')]
         upper_frame(shape)
+    repair_joints(shape)
+    draw_links(shape, top=top)
     return shape
 
 
