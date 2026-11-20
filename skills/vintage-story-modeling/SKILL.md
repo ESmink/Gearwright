@@ -7,6 +7,8 @@ description: Author, animate, review, migrate, and validate Vintage Story cuboid
 
 Use Gearwright's deterministic Python pipeline and keep the maintainer in the loop. Treat approval as a hard boundary between review candidates and runtime assets.
 
+For a requested Sol design tournament, read [references/tournament.md](references/tournament.md). This is an alternative exploration mode; ordinary model work keeps the workflow below.
+
 ## Non-negotiable rules
 
 - Read `AGENTS.md` and `graphics/README.md` before editing.
@@ -85,6 +87,8 @@ python -m unittest discover tests/graphics
 Then run `tools/Test-Project.ps1 -RequireBuild`, `tools/Install-Mod.ps1`, and `git diff --check`. Inspect tracked and staged files, confirm generated output is ignored, and ensure no local paths, usernames, DLLs, archives, caches, or unrelated binaries entered the change.
 
 ## Review checks
+
+- Model the complete working mechanism from power input through transmission to the useful action, including parts under covers. Provide a cutaway or uncovered review state; an enclosed housing does not replace missing internals. Verify actual contact, support, gear ratios and animation phases. In tournament mode this is a separate double-weight score and an incomplete drive blocks selection.
 
 - Compare front, back, both sides, top, and an oblique view.
 - Check which surface is in front at every overlap; inspect transparent and cutout parts separately.

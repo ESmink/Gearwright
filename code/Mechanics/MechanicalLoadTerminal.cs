@@ -4,14 +4,16 @@ using Vintagestory.GameContent.Mechanics;
 
 namespace Gearwright.Mechanics;
 
-/// <summary>A zero-loss endpoint which belongs to one side's Vanilla network.</summary>
-internal sealed class ClutchTerminal : IMechanicalPowerNode
+/// <summary>A passive endpoint attached to one live shaft network.</summary>
+internal sealed class MechanicalLoadTerminal : IMechanicalPowerNode
 {
     private readonly BlockEntity owner;
+    private readonly float shaftResistance;
 
-    public ClutchTerminal(BlockEntity owner)
+    public MechanicalLoadTerminal(BlockEntity owner, float shaftResistance = 0)
     {
         this.owner = owner;
+        this.shaftResistance = shaftResistance;
     }
 
     public MechanicalNetwork? Network { get; private set; }
@@ -22,13 +24,14 @@ internal sealed class ClutchTerminal : IMechanicalPowerNode
 
     public float GetTorque(long tick, float speed, out float resistance)
     {
-        resistance = 0;
+        resistance = shaftResistance;
         return 0;
     }
 
     public bool Attach(MechanicalNetwork desired)
     {
-        if (ReferenceEquals(Network, desired) && desired.Valid) return true;
+        if (ReferenceEquals(Network, desired) && desired.Valid &&
+            desired.nodes.TryGetValue(GetPosition(), out var attached) && ReferenceEquals(attached, this)) return true;
         LeaveNetwork();
         if (!desired.Valid) return false;
 

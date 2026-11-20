@@ -11,9 +11,12 @@ are optional diagnostics.
 | Informational | 5 blocks | Restrained volume, distinct textures, softened transients, and enough duration to represent the whole visible mechanism. Follow actual motion and pause when it stalls. Examples: pressure creaks and Sender or Receiver work. |
 | Warning | 20 blocks | Normal volume, with a somewhat sharper attack. A future pipe burst belongs here; this rule does not add pressure damage. |
 
-Use original synthesized audio or inspected installed vanilla samples. Do not
-use the existing Pixabay recordings or sample them for new assets. Preserve
-their public asset codes, files, and attribution until removal is authorized.
+Use original synthesis or sounds from the installed Vintage Story game. You
+may trim, layer, filter, pitch-shift, time-stretch, or reshape a game sample's
+envelope to match a machine's materials, motion and timing. For example, the
+irrigation sounds use filtered excerpts of the game's watering and pouring
+recordings. Keep the existing Pixabay recordings out of new sound work and
+preserve their public asset codes, files, and attribution until removal is authorized.
 
 Keep range and playback defaults in `code/Audio/MachineSoundPolicy.cs` aligned
 with this table. Long loops need actual varied content; changing pitch or volume
@@ -22,7 +25,69 @@ range boundary and stop when the player moves outside it. Release audio on
 unload and removal. Play informational cues only for authoritative work that
 actually proceeds, and rate-limit pressure creaks.
 
-## Accepted feedback
+## Cartography Table
+
+The approved D mechanism uses finite original material contacts, with no idle
+hum or continuous loop. Arm teeth have short iron/brass seating and softer
+wood/leather bearing detail; the helical cam has a lower, damped loaded contact.
+Clutch handoffs are small dry seats. The stamp is a rounded paper/wood thump
+with a short settling tail, allowed to finish across the following clutch.
+Four independently synthesized variants per action avoid identical repeated
+contacts without changing pitch or animation timing.
+
+`CartographyTableSoundController` follows the same authoritative frame and
+waypoint plan as the rig. Angular contact spacing follows its eased arm/cam
+motion; the paper strike occurs only at the end of forward stamp descent.
+Reverse withdrawal emits reversed-motion contacts without a new paper strike.
+New or late work establishes a baseline; skipped frames, distant work and
+returning into range never enqueue past contacts. Stalled or parked work,
+session reset, unload and replacement release voices and decoded clips.
+
+The table uses the informational gain of 0.34 and a single five-block fade,
+with the source at the facing-transformed desk centre. There are at most two
+voices per table and eight loaded table sound banks per client. These short
+recordings represent individual contacts, not constant machinery beds.
+
+Rebuild only these assets with
+`python tools/audio/cartography_sound_assets.py --build`;
+use `--verify` to verify their manifest and decoded waveforms. This
+generator does not rewrite the accepted existing machine recordings.
+`tests/audio/test_cartography_sounds.py` checks source variation, decoded
+duration, edges, headroom, damping and spectral balance. The C#
+`CartographyAudioFixture` checks live timing, reverse and late work, range,
+stall/release behavior, source position and voice budgets. In-game listening
+remains the check of their naturalness and final mix.
+
+## Worldspike
+
+The selector uses a small brass detent, damped handle contact and wooden
+panel response. Its four 0.18-second variants play locally at gain 0.25 when
+the player changes a target. Opening the panel and receiving state updates
+must not play selection sounds.
+
+The winding train has four 0.32-second recordings of an iron cog loading
+its maple wheel, followed by quiet bronze screw-nut contact. Each turn of the
+worm advances the bronze wheel by one tooth and triggers one cue while the ram
+is winding, about 80 seconds apart at reference speed. Read the signed travel
+of the connected axle and count a tooth every 64 input turns. Changing the
+charge with the debug command produces no contact sound. Use a two-block range and gain 0.34.
+
+Four 0.65-second release variants follow the lever, the two bronze nut halves
+clearing the screw, and the stop at the end of the cam's throw. Impact has four 1.8-second variants: a rounded iron shoe
+contact, a deep broadband ground body and irregular wood-and-ground settling.
+The release uses a five-block fade at gain 0.34. The impact is a warning
+cue with a 20-block fade at gain 0.55.
+Play release and impact only at their authoritative motion boundaries; late
+arrival or re-entering range must not replay an old strike. The impact tail
+may finish while the machine returns to Skeleton.
+
+`python tools/audio/worldspike_sound_assets.py --build` rebuilds only these
+sixteen files; `--verify` checks the manifest, decoded duration and headroom.
+Every variant has a separate material/contact seed, without pitch-shifting
+playback. Current decoded peaks are 0.12–0.18 for controls and hoist, and
+0.52–0.66 for impact. In-game listening remains the final mix check.
+
+## Accepted feedback (existing machinery)
 
 - 2026-10-03: Standalone clips are difficult to judge. Implement the best guess
   and let the maintainer listen in-game.

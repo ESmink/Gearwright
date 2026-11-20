@@ -71,12 +71,11 @@ def _face_uv(face: Mapping[str, Any], name: str, dimensions: np.ndarray, width: 
     return np.roll(corners, turns, axis=0)
 
 
-def _triangles(element: Mapping[str, Any], parent: np.ndarray, texture_width: float, texture_height: float, texture_sizes: Mapping[str, tuple[float, float]]) -> list[Triangle]:
+def _element_triangles(element: Mapping[str, Any], transform: np.ndarray, texture_width: float, texture_height: float, texture_sizes: Mapping[str, tuple[float, float]]) -> list[Triangle]:
+    """Build one element's faces, without walking its children."""
     start = np.asarray(element.get("from", element.get("From", (0, 0, 0))), dtype=float) / 16.0
     end = np.asarray(element.get("to", element.get("To", start * 16)), dtype=float) / 16.0
     dimensions = end - start
-    local = _matrix(element)
-    transform = parent @ local
     name = str(element.get("name", element.get("Name", "element")))
     group = element.get("group", element.get("Group"))
     render_pass = int(element.get("renderPass", element.get("RenderPass", 0)) or 0)
@@ -105,24 +104,35 @@ def _triangles(element: Mapping[str, Any], parent: np.ndarray, texture_width: fl
             Triangle(points_np[[0, 1, 2]], uv[[0, 1, 2]], texture, alpha_mode, glow, normal, name, group, render_pass, opacity),
             Triangle(points_np[[0, 2, 3]], uv[[0, 2, 3]], texture, alpha_mode, glow, normal, name, group, render_pass, opacity),
         ))
+    return result
+
+
+def _triangles(element: Mapping[str, Any], parent: np.ndarray, texture_width: float, texture_height: float, texture_sizes: Mapping[str, tuple[float, float]]) -> list[Triangle]:
+    transform = parent @ _matrix(element)
+    result = _element_triangles(element, transform, texture_width, texture_height, texture_sizes)
     # Vintage Story child coordinates are local to the parent's `from`
     # coordinate. A zero-size pivot at (8, 8, 8), for example, places a
     # child authored around (0, 0, 0) at the block centre.
     child_origin = np.eye(4)
-    child_origin[:3, 3] = start
+    child_origin[:3, 3] = np.asarray(element.get("from", element.get("From", (0, 0, 0))), dtype=float) / 16.0
     child_parent = transform @ child_origin
     for child in element.get("children", element.get("Children", [])) or []:
         result.extend(_triangles(child, child_parent, texture_width, texture_height, texture_sizes))
     return result
 
 
-def triangles(shape: Mapping[str, Any]) -> list[Triangle]:
+def _texture_dimensions(shape: Mapping[str, Any]) -> tuple[float, float, dict[str, tuple[float, float]]]:
     width = float(shape.get("textureWidth", shape.get("TextureWidth", 16)) or 16)
     height = float(shape.get("textureHeight", shape.get("TextureHeight", 16)) or 16)
     texture_sizes: dict[str, tuple[float, float]] = {}
     for key, value in (shape.get("textureSizes", shape.get("TextureSizes", {})) or {}).items():
         if isinstance(value, (list, tuple)) and len(value) >= 2:
             texture_sizes[str(key).lstrip("#")] = (float(value[0]), float(value[1]))
+    return width, height, texture_sizes
+
+
+def triangles(shape: Mapping[str, Any]) -> list[Triangle]:
+    width, height, texture_sizes = _texture_dimensions(shape)
     result: list[Triangle] = []
     for element in shape.get("elements", shape.get("Elements", [])) or []:
         result.extend(_triangles(element, np.eye(4), width, height, texture_sizes))

@@ -59,6 +59,19 @@ public sealed class LargeBellowsSystem : ModSystem
             util.renderer.ShouldRender = false;
     }
 
+    internal static void RetireLegacyAnimation(BlockEntity entity)
+    {
+        // Native animation uploads and visibility callbacks may finish after
+        // removal. Retire the old owner's utility again after terrain completion;
+        // never look up a replacement entity at the same position.
+        if (entity is BlockEntityMechPoweredBellows &&
+            animation.GetValue(entity) is BlockEntityAnimationUtil util)
+        {
+            if (util.renderer != null) util.renderer.ShouldRender = false;
+            util.Dispose();
+        }
+    }
+
     private static void AfterTick(BlockEntityMechPoweredBellows __instance)
     {
         if (__instance.GetBehavior<BEBehaviorLargeBellows>() is { } bellows && bellows.SelectedDrive() == null &&

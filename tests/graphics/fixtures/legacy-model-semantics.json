@@ -2,6 +2,13 @@
   "version": 1,
   "description": "Canonical runtime semantics from the last accepted JSON/Blender build before the Python migration. Review-only group names and redundant zero transforms are ignored.",
   "shapes": {
+    "assets/gearwright/shapes/block/worldspike-right-band-link.json": "eaa5c41cb8b07c34c9bf17ad7df2001e3875630208a62530e16841af0f5eb9d7",
+    "assets/gearwright/shapes/block/worldspike-left-band-link.json": "173a3248c2f6fd1add58f93afbefdf0866a49126d024eac38167e2585fcfc27f",
+    "assets/gearwright/shapes/block/worldspike-drive.json": "3b4d2dc5ff51ac75236d7364f44d4027b02f425755fc09ed8384028615d790cc",
+    "assets/gearwright/shapes/block/ground-surveyor.json": "767ecc595f031660deeb916ad3709637f165bfe5d9cba02b4fef153669e9f5fb",
+    "assets/gearwright/shapes/block/cartography-table-inventory.json": "5afb75e4243c61263f931f20763424902551cec0d692f12853d48cf5ce856963",
+    "assets/gearwright/shapes/block/cartography-table-mechanism.json": "1e20f99fbf8184797ff8c94982d92f939a1fa3afe911b12fdad604b761a27e15",
+    "assets/gearwright/shapes/block/cartography-table-frame.json": "d4e02618a672a5edb64546de24a4422e21c56681d853264426b2d4f6e2f8e6a1",
     "assets/gearwright/shapes/block/pneumatic-smart-receiver-terminal.json": "c75d33094e3cffb6e329fd82d2548ea58472b092b126847312b926361416dbaf",
     "assets/gearwright/shapes/block/pneumatic-smart-receiver.json": "5253d955c60fb54646188f8eff70dc6049973b6adb28b4c55236d6b6235fa40b",
     "assets/gearwright/shapes/block/pneumatic-router.json": "0eebe1baa0afa730ff98418a377b2a866507d2c65bdfd0c6b51fac58b7e12f63",

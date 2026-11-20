@@ -1,12 +1,13 @@
 using System;
 using Gearwright.Hydraulics;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
 namespace Gearwright.Mechanics;
 
-internal sealed class LateralCrankRenderer : IRenderer, IDisposable
+internal sealed class LateralCrankRenderer : BlockEntityRenderer
 {
     private readonly BEBehaviorMPLateralCrank crank;
     private readonly ICoreClientAPI capi;
@@ -17,7 +18,7 @@ internal sealed class LateralCrankRenderer : IRenderer, IDisposable
     private bool through;
     private bool topologyInvalid = true;
 
-    public LateralCrankRenderer(BEBehaviorMPLateralCrank crank, ICoreClientAPI capi)
+    public LateralCrankRenderer(BEBehaviorMPLateralCrank crank, ICoreClientAPI capi) : base(crank.Blockentity, capi)
     {
         this.crank = crank;
         this.capi = capi;
@@ -25,12 +26,12 @@ internal sealed class LateralCrankRenderer : IRenderer, IDisposable
         throughMesh = Upload("lateral-crank-through");
     }
 
-    public double RenderOrder => .5;
-    public int RenderRange => 48;
+    public override double RenderOrder => .5;
+    public override int RenderRange => 48;
 
     public void InvalidateTopology() => topologyInvalid = true;
 
-    public void OnRenderFrame(float deltaTime, EnumRenderStage stage)
+    protected override void RenderFrame(float deltaTime, EnumRenderStage stage)
     {
         RefreshTopology();
         Render(through ? throughMesh : oneSidedMesh,
@@ -107,7 +108,7 @@ internal sealed class LateralCrankRenderer : IRenderer, IDisposable
         shader.Stop();
     }
 
-    public void Dispose()
+    protected override void DisposeResources()
     {
         oneSidedMesh.Dispose();
         throughMesh.Dispose();

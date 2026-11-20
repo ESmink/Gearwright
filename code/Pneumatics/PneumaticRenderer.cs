@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Gearwright.Hydraulics;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -9,7 +10,7 @@ using Vintagestory.API.MathTools;
 namespace Gearwright.Pneumatics;
 
 /// <summary>Approved cuboids posed from server progress. Rendering never creates cargo or air.</summary>
-internal sealed class PneumaticRenderer : IRenderer
+internal sealed class PneumaticRenderer : BlockEntityRenderer
 {
     private readonly BlockEntity entity;
     private readonly ICoreClientAPI api;
@@ -25,7 +26,6 @@ internal sealed class PneumaticRenderer : IRenderer
     private readonly PneumaticCargoMotion cargoMotion;
     private readonly PneumaticAirSpecks airSpecks;
     private readonly PneumaticRouterPresentation routerPresentation = new();
-    private bool disposed;
     private static readonly float[] GlassJoint = Mat4f.Create();
     private sealed class Bone
     {
@@ -37,7 +37,7 @@ internal sealed class PneumaticRenderer : IRenderer
         internal MultiTextureMeshRef? Uploaded;
         internal MultiTextureMeshRef? UploadedGlass;
     }
-    internal PneumaticRenderer(BlockEntity entity, ICoreClientAPI api)
+    internal PneumaticRenderer(BlockEntity entity, ICoreClientAPI api) : base(entity, api, EnumRenderStage.Opaque, EnumRenderStage.OIT)
     {
         this.entity = entity; this.api = api;
         cargoMotion = PneumaticCargoMotion.For(api.World);
@@ -78,8 +78,8 @@ internal sealed class PneumaticRenderer : IRenderer
         cargoMotion.Observe(host.State.Parcel, host.State.Instance, host.State.RouteIndex,
             local.Add(host.Pos.X, host.Pos.Y, host.Pos.Z), api.World.ElapsedMilliseconds);
     }
-    public double RenderOrder => .55;
-    public int RenderRange => 48;
+    public override double RenderOrder => .55;
+    public override int RenderRange => 48;
     internal static double Smooth(double x) { x = Math.Clamp(x, 0, 1); return x * x * (3 - 2 * x); }
     internal static double ChargeFrame(double reserve)
     {
@@ -193,9 +193,8 @@ internal sealed class PneumaticRenderer : IRenderer
         return new Vec3d(.5 + output.X * distance, .5 + output.Y * distance, .5 + output.Z * distance);
     }
 
-    public void OnRenderFrame(float dt, EnumRenderStage stage)
+    protected override void RenderFrame(float dt, EnumRenderStage stage)
     {
-        if (disposed) return;
         if (stage == EnumRenderStage.OIT) { RenderGlass(); return; }
         if (stage != EnumRenderStage.Opaque) return;
         var host = entity as BlockEntityPneumaticTransport;
@@ -363,10 +362,8 @@ internal sealed class PneumaticRenderer : IRenderer
         }
         public TextureAtlasPosition this[string name] => positions[name.TrimStart('#')];
     }
-    public void Dispose()
+    protected override void DisposeResources()
     {
-        if (disposed) return;
-        disposed = true;
         airSpecks.Release(entity);
         if (entity is BlockEntityPneumaticTransport host) cargoMotion.Release(host.State.Instance);
         foreach (var b in bones) { b.Uploaded?.Dispose(); b.UploadedGlass?.Dispose(); }

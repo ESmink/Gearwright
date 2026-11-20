@@ -42,6 +42,7 @@ public sealed partial class BlockEntityPneumaticTransport : BlockEntity
         base.Initialize(api);
         if (api is ICoreClientAPI client)
         {
+            StopClientPresentation();
             renderer = new PneumaticRenderer(this, client);
             client.Event.RegisterRenderer(renderer, EnumRenderStage.Opaque, "gearwright-pneumatic");
             client.Event.RegisterRenderer(renderer, EnumRenderStage.OIT, "gearwright-pneumatic-glass");
@@ -83,24 +84,29 @@ public sealed partial class BlockEntityPneumaticTransport : BlockEntity
     public override void OnBlockBroken(IPlayer? byPlayer = null)
     {
         if (Api.Side == EnumAppSide.Server) Api.ModLoader.GetModSystem<PneumaticNetworkSystem>().Drop(this);
+        StopClientPresentation();
         base.OnBlockBroken(byPlayer);
     }
-    public override void OnBlockRemoved() { Unregister(); base.OnBlockRemoved(); }
+    public override void OnBlockRemoved()
+    {
+        Unregister();
+        base.OnBlockRemoved();
+        Gearwright.Rendering.MachineChunkRedraw.AfterRemoval(Api, Pos);
+    }
     public override void OnBlockUnloaded() { Unregister(); base.OnBlockUnloaded(); }
     private void Unregister()
+    {
+        StopClientPresentation();
+        if (Api?.Side == EnumAppSide.Server) Api.ModLoader.GetModSystem<PneumaticNetworkSystem>().Unregister(this);
+    }
+    private void StopClientPresentation()
     {
         if (soundTick != 0) { UnregisterGameTickListener(soundTick); soundTick = 0; }
         airflowSound?.Dispose(); airflowSound = null;
         workSound?.Dispose(); workSound = null;
         routerDialog?.TryClose(); routerDialog?.Dispose(); routerDialog = null;
         stockkeeperDialog?.TryClose(); stockkeeperDialog?.Dispose(); stockkeeperDialog = null;
-        if (Api is ICoreClientAPI client && renderer != null)
-        {
-            client.Event.UnregisterRenderer(renderer, EnumRenderStage.Opaque);
-            client.Event.UnregisterRenderer(renderer, EnumRenderStage.OIT);
-            renderer.Dispose(); renderer = null;
-        }
-        else if (Api != null) Api.ModLoader.GetModSystem<PneumaticNetworkSystem>().Unregister(this);
+        renderer?.Dispose(); renderer = null;
     }
     public override void GetBlockInfo(IPlayer player, StringBuilder text)
     {

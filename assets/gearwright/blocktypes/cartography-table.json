@@ -1,0 +1,71 @@
+{
+  "code": "cartography-table",
+  "class": "GearwrightCartographyTable",
+  "entityClass": "GearwrightCartographyTable",
+  "drawtype": "json",
+  "variantgroups": [
+    { "code": "facing", "states": ["north", "east", "south", "west"] }
+  ],
+  "behaviors": [
+    {
+      "name": "GearwrightCartographyMultiblock",
+      "propertiesByType": {
+        "*-north": { "sizex": 2, "sizey": 2, "sizez": 1, "cposition": { "x": 0, "y": 0, "z": 0 } },
+        "*-east": { "sizex": 1, "sizey": 2, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 0 } },
+        "*-south": { "sizex": 2, "sizey": 2, "sizez": 1, "cposition": { "x": 1, "y": 0, "z": 0 } },
+        "*-west": { "sizex": 1, "sizey": 2, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 1 } }
+      }
+    }
+  ],
+  "shapeByType": {
+    "*-north": { "base": "gearwright:block/cartography-table-frame" },
+    "*-east": { "base": "gearwright:block/cartography-table-frame", "rotateY": -90 },
+    "*-south": { "base": "gearwright:block/cartography-table-frame", "rotateY": -180 },
+    "*-west": { "base": "gearwright:block/cartography-table-frame", "rotateY": -270 }
+  },
+  "shapeInventory": { "base": "gearwright:block/cartography-table-inventory" },
+  "textures": {
+    "oak": { "base": "game:block/wood/planks/oak1" },
+    "brass": { "base": "game:block/metal/plate/brass" },
+    "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
+    "temporal": { "base": "game:item/resource/temporalgear" },
+    "chart": { "base": "game:item/lore/item-paper-blank" },
+    "paper": { "base": "game:item/lore/item-paper-blank" },
+    "leather": { "base": "game:block/leather/plain" }
+  },
+  "attributes": {
+    "handbook": {
+      "include": true,
+      "groupBy": ["cartography-table-*"],
+      "extraSections": [
+        { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-text-cartography-table" }
+      ]
+    }
+  },
+  "creativeinventory": { "general": ["*-north"], "gearwright": ["*-north"] },
+  "blockmaterial": "Wood",
+  "materialDensity": 1600,
+  "resistance": 6,
+  "lightAbsorption": 0,
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "rainPermeable": true,
+  "maxStackSize": 1,
+  "sounds": {
+    "hit": "game:block/planks",
+    "break": "game:block/planks",
+    "place": "game:block/planks",
+    "walk": "game:walk/wood"
+  },
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "guiTransform": {
+    "translation": { "x": -0.25, "y": -0.25, "z": 0 },
+    "rotation": { "x": -15, "y": -30, "z": 0 },
+    "scale": 0.6
+  },
+  "tpHandTransform": {
+    "translation": { "x": -0.5, "y": -0.5, "z": -0.2 },
+    "scale": 0.35
+  },
+  "groundTransform": { "scale": 0.65 }
+}

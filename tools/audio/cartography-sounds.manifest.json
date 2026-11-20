@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "builderSha256": "ea2a653eeea3b90dc63f0cd5c8270e32fbb98a11b333a7066af20245212c65db",
+  "source": "Original Gearwright synthesis; no sampled recordings.",
+  "playback": "Finite contacts driven by authoritative rig displacement and boundary crossings; no loop.",
+  "files": {
+    "cartography-arm.ogg": {
+      "kind": "informational",
+      "sha256": "9e0b43a876b3472e932be56c741ab09ec1b6f38626494b706fdecb3aa8b56a4f",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.12
+      },
+      "decodedPeak": 0.154182,
+      "decodedRms": 0.029243,
+      "character": {
+        "energyAbove1800Hz": 0.007049,
+        "midbandFlatness": 0.076347,
+        "envelopeVariation": 0.619932,
+        "energyAbove6000Hz": 7e-06,
+        "peak50msRms": 0.044084
+      }
+    },
+    "cartography-arm-2.ogg": {
+      "kind": "informational",
+      "sha256": "db94ead83ce860847e9eb98a95cdc556a42464f195d716e513514483df2f43ac",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.12
+      },
+      "decodedPeak": 0.122057,
+      "decodedRms": 0.02704,
+      "character": {
+        "energyAbove1800Hz": 0.004196,
+        "midbandFlatness": 0.114352,
+        "envelopeVariation": 0.470808,
+        "energyAbove6000Hz": 6e-06,
+        "peak50msRms": 0.039387
+      }
+    },
+    "cartography-arm-3.ogg": {
+      "kind": "informational",
+      "sha256": "9eb58de50933a4b0930a659be0bceb531bcdff6b08ac941f812bc8b5f4714eb5",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.12
+      },
+      "decodedPeak": 0.14381,
+      "decodedRms": 0.026811,
+      "character": {
+        "energyAbove1800Hz": 0.005185,
+        "midbandFlatness": 0.107208,
+        "envelopeVariation": 0.485106,
+        "energyAbove6000Hz": 8e-06,
+        "peak50msRms": 0.039218
+      }
+    },
+    "cartography-arm-4.ogg": {
+      "kind": "informational",
+      "sha256": "705ac4debf2ffec8c4f95fc5b52d94040178a82068f6709288ff4b08ecec6bab",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.12
+      },
+      "decodedPeak": 0.118311,
+      "decodedRms": 0.027262,
+      "character": {
+        "energyAbove1800Hz": 0.00218,
+        "midbandFlatness": 0.056426,
+        "envelopeVariation": 0.53419,
+        "energyAbove6000Hz": 7e-06,
+        "peak50msRms": 0.040382
+      }
+    },
+    "cartography-cam.ogg": {
+      "kind": "informational",
+      "sha256": "5dd225f5e71397ed32808fe530245b82a06b3d750f8a1e04fea050cff3b038fc",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.1
+      },
+      "decodedPeak": 0.162248,
+      "decodedRms": 0.032451,
+      "character": {
+        "energyAbove1800Hz": 0.001165,
+        "midbandFlatness": 0.098946,
+        "envelopeVariation": 0.514019,
+        "energyAbove6000Hz": 2e-06,
+        "peak50msRms": 0.043697
+      }
+    },
+    "cartography-cam-2.ogg": {
+      "kind": "informational",
+      "sha256": "27791b183770306ff4e30668c9e11d62cc26e38c2f9a045a6c81d0dc9da3f94b",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.1
+      },
+      "decodedPeak": 0.15853,
+      "decodedRms": 0.032906,
+      "character": {
+        "energyAbove1800Hz": 0.00073,
+        "midbandFlatness": 0.104623,
+        "envelopeVariation": 0.629688,
+        "energyAbove6000Hz": 4e-06,
+        "peak50msRms": 0.045379
+      }
+    },
+    "cartography-cam-3.ogg": {
+      "kind": "informational",
+      "sha256": "1bdc1d9ce25395f89986ce23e071443d655c53da3d2edb8f2981ec9ef0f91bd5",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.1
+      },
+      "decodedPeak": 0.148864,
+      "decodedRms": 0.029228,
+      "character": {
+        "energyAbove1800Hz": 0.00188,
+        "midbandFlatness": 0.119729,
+        "envelopeVariation": 0.475746,
+        "energyAbove6000Hz": 3e-06,
+        "peak50msRms": 0.03895
+      }
+    },
+    "cartography-cam-4.ogg": {
+      "kind": "informational",
+      "sha256": "a75dfd2197b5a3adc233cee428ad60f116e18037fd370ecabe4c6cf9aa289267",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.1
+      },
+      "decodedPeak": 0.169199,
+      "decodedRms": 0.030311,
+      "character": {
+        "energyAbove1800Hz": 0.001373,
+        "midbandFlatness": 0.105584,
+        "envelopeVariation": 0.44393,
+        "energyAbove6000Hz": 2e-06,
+        "peak50msRms": 0.040003
+      }
+    },
+    "cartography-clutch.ogg": {
+      "kind": "informational",
+      "sha256": "6282af7c43f5415198bbf4922f0296d398b81473ab0520652834a7b8ce882b42",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.09
+      },
+      "decodedPeak": 0.141437,
+      "decodedRms": 0.037572,
+      "character": {
+        "energyAbove1800Hz": 0.000555,
+        "midbandFlatness": 0.1076,
+        "envelopeVariation": 0.0,
+        "energyAbove6000Hz": 2e-06,
+        "peak50msRms": 0.050019
+      }
+    },
+    "cartography-clutch-2.ogg": {
+      "kind": "informational",
+      "sha256": "003d259ede8e359a0de2129bde3d37d70c3ff935c945f8b422672cb6b3b95b2f",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.09
+      },
+      "decodedPeak": 0.118968,
+      "decodedRms": 0.033527,
+      "character": {
+        "energyAbove1800Hz": 0.002368,
+        "midbandFlatness": 0.083141,
+        "envelopeVariation": 0.0,
+        "energyAbove6000Hz": 3e-06,
+        "peak50msRms": 0.044347
+      }
+    },
+    "cartography-clutch-3.ogg": {
+      "kind": "informational",
+      "sha256": "d51228fd32cce48a2a8ee48b2e0a03fd25463806c320f49487f16aff28cbecdb",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.09
+      },
+      "decodedPeak": 0.170905,
+      "decodedRms": 0.039597,
+      "character": {
+        "energyAbove1800Hz": 0.000616,
+        "midbandFlatness": 0.081016,
+        "envelopeVariation": 0.0,
+        "energyAbove6000Hz": 1e-06,
+        "peak50msRms": 0.052305
+      }
+    },
+    "cartography-clutch-4.ogg": {
+      "kind": "informational",
+      "sha256": "ee1940658711de9575858fbab0dead99b6ccaa1bff346f94cb774a92164f2b8f",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.09
+      },
+      "decodedPeak": 0.135245,
+      "decodedRms": 0.033504,
+      "character": {
+        "energyAbove1800Hz": 0.001208,
+        "midbandFlatness": 0.092019,
+        "envelopeVariation": 0.0,
+        "energyAbove6000Hz": 1e-06,
+        "peak50msRms": 0.044388
+      }
+    },
+    "cartography-stamp.ogg": {
+      "kind": "informational",
+      "sha256": "51e0b227ab899547653dbcc6e0e82d1c69c76afa6731e8e8949c588075c75fd2",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.2
+      },
+      "decodedPeak": 0.461467,
+      "decodedRms": 0.071702,
+      "character": {
+        "energyAbove1800Hz": 0.000859,
+        "midbandFlatness": 0.226242,
+        "envelopeVariation": 1.021519,
+        "energyAbove6000Hz": 1e-06,
+        "peak50msRms": 0.135408
+      }
+    },
+    "cartography-stamp-2.ogg": {
+      "kind": "informational",
+      "sha256": "eac4c653d5ed8ad4b7a413672d286efe77ae1ed5bed5f02f8cd2a8a73b3e3515",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.2
+      },
+      "decodedPeak": 0.421016,
+      "decodedRms": 0.060336,
+      "character": {
+        "energyAbove1800Hz": 0.000773,
+        "midbandFlatness": 0.120895,
+        "envelopeVariation": 1.012264,
+        "energyAbove6000Hz": 1e-06,
+        "peak50msRms": 0.113812
+      }
+    },
+    "cartography-stamp-3.ogg": {
+      "kind": "informational",
+      "sha256": "78207f5b116a0c9b2192f0ee54fa1ccaf7490d5b3a2fc9473acd6c6f15626663",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.2
+      },
+      "decodedPeak": 0.47945,
+      "decodedRms": 0.06727,
+      "character": {
+        "energyAbove1800Hz": 0.00074,
+        "midbandFlatness": 0.182676,
+        "envelopeVariation": 1.013387,
+        "energyAbove6000Hz": 0.0,
+        "peak50msRms": 0.126461
+      }
+    },
+    "cartography-stamp-4.ogg": {
+      "kind": "informational",
+      "sha256": "be8aa1a77d2e6c991f33d2a16aaeeca6d215d16b06d5dbf58fdc4abeaad64eed",
+      "format": {
+        "sampleRate": 24000,
+        "channels": 1,
+        "seconds": 0.2
+      },
+      "decodedPeak": 0.409163,
+      "decodedRms": 0.060919,
+      "character": {
+        "energyAbove1800Hz": 0.00132,
+        "midbandFlatness": 0.132724,
+        "envelopeVariation": 1.072858,
+        "energyAbove6000Hz": 0.0,
+        "peak50msRms": 0.116795
+      }
+    }
+  }
+}

@@ -75,6 +75,7 @@ public sealed class BlockEntityReciprocatingPump : BlockEntity, IHydraulicNetwor
         }
         else if (api is ICoreClientAPI capi)
         {
+            renderer?.Dispose();
             renderer = new ReciprocatingPumpRenderer(this, capi);
             capi.Event.RegisterRenderer(renderer, EnumRenderStage.Opaque, "gearwright-reciprocating-pump-pose");
         }
@@ -442,10 +443,17 @@ public sealed class BlockEntityReciprocatingPump : BlockEntity, IHydraulicNetwor
         return true;
     }
 
+    public override void OnBlockBroken(IPlayer byPlayer)
+    {
+        if (Api is ICoreClientAPI) Shutdown();
+        base.OnBlockBroken(byPlayer);
+    }
+
     public override void OnBlockRemoved()
     {
         Shutdown();
         base.OnBlockRemoved();
+        Gearwright.Rendering.MachineChunkRedraw.AfterRemoval(Api, Pos);
     }
 
     public override void OnBlockUnloaded()
@@ -487,11 +495,7 @@ public sealed class BlockEntityReciprocatingPump : BlockEntity, IHydraulicNetwor
             Api.ModLoader.GetModSystem<HydraulicNetworkSystem>().UnregisterPump(this);
             registered = false;
         }
-        if (renderer != null && Api is ICoreClientAPI capi)
-        {
-            capi.Event.UnregisterRenderer(renderer, EnumRenderStage.Opaque);
-            renderer.Dispose();
-            renderer = null;
-        }
+        renderer?.Dispose();
+        renderer = null;
     }
 }

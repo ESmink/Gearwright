@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Gearwright.Air;
 using Gearwright.Audio;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -39,6 +40,7 @@ public sealed class BEBehaviorLargeBellows : BlockEntityBehavior, IReciprocating
         Blockentity.RegisterGameTickListener(Tick, 100);
         if (api is ICoreClientAPI client)
         {
+            Shutdown();
             renderer = new(this, client);
             client.Event.RegisterRenderer(renderer, EnumRenderStage.Opaque, "gearwright-large-bellows");
             motionSound = new(client, RearPosition, "bellows");
@@ -171,13 +173,17 @@ public sealed class BEBehaviorLargeBellows : BlockEntityBehavior, IReciprocating
                 ? "gearwright:bellows-bottom" : "gearwright:bellows-top"));
     }
 
-    public override void OnBlockRemoved() { Shutdown(); base.OnBlockRemoved(); }
+    public override void OnBlockBroken(IPlayer? byPlayer = null) { Shutdown(); base.OnBlockBroken(byPlayer); }
+    public override void OnBlockRemoved()
+    {
+        Shutdown();
+        base.OnBlockRemoved();
+        MachineChunkRedraw.AfterRemoval(Api, Pos, () => LargeBellowsSystem.RetireLegacyAnimation(Blockentity));
+    }
     public override void OnBlockUnloaded() { Shutdown(); base.OnBlockUnloaded(); }
     private void Shutdown()
     {
         motionSound?.Dispose(); motionSound = null;
-        if (renderer == null || Api is not ICoreClientAPI client) return;
-        client.Event.UnregisterRenderer(renderer, EnumRenderStage.Opaque);
-        renderer.Dispose(); renderer = null;
+        renderer?.Dispose(); renderer = null;
     }
 }

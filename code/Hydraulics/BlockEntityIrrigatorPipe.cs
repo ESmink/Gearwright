@@ -58,6 +58,7 @@ public sealed class BlockEntityIrrigatorPipe : BlockEntityFluidPipe
         }
         else if (api is ICoreClientAPI capi)
         {
+            StopIrrigatorRenderer();
             irrigatorRenderer = new IrrigatorPipeRenderer(this, capi);
             capi.Event.RegisterRenderer(
                 irrigatorRenderer, EnumRenderStage.Opaque, "gearwright-irrigator-pipe");
@@ -119,9 +120,7 @@ public sealed class BlockEntityIrrigatorPipe : BlockEntityFluidPipe
 
     private void StopIrrigatorRenderer()
     {
-        if (irrigatorRenderer == null || Api is not ICoreClientAPI capi) return;
-        capi.Event.UnregisterRenderer(irrigatorRenderer, EnumRenderStage.Opaque);
-        irrigatorRenderer.Dispose();
+        irrigatorRenderer?.Dispose();
         irrigatorRenderer = null;
     }
 

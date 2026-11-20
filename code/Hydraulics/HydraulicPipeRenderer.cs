@@ -1,4 +1,5 @@
 using System;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -7,7 +8,7 @@ using Vintagestory.GameContent;
 namespace Gearwright.Hydraulics;
 
 /// <summary>Renders stored pipe contents, sprinkler motion, and pipe-nozzle particles.</summary>
-internal sealed class HydraulicPipeRenderer : IRenderer, IDisposable
+internal sealed class HydraulicPipeRenderer : BlockEntityRenderer
 {
     private const float NozzleMouthOffset = 0.66f;
     private const float PipeMouthOffset = 0.52f;
@@ -36,7 +37,7 @@ internal sealed class HydraulicPipeRenderer : IRenderer, IDisposable
     private float contentTexturePhase;
     private float displayedScrollSpeed;
 
-    public HydraulicPipeRenderer(BlockEntityFluidPipe pipe, ICoreClientAPI capi)
+    public HydraulicPipeRenderer(BlockEntityFluidPipe pipe, ICoreClientAPI capi) : base(pipe, capi)
     {
         this.pipe = pipe;
         this.capi = capi;
@@ -45,10 +46,10 @@ internal sealed class HydraulicPipeRenderer : IRenderer, IDisposable
         rotorMesh = capi.Render.UploadMesh(rotor);
     }
 
-    public double RenderOrder => 0.5;
-    public int RenderRange => 48;
+    public override double RenderOrder => 0.5;
+    public override int RenderRange => 48;
 
-    public void OnRenderFrame(float deltaTime, EnumRenderStage stage)
+    protected override void RenderFrame(float deltaTime, EnumRenderStage stage)
     {
         AssetLocation? contentCode = pipe.CurrentContentCode;
         bool gas = contentCode != null && PipeContent.IsSteam(contentCode);
@@ -359,7 +360,7 @@ internal sealed class HydraulicPipeRenderer : IRenderer, IDisposable
         return false;
     }
 
-    public void Dispose()
+    protected override void DisposeResources()
     {
         rotorMesh.Dispose();
         contentMesh?.Dispose();

@@ -1,5 +1,13 @@
 # Review sources
 
+The maintainer approved the folding waypoint arm and exposed gearbox for integration. `graphics/models/parts/cartography_table.py` records the exact reviewed assembly/source hashes and owns the runtime partitions, with reusable geometry in `cartography_arm.py`, `cartography_gearbox.py` and `cartography_frame.py`. Runtime targets and timing come from the server; the client evaluates only joint transforms on its existing mesh. Review builders remain confined to generated decision packages. The preceding drafting-underframe source is retained as `_cartography_drafting_parked.py` for historical review reproduction.
+
+`cartography_astra_gearbox.py` builds the current Astra cartography revision at `generated/cartography-astra-review/current/`. A bronze 12-tooth pinion drives three 24-tooth oak wheels beneath the table. Independent clutches and brakes select the shoulder, forearm and stamp-cam outputs; retained shafts and three direct belts carry their motion to the preserved arm. The exposed state includes the complete lower mechanism, and `gear-mesh.json` records a repeating tooth-period contact sweep. With `PYTHONPATH=tools/graphics`, run `python -m graphics.review.cartography_astra_gearbox --prepare --step .5`, then `python -m graphics.review.cartography_astra_gearbox --vintage-story <installation> --render --motion`, followed by `python -m graphics.review.cartography_astra_gearbox --publish`. Preparation and rendering use `.current-build/`; publication checks the audit digest and replaces the one current review package. This does not promote the model into the mod.
+
+`cartography_astra_arm.py` retains the preceding folding-arm reference and supplies its unchanged waypoint kinematics, upper mechanism and shared audit/render helpers. Its two-axis arm reaches the selected waypoint, presses normally through a supported cam stroke, and parks behind the unchanged live-map surface. Six parameterized demonstrations include all four corners. `cartography_astra.py` retains the earlier Geneva proposal and shared cuboid review primitives.
+
+`cartography_table.py` owns only `generated/cartography-table-review/current/`. It packages the selected finalists of the temporal cartography-table Sol tournament, including the source digests, clearance evidence, comparable stills and full-duration motion previews. Entrant modules `cartography_drafting.py`, `cartography_triangulator.py`, `cartography_atlas.py` and `cartography_wayfinder.py` are design sources, with eliminated branches recorded in `cartography_tournament.json`. The catalog includes only the coordinator's shortlist. Rebuild with `python -m graphics.review.cartography_table --vintage-story <installation> --render --motion` and `PYTHONPATH=tools/graphics`, then open the package with the standard reviewer. This is a model and animation decision package; marker storage, sharing and machine integration await a separate runtime implementation after maintainer selection.
+
 `pneumatic_smart_receiver.py` owns only `generated/pneumatic-smart-receiver-review/current/` and preserves the approved D3 reference. Its approval hash is recorded in `graphics/models/pneumatic_smart_receiver.py`; reusable printer geometry lives in `graphics/models/parts/jonas_printer.py`. Runtime promotion adds the outward 1.35-unit feed and thicker Receiver linkage. Following in-game feedback, `PneumaticPrinterPaper` replaces the illustrative dots with measured item-name prefixes, a smaller x and actual order quantities. Its grain and receipts follow a continuous path over the flat web and octagonal reel faces; ten saved receipts cover that path. Four server-validated sample/target rows follow `PNEUMATIC-TUBES-DESIGN.md` sections 3.6 and 8.2. Every committed order starts its own saved print cycle. The original reference study includes tuning cylinders, resonators, Jonas parts, archive machinery and historical counting/music-roll sources. Rebuild the approval package with `python -m graphics.review.pneumatic_smart_receiver --vintage-story <installation> --study --render` and `PYTHONPATH=tools/graphics`. To inspect the actual dynamic paper, export `--printer-preview generated/photoshoot/smart-receiver-paper` from the contracts and run `python tools/graphics/render_printer_paper.py --vintage-story <installation>`. The runtime model is installed for maintainer feedback in-game; review builders remain confined to their managed output directory.
 
 The router A clearance revision trims the rack above the lower temporal wheel and carries the rotary table on four cardinal supports over crossed base beams. The drive cutaway includes that foundation. Tube guides end at y=12.5 and carriage guides at about y=12.8; full-length slider shoes retain one-third engagement at full lift. Return cartridges sit outside the slider shoes on their own base feet. Complete-cycle gear/frame clearance and guide overlap are checked numerically.
@@ -70,3 +78,58 @@ python graphics/review/lateral_motion_system.py --root .
 ```
 
 The slingshot is a test fixture for reviewing models and animations. Do not copy it into `graphics/models/`, `assets/gearwright/`, or gameplay code.
+
+`cartography_drive_options.py` owns `generated/cartography-drive-review/current/`.
+It compares three independent temporal source wheels with a main temporal drive
+and a second temporal cam selector. Both retain the accepted map and waypoint arm.
+The selector exposes its clutch rods, brake rockers and return leaves, with longer
+stopped handoffs so the quarter-turn shifts can be inspected. This is a new review
+decision; the integrated cartography model stays unchanged pending selection.
+
+`cartography_travelling_source.py` owns `generated/cartography-traveller-review/current/`.
+Option C replaces the lower gearbox and archive with three direct shaft sockets
+and one travelling temporal gear. Its own power operates a walking rack pinion
+and a withdrawal cam through two small onboard belt branches. The accepted upper
+map and waypoint arm remain, with the capture clutches latched so the brakes can
+hold the direct shafts while the source moves. C remains review-only.
+
+`cartography_meshing_carriage.py` owns `generated/cartography-meshing-review/current/`.
+The C3 revision uses two temporal wheels: one walks the carriage along its rack,
+and the other stays at a fixed height and freewheels into three toothed rod ends
+before taking load. The compact layout restores the map shelf and uses the
+existing upper clutches with one shared A/B input belt. It has no cam rail,
+follower, vertical guide or lowering mechanism.
+Its complete waypoint cycle targets five to six seconds, with quick carriage
+shifts, a short stamp contact and immediate return.
+
+`cartography_direct_pulse.py` owns `generated/cartography-direct-review/current/`.
+Option D replaces carriage selection with three compact, direct temporal inputs.
+It preserves C3 arm-action timing and the map shelf. A reversible helical stamp
+cam gives a 0.4-second down/contact/return pulse; source switching takes one frame.
+It trades one extra temporal gear for the removal of carriage and engagement delays.
+The reinforced revision ties all three pylons into the tabletop underside and
+rear frame. Paired mounting blocks, three rear stays and short frame knees have
+measured seated joints. D's arm, switching and stamp timing remain unchanged.
+The maintainer approved reinforced D for runtime integration. Its exact geometry
+is now owned by `graphics/models/parts/cartography_direct.py`; the existing table
+shape codes and saved documents remain unchanged. The review builder remains a
+historical reference and never writes runtime assets.
+
+`ground_scanner.py` owns `generated/ground-scanner-review/current/`. The package
+records the selected C skeleton and the animated Worldspike temporal kit from
+`worldspike.py`. Pass `--vintage-story` with the game installation path to render
+matched phase stills, a rear drive view and a timed clip before publication.
+
+The maintainer selected B, the gravity ram carrying granite ballast. Rebuild
+the approved review from the project root with
+`python -m graphics.review.worldspike_winding_review --vintage-story <installation> --motion`
+and `PYTHONPATH=tools/graphics`. Open `generated/worldspike-winding-review/current`
+in the reviewer. **Wind under load** shows working shaft speeds and a power
+interruption. **Charge travel** scrubs the full lift. **Release** shows the
+split nuts opening and the striker meeting the ground shoe.
+
+`graphics/models/parts/worldspike_gravity.py` owns the geometry and the selected
+reference digest. The runtime mesh samples the same gear ratios and drop.
+Fully wound, its input has made more than 28,600 turns. The native renderer
+reduces angles after double-precision interpolation. Its short playback buffer
+uses work confirmed by the server and holds when updates stop.

@@ -48,7 +48,11 @@ The compiler supports per-texture sizes; elements, children, bounds, rotations, 
 
 ## Human review loop
 
+The optional [Sol tournament mode](../skills/vintage-story-modeling/references/tournament.md) starts three independent designs, grades implemented geometry and motion, and refines or eliminates branches for at most five rounds. The modeled source-to-action mechanism has double weight and must be complete, including parts under covers. Only credible finalists enter the final review catalog. The historical cartography-table trial is reproduced with `python -m graphics.review.cartography_table --vintage-story <installation> --render --motion` and opened with `python -m gearwright_graphics.review_model --review generated/cartography-table-review/current`. Set `PYTHONPATH=tools/graphics` before these commands. Its score ledger is `graphics/review/cartography_tournament.json`; those historical scores use the earlier six-criterion rubric and do not certify the newly required internal mechanism.
+
 New model and animation work starts under `generated/<feature>-review/`. Keep a short `README.md` there that names each candidate and explains the meaningful differences. Generate comparable stills with the photoshoot, then use the desktop reviewer to orbit the shapes and scrub animations before choosing one. Only an approved candidate moves into `graphics/models/` and runtime assets.
+
+Before freezing a mechanism for final renders, record the radial support, axial retention and frame load path for each shaft, free pulley, sliding quill and guided carrier. A collision audit cannot detect a missing bearing or retaining collar. Check selector contact and clutch/brake face gaps from the posed cuboids, including handoff frames between integer keyframes. Finish this support review before spending time on dense audits and full motion renders.
 
 Install the reviewed dependencies in the Python environment or virtual environment used for graphics work:
 
@@ -74,6 +78,16 @@ The reviewer keeps one OpenGL viewport alive. It loads a shape once, updates ani
 
 The OpenGL preview is closer to the game's depth, culling, nearest-texture sampling, and flat directional lighting than the photoshoot. Vintage Story remains authoritative for atlas behavior, particles, dynamic lighting, and runtime animation startup.
 
+Animation scrubbing prepares the mesh topology and UVs once per shape. Frame changes transform the cached vertices in bulk and update one persistent GPU buffer; transparent triangles retain separate draw ranges for camera sorting. Rapid slider events apply only the latest requested pose before drawing. Restart an already-open reviewer to load tooling changes.
+
+Measure CPU frame preparation against the previous full-rebuild path without opening a window:
+
+```powershell
+python tools/graphics/benchmark_reviewer.py --model assets/gearwright/shapes/block/passive-fluid-pump-mechanism.json --animation pressure
+```
+
+The benchmark checks three poses against the diagnostic geometry, then reports median and 95th-percentile times for pose evaluation, vertex packing and upload bytes. GPU drawing and UI timing are excluded. Use `--model` with a larger review shape to check complex mechanisms.
+
 ## Photoshoot
 
 `tools/vs_photoshoot.py` is the compatibility entry point for the deterministic NumPy/Pillow still renderer. Use strict textures for acceptance; every unresolved game texture must be fixed or supplied through an explicit logical override.
@@ -84,6 +98,28 @@ python tools/vs_photoshoot.py --vintage-story <game-directory> --mod . --scene p
 ```
 
 Useful controls include named views, `--camera-position`, `--camera-target`, `--orthographic`, `--orthographic-scale`, `--lighting`, `--labels`, `--only`, `--hide`, `--ghost`, `--explode`, and contact sheets. Manifests record logical assets and review settings without absolute game, mod, output, Python, or user paths. The photoshoot remains useful for comparable fixed evidence; it is not the interactive approval surface.
+
+## Native pose comparison
+
+Compare the CPU review's cuboid corners with the installed SDK's `ShapeElement.GetLocalTransformMatrix` before trusting collision results for a new mechanism. The probe uses the model's animation version, hierarchy, static rotations and animated poses. It diagnoses transform differences; it does not validate animation blending, shaders or live playback.
+
+```powershell
+$env:PYTHONPATH = 'tools/graphics'
+python tools/graphics/prepare_pose_probe.py --model 'generated/<feature>-review/current/<candidate>/assembly.shape.json' --animation register --frames '0,29.5,59.5,89.5,119' --output 'generated/<feature>-review/sdk-pose-probe.json'
+dotnet run --project tests/Gearwright.Contracts/Gearwright.Contracts.csproj -c Release -- --model-pose-probe 'generated/<feature>-review/sdk-pose-probe.json'
+```
+
+A mismatch means the CPU render and its clearance audit do not establish the native pose. Keep static axis orientation on a parent and animate an unrotated child pivot when that avoids unsupported transform combinations. Report remaining differences explicitly; do not increase the comparison tolerance to hide them.
+
+For an arm stamp, also supply `--contact-element`, `--contact-frame`, `--target-u` and `--target-v` to the probe preparer. Include that seated frame in `--frames`. The SDK check compares the native sole's centre against the existing runtime map plane and normalized marker coordinates, including the map's viewer-facing horizontal axis. At least four sole corners must seat against the surface, allowing the image's 0.005-model-unit separation from the paper. Use the mechanism's collision and seated-contact audit to verify physical support throughout the dwell.
+
+For a procedurally posed, skinned model, also check the real SDK tessellator's vertex and joint-ID streams after skinning and the renderer's world/facing transform. Keep bind vertices in the same canonical coordinate system as the inverse bind matrices, then apply facing once to the assembled result. Visibility fixtures may stub GPU uploads; deformation fixtures must exercise native tessellation. The cartography regression checks all four facings, six waypoint targets and approach, contact, lift and return poses with:
+
+```powershell
+dotnet run --project tests/Gearwright.Contracts/Gearwright.Contracts.csproj -c Release -- --cartography-renderer
+```
+
+Its OpenTK references come from the discovered SDK and remain test-only dependencies. Native mesh positions verify deformation; in-game checks still establish final atlas, lighting and appearance.
 
 ## Output ownership and cleanup
 

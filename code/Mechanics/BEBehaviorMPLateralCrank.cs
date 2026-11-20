@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Gearwright.Hydraulics;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -90,6 +91,7 @@ public sealed class BEBehaviorMPLateralCrank : BEBehaviorMPBase
         base.Initialize(api, properties);
         if (api is ICoreClientAPI capi)
         {
+            ShutdownRenderer();
             renderer = new LateralCrankRenderer(this, capi);
             capi.Event.RegisterRenderer(renderer, EnumRenderStage.Opaque, "gearwright-lateral-crank-pose");
         }
@@ -106,19 +108,22 @@ public sealed class BEBehaviorMPLateralCrank : BEBehaviorMPBase
         AxisSign = new[] { axis.X, axis.Y, axis.Z };
     }
 
-    public override float GetResistance()
+    private float ReciprocatingResistance()
     {
-        double load = ReciprocatingDriveMount.BearingResistance;
+        double load = 0;
         foreach (IReciprocatingDriveDevice device in AttachedDevices)
             load += Math.Max(0, device.SampleReciprocatingLoad(DeviceAngle(device),
                 DeviceTravel(device, (Network?.Speed ?? 0) * .5), .1));
         return (float)Math.Min(float.MaxValue, load);
     }
 
+    public override float GetResistance() =>
+        ReciprocatingDriveMount.BearingResistance + ReciprocatingResistance();
+
     public override float GetTorque(long tick, float speed, out float resistance)
     {
-        resistance = GetResistance();
-        SampledDeviceResistance = Math.Max(0, resistance - ReciprocatingDriveMount.BearingResistance);
+        SampledDeviceResistance = ReciprocatingResistance();
+        resistance = ReciprocatingDriveMount.BearingResistance + SampledDeviceResistance;
         return 0;
     }
 
@@ -179,10 +184,17 @@ public sealed class BEBehaviorMPLateralCrank : BEBehaviorMPBase
         if (!canWrite) sb.AppendLine(Lang.Get("gearwright:lateral-crank-state-read-only"));
     }
 
+    public override void OnBlockBroken(IPlayer byPlayer)
+    {
+        ShutdownRenderer();
+        base.OnBlockBroken(byPlayer);
+    }
+
     public override void OnBlockRemoved()
     {
         ShutdownRenderer();
         base.OnBlockRemoved();
+        MachineChunkRedraw.AfterRemoval(Api, Pos);
     }
 
     public override void OnBlockUnloaded()
@@ -196,9 +208,7 @@ public sealed class BEBehaviorMPLateralCrank : BEBehaviorMPBase
 
     private void ShutdownRenderer()
     {
-        if (renderer == null || Api is not ICoreClientAPI capi) return;
-        capi.Event.UnregisterRenderer(renderer, EnumRenderStage.Opaque);
-        renderer.Dispose();
+        renderer?.Dispose();
         renderer = null;
     }
 

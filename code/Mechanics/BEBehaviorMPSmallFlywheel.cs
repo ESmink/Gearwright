@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Gearwright.Audio;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -166,6 +167,7 @@ public sealed class BEBehaviorMPSmallFlywheel : BEBehaviorMPBase
         StopSound();
         StopNetworkMaintenance();
         base.OnBlockRemoved();
+        MachineChunkRedraw.AfterRemoval(Api, Pos);
     }
 
     public override void OnBlockUnloaded()

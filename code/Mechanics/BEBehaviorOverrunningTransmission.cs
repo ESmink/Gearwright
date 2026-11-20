@@ -1,5 +1,6 @@
 using System;
 using System.Text;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -22,8 +23,8 @@ public sealed class BEBehaviorMPOverrunningTransmission : BlockEntityBehavior
     private const long DriveHeartbeatMilliseconds = 1000;
     private const long DriveExpiryMilliseconds = 3000;
 
-    private readonly ClutchTerminal inputTerminal;
-    private readonly ClutchTerminal outputTerminal;
+    private readonly MechanicalLoadTerminal inputTerminal;
+    private readonly MechanicalLoadTerminal outputTerminal;
     private long solverListenerId;
     private long lastBroadcastMilliseconds;
     private bool pendingBroadcast;
@@ -41,8 +42,8 @@ public sealed class BEBehaviorMPOverrunningTransmission : BlockEntityBehavior
 
     public BEBehaviorMPOverrunningTransmission(BlockEntity blockentity) : base(blockentity)
     {
-        inputTerminal = new ClutchTerminal(blockentity);
-        outputTerminal = new ClutchTerminal(blockentity);
+        inputTerminal = new MechanicalLoadTerminal(blockentity);
+        outputTerminal = new MechanicalLoadTerminal(blockentity);
     }
 
     public override void Initialize(ICoreAPI api, JsonObject properties)
@@ -58,6 +59,7 @@ public sealed class BEBehaviorMPOverrunningTransmission : BlockEntityBehavior
         }
         else if (api is ICoreClientAPI capi)
         {
+            renderer?.Dispose();
             renderer = new OverrunningTransmissionRenderer(this, capi);
             capi.Event.RegisterRenderer(
                 renderer,
@@ -71,10 +73,17 @@ public sealed class BEBehaviorMPOverrunningTransmission : BlockEntityBehavior
         if (Api?.Side == EnumAppSide.Server) RefreshPorts();
     }
 
+    public override void OnBlockBroken(IPlayer? byPlayer = null)
+    {
+        if (Api is ICoreClientAPI) Shutdown();
+        base.OnBlockBroken(byPlayer);
+    }
+
     public override void OnBlockRemoved()
     {
         Shutdown();
         base.OnBlockRemoved();
+        MachineChunkRedraw.AfterRemoval(Api, Pos);
     }
 
     public override void OnBlockUnloaded()
@@ -312,7 +321,7 @@ public sealed class BEBehaviorMPOverrunningTransmission : BlockEntityBehavior
             : factor;
     }
 
-    private void AttachOrLeave(ClutchTerminal terminal, MechanicalNetwork? network)
+    private void AttachOrLeave(MechanicalLoadTerminal terminal, MechanicalNetwork? network)
     {
         if (network == null)
         {
@@ -363,12 +372,8 @@ public sealed class BEBehaviorMPOverrunningTransmission : BlockEntityBehavior
 
     private void Shutdown()
     {
-        if (renderer != null && Api is ICoreClientAPI capi)
-        {
-            capi.Event.UnregisterRenderer(renderer, EnumRenderStage.Opaque);
-            renderer.Dispose();
-            renderer = null;
-        }
+        renderer?.Dispose();
+        renderer = null;
         if (solverListenerId != 0)
         {
             Blockentity.UnregisterGameTickListener(solverListenerId);

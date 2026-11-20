@@ -1,4 +1,5 @@
 using Gearwright.Storage;
+using Gearwright.Cartography;
 using Gearwright.Hydraulics;
 using Gearwright.Mechanics;
 using Gearwright.Pneumatics;
@@ -88,7 +89,13 @@ public sealed class GearwrightModSystem : ModSystem
         api.ChatCommands.Create("gearwright")
             .WithDescription("Show the Gearwright version and save status")
             .RequiresPrivilege(Privilege.chat)
-            .HandleWith(ShowStatus);
+            .HandleWith(ShowStatus)
+            .BeginSubCommand("debug").RequiresPrivilege(Privilege.controlserver)
+                .BeginSubCommand("worldspike").RequiresPrivilege(Privilege.controlserver).RequiresPlayer()
+                    .WithDescription("Set the nearest loaded Worldspike to 99.5% charge")
+                    .HandleWith(args => WorldspikeRegistration.DebugCharge(api, args))
+                .EndSubCommand()
+            .EndSubCommand();
     }
 
     public override void Dispose()

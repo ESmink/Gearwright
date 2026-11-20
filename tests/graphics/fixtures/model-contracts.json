@@ -1,6 +1,13 @@
 {
   "version": 1,
   "shapes": {
+    "assets/gearwright/shapes/block/worldspike-right-band-link.json": {"elements": 84, "textureWidth": 16, "textureHeight": 16},
+    "assets/gearwright/shapes/block/worldspike-left-band-link.json": {"elements": 84, "textureWidth": 16, "textureHeight": 16},
+    "assets/gearwright/shapes/block/worldspike-drive.json": {"elements": 1250, "textureWidth": 32, "textureHeight": 32},
+    "assets/gearwright/shapes/block/ground-surveyor.json": {"elements": 1237, "textureWidth": 32, "textureHeight": 32},
+    "assets/gearwright/shapes/block/cartography-table-inventory.json": {"elements": 1310, "textureWidth": 16, "textureHeight": 16},
+    "assets/gearwright/shapes/block/cartography-table-mechanism.json": {"elements": 1048, "textureWidth": 16, "textureHeight": 16},
+    "assets/gearwright/shapes/block/cartography-table-frame.json": {"elements": 270, "textureWidth": 16, "textureHeight": 16},
     "assets/gearwright/shapes/block/pneumatic-smart-receiver-terminal.json": {"elements": 830, "textureWidth": 16, "textureHeight": 16},
     "assets/gearwright/shapes/block/pneumatic-smart-receiver.json": {"elements": 817, "textureWidth": 16, "textureHeight": 16},
     "assets/gearwright/shapes/block/pneumatic-router.json": {"elements": 786, "textureWidth": 16, "textureHeight": 16},

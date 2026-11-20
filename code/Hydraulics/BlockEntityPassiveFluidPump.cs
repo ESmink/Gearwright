@@ -22,6 +22,7 @@ public sealed class BlockEntityPassiveFluidPump : BlockEntityHydraulicPump
         base.Initialize(api);
         if (api is ICoreClientAPI capi)
         {
+            StopRenderer();
             renderer = new PassiveFluidPumpRenderer(this, capi);
             capi.Event.RegisterRenderer(renderer, EnumRenderStage.Opaque, "gearwright-passive-fluid-pump");
         }
@@ -103,10 +104,17 @@ public sealed class BlockEntityPassiveFluidPump : BlockEntityHydraulicPump
         return true;
     }
 
+    public override void OnBlockBroken(IPlayer byPlayer)
+    {
+        StopRenderer();
+        base.OnBlockBroken(byPlayer);
+    }
+
     public override void OnBlockRemoved()
     {
         StopRenderer();
         base.OnBlockRemoved();
+        Gearwright.Rendering.MachineChunkRedraw.AfterRemoval(Api, Pos);
     }
 
     public override void OnBlockUnloaded()
@@ -139,9 +147,7 @@ public sealed class BlockEntityPassiveFluidPump : BlockEntityHydraulicPump
 
     private void StopRenderer()
     {
-        if (renderer == null || Api is not ICoreClientAPI capi) return;
-        capi.Event.UnregisterRenderer(renderer, EnumRenderStage.Opaque);
-        renderer.Dispose();
+        renderer?.Dispose();
         renderer = null;
     }
 

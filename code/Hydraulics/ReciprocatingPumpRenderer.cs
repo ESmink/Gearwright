@@ -1,5 +1,6 @@
 using System;
 using Gearwright.Mechanics;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -8,7 +9,7 @@ using Vintagestory.GameContent;
 namespace Gearwright.Hydraulics;
 
 /// <summary>Poses the approved mechanism from crank angle and shows chamber content behind the glass.</summary>
-internal sealed class ReciprocatingPumpRenderer : IRenderer, IDisposable
+internal sealed class ReciprocatingPumpRenderer : BlockEntityRenderer
 {
     private readonly BlockEntityReciprocatingPump pump;
     private readonly ICoreClientAPI capi;
@@ -29,7 +30,7 @@ internal sealed class ReciprocatingPumpRenderer : IRenderer, IDisposable
     private ReciprocatingPumpStroke displayedStroke;
     private readonly ReciprocatingPumpSoundController sound;
 
-    public ReciprocatingPumpRenderer(BlockEntityReciprocatingPump pump, ICoreClientAPI capi)
+    public ReciprocatingPumpRenderer(BlockEntityReciprocatingPump pump, ICoreClientAPI capi) : base(pump, capi)
     {
         this.pump = pump;
         this.capi = capi;
@@ -43,15 +44,15 @@ internal sealed class ReciprocatingPumpRenderer : IRenderer, IDisposable
         RefreshOrientation();
     }
 
-    public double RenderOrder => .5;
-    public int RenderRange => 48;
+    public override double RenderOrder => .5;
+    public override int RenderRange => 48;
 
     public void RefreshOrientation()
     {
         orientation = PumpOrientation.Matrix(pump.OutputFace, pump.DriveFace);
     }
 
-    public void OnRenderFrame(float deltaTime, EnumRenderStage stage)
+    protected override void RenderFrame(float deltaTime, EnumRenderStage stage)
     {
         bool synchronized = PumpTimingSystem.TryPresentation(pump, out PumpPresentation presentation);
         double angle = synchronized ? presentation.Angle : LiveAngle();
@@ -267,7 +268,7 @@ internal sealed class ReciprocatingPumpRenderer : IRenderer, IDisposable
         shader.Stop();
     }
 
-    public void Dispose()
+    protected override void DisposeResources()
     {
         sound.Dispose();
         pistonMesh.Dispose();

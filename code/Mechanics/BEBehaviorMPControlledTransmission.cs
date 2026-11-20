@@ -15,8 +15,8 @@ public sealed class BEBehaviorMPControlledTransmission : BEBehaviorMPTransmissio
 {
     private const int SolverIntervalMilliseconds = 50;
     private const long BroadcastIntervalMilliseconds = 100;
-    private readonly ClutchTerminal firstTerminal;
-    private readonly ClutchTerminal secondTerminal;
+    private readonly MechanicalLoadTerminal firstTerminal;
+    private readonly MechanicalLoadTerminal secondTerminal;
     private long solverListenerId;
     private long lastBroadcastMilliseconds;
     private bool pendingBroadcast;
@@ -26,8 +26,8 @@ public sealed class BEBehaviorMPControlledTransmission : BEBehaviorMPTransmissio
 
     public BEBehaviorMPControlledTransmission(BlockEntity blockentity) : base(blockentity)
     {
-        firstTerminal = new ClutchTerminal(blockentity);
-        secondTerminal = new ClutchTerminal(blockentity);
+        firstTerminal = new MechanicalLoadTerminal(blockentity);
+        secondTerminal = new MechanicalLoadTerminal(blockentity);
     }
 
     public override void Initialize(ICoreAPI api, JsonObject properties)
@@ -259,7 +259,7 @@ public sealed class BEBehaviorMPControlledTransmission : BEBehaviorMPTransmissio
     }
 
 
-    private void AttachOrLeave(ClutchTerminal terminal, MechanicalNetwork? network)
+    private void AttachOrLeave(MechanicalLoadTerminal terminal, MechanicalNetwork? network)
     {
         if (network == null)
         {
@@ -269,7 +269,7 @@ public sealed class BEBehaviorMPControlledTransmission : BEBehaviorMPTransmissio
         Attach(terminal, network);
     }
 
-    private void Attach(ClutchTerminal terminal, MechanicalNetwork network)
+    private void Attach(MechanicalLoadTerminal terminal, MechanicalNetwork network)
     {
         if (network.nodes.TryGetValue(Position, out IMechanicalPowerNode? occupant) &&
             ReferenceEquals(occupant, this))

@@ -1,4 +1,5 @@
 using System;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -7,7 +8,7 @@ using Vintagestory.GameContent;
 namespace Gearwright.Hydraulics;
 
 /// <summary>Shows the pump's pressure-driven gauge, plunger, and direct-through liquid flow.</summary>
-internal sealed class PassiveFluidPumpRenderer : IRenderer, IDisposable
+internal sealed class PassiveFluidPumpRenderer : BlockEntityRenderer
 {
     private const float FullPressureFrame = 29;
 
@@ -21,7 +22,7 @@ internal sealed class PassiveFluidPumpRenderer : IRenderer, IDisposable
     private float motionPhase;
     private float fluidPhase;
 
-    public PassiveFluidPumpRenderer(BlockEntityPassiveFluidPump pump, ICoreClientAPI capi)
+    public PassiveFluidPumpRenderer(BlockEntityPassiveFluidPump pump, ICoreClientAPI capi) : base(pump, capi)
     {
         this.pump = pump;
         this.capi = capi;
@@ -46,10 +47,10 @@ internal sealed class PassiveFluidPumpRenderer : IRenderer, IDisposable
     }
 
     // Update the pose immediately before AnimationUtil's opaque renderer draws it.
-    public double RenderOrder => 0.49;
-    public int RenderRange => 48;
+    public override double RenderOrder => 0.49;
+    public override int RenderRange => 48;
 
-    public void OnRenderFrame(float deltaTime, EnumRenderStage stage)
+    protected override void RenderFrame(float deltaTime, EnumRenderStage stage)
     {
         PumpOffer localOffer = pump.GetOffer();
         bool hasInputPressure = localOffer.Pressure > 0;
@@ -152,7 +153,7 @@ internal sealed class PassiveFluidPumpRenderer : IRenderer, IDisposable
         return 0;
     }
 
-    public void Dispose()
+    protected override void DisposeResources()
     {
         animationUtil.Dispose();
         fluidSurface?.Dispose();

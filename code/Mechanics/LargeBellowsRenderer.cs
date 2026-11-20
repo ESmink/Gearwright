@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Gearwright.Hydraulics;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -9,7 +10,7 @@ using Vintagestory.API.MathTools;
 namespace Gearwright.Mechanics;
 
 /// <summary>Meshes static sections once and poses their hinges from the actual journal.</summary>
-internal sealed class LargeBellowsRenderer : IRenderer
+internal sealed class LargeBellowsRenderer : BlockEntityRenderer
 {
     private readonly BEBehaviorLargeBellows bellows;
     private readonly ICoreClientAPI capi;
@@ -31,10 +32,10 @@ internal sealed class LargeBellowsRenderer : IRenderer
         public MeshData Mesh = new(4, 6);
         public MultiTextureMeshRef? Uploaded;
     }
-    public LargeBellowsRenderer(BEBehaviorLargeBellows bellows, ICoreClientAPI capi)
+    public LargeBellowsRenderer(BEBehaviorLargeBellows bellows, ICoreClientAPI capi) : base(bellows.Blockentity, capi)
     { this.bellows = bellows; this.capi = capi; }
-    public double RenderOrder => .55;
-    public int RenderRange => 48;
+    public override double RenderOrder => .55;
+    public override int RenderRange => 48;
 
     private static Matrixf Local(ShapeElement e, Motion pose) => ElementTransform(e, pose.Angle, pose.X, pose.Y, pose.Z);
 
@@ -90,7 +91,7 @@ internal sealed class LargeBellowsRenderer : IRenderer
     private static Motion Bar(BellowsPoint low, BellowsPoint high, double z = 0) =>
         new(Math.Atan2(low.X - high.X, high.Y - low.Y), (low.X + high.X) / 2, (low.Y + high.Y) / 2, z);
 
-    public void OnRenderFrame(float dt, EnumRenderStage stage)
+    protected override void RenderFrame(float dt, EnumRenderStage stage)
     {
         var drive = bellows.SelectedDrive();
         if (drive == null) return;
@@ -157,7 +158,7 @@ internal sealed class LargeBellowsRenderer : IRenderer
         public TextureAtlasPosition this[string name] => positions[name.TrimStart('#')];
     }
 
-    public void Dispose()
+    protected override void DisposeResources()
     {
         foreach (var bones in new[] { body, bottom, top })
             if (bones != null) foreach (Bone bone in bones) bone.Uploaded?.Dispose();

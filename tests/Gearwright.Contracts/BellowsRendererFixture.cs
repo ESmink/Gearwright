@@ -56,8 +56,9 @@ internal static class BellowsRendererFixture
                 }
                 return null;
             });
+            var events = Stub.Create<IClientEventAPI>((_, _) => null);
             var api = Stub.Create<ICoreClientAPI>((method, _) => method.Name switch
-            { "get_World" => world, "get_Side" => EnumAppSide.Client, "get_Render" => render, _ => null });
+            { "get_World" => world, "get_Side" => EnumAppSide.Client, "get_Render" => render, "get_Event" => events, _ => null });
             var owner = new BlockEntityMechPoweredBellows { Api = api, Pos = new BlockPos(0, 0, 0) };
             var block = new BlockAutomaticBellow { Code = new("gearwright:automatic-bellow-" + nozzle.Code),
                 Variant = new(new Dictionary<string, string> { ["side"] = nozzle.Code }) };
@@ -94,6 +95,14 @@ internal static class BellowsRendererFixture
             renderer.OnRenderFrame(.016f, EnumRenderStage.Opaque);
             check(draws == 4 && stops == 2 && bellows.DriveFace == mounting,
                 $"Automatic Bellow renders with the installed standard shader: {nozzle.Code}, {mounting.Code}, crank first={crankFirst}");
+            entities.Remove(owner.Pos);
+            renderer.OnRenderFrame(.016f, EnumRenderStage.Opaque);
+            entities[owner.Pos] = new BlockEntityMechPoweredBellows { Api = api, Pos = owner.Pos.Copy() };
+            renderer.OnRenderFrame(.016f, EnumRenderStage.Opaque);
+            renderer.Dispose();
+            renderer.OnRenderFrame(.016f, EnumRenderStage.Opaque);
+            check(draws == 4 && stops == 2,
+                "Removing or replacing a bellows cannot draw or rebuild its disposed moving meshes");
             foreach (BlockFacing side in BlockFacing.HORIZONTALS)
                 check(block.OrientedCode(side).ToString() == "gearwright:automatic-bellow-" + side.Code,
                     "Automatic Bellow placement retains its full dashed item ID");

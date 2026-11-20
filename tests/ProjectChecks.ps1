@@ -127,7 +127,7 @@ $required = @(
     "code\Mechanics\BEBehaviorMPControlledTransmission.cs",
     "code\Mechanics\BEControlledClutch.cs", "code\Mechanics\BlockControlledClutch.cs",
     "code\Mechanics\BlockControlledTransmission.cs", "code\Mechanics\ClutchCouplingMath.cs",
-    "code\Mechanics\ClutchTerminal.cs", "code\Mechanics\FlywheelNetworkPlan.cs",
+    "code\Mechanics\MechanicalLoadTerminal.cs", "code\Mechanics\FlywheelNetworkPlan.cs",
     "code\Mechanics\BlockOverrunningTransmission.cs",
     "code\Mechanics\BEBehaviorOverrunningTransmission.cs",
     "code\Mechanics\OverrunningCouplingMath.cs",
@@ -182,7 +182,7 @@ $allowedToolScripts = @(
     "graphics\Build-Graphics.ps1",
     "graphics\Build-Texture.ps1", "graphics\Find-GameAsset.ps1", "graphics\Graphics.Common.ps1",
     "graphics\Invoke-Photoshoot.ps1", "graphics\Review-Model.ps1",
-    "graphics\Clear-GraphicsArtifacts.ps1"
+    "graphics\Clear-GraphicsArtifacts.ps1", "graphics\Test-CartographyReviewPose.ps1"
 )
 $toolScripts = Get-ChildItem (Join-Path $root "tools") -Recurse -Filter "*.ps1" -File | ForEach-Object {
     $_.FullName.Substring((Join-Path $root "tools").Length + 1)
@@ -285,7 +285,7 @@ Assert-Project (
 ) "Vanilla clutch and transmission asset codes resolve through the controlled boundary"
 Assert-Project (
     $controlledTransmissionText -match 'Array\.Empty<MechPowerPath>' -and
-    $controlledTransmissionText -match 'ClutchTerminal' -and
+    $controlledTransmissionText -match 'MechanicalLoadTerminal' -and
     $controlledTransmissionText -match 'ClutchCouplingMath\.Solve' -and
     $controlledTransmissionText -match 'CreateJoinAndDiscoverNetwork\(face\.Opposite\)' -and
     $controlledTransmissionText -notmatch '\.CheckEngaged\('
@@ -549,7 +549,7 @@ Assert-Project ($null -eq $gravityDrain.PSObject.Properties["creativeinventory"]
 $creativeAssets = @(
     Get-ChildItem (Join-Path $root "assets\gearwright\blocktypes") -Filter "*.json"
     Get-ChildItem (Join-Path $root "assets\gearwright\itemtypes") -Filter "*.json"
-) | Where-Object { $_.Name -ne "passive-fluid-pump.json" }
+) | Where-Object { $_.Name -notin @("passive-fluid-pump.json", "ground-surveyor-oriented.json") }
 foreach ($creativeAsset in $creativeAssets) {
     $definition = Get-Content -Raw $creativeAsset.FullName | ConvertFrom-Json
     Assert-Project (
@@ -561,6 +561,33 @@ foreach ($creativeAsset in $creativeAssets) {
 }
 $gameLanguage = Get-Content -Raw (Join-Path $root "assets\game\lang\en.json") | ConvertFrom-Json
 Assert-Project ($gameLanguage.'tabname-gearwright' -ceq "Gearwright") "The game-domain Gearwright creative tab has its player-facing name"
+$cartographyTable = Get-Content -Raw (Join-Path $root 'assets/gearwright/blocktypes/cartography-table.json') | ConvertFrom-Json
+$cartographyLanguage = Get-Content -Raw (Join-Path $root 'assets/gearwright/lang/en.json') | ConvertFrom-Json
+Assert-Project (
+    $cartographyTable.creativeinventory.general -contains '*-north' -and
+    $cartographyTable.creativeinventory.gearwright -contains '*-north' -and
+    $cartographyLanguage.'block-cartography-table-*' -ceq 'Cartography Table' -and
+    -not [string]::IsNullOrWhiteSpace($cartographyLanguage.'handbook-text-cartography-table')
+) 'The Cartography Table has a named variant in both creative tabs and operating instructions'
+$groundSurveyor = Get-Content -Raw (Join-Path $root 'assets/gearwright/blocktypes/ground-surveyor.json') | ConvertFrom-Json
+Assert-Project (
+    $groundSurveyor.creativeinventory.general -contains '*' -and
+    $groundSurveyor.creativeinventory.gearwright -contains '*' -and
+    $groundSurveyor.behaviors[0].properties.sizex -eq 3 -and
+    $groundSurveyor.behaviors[0].properties.sizey -eq 3 -and
+    $groundSurveyor.behaviors[0].properties.sizez -eq 3 -and
+    $groundSurveyor.entityClass -ceq 'GearwrightWorldspike' -and
+    $cartographyLanguage.'block-ground-surveyor' -ceq 'Worldspike' -and
+    -not [string]::IsNullOrWhiteSpace($cartographyLanguage.'handbook-text-ground-surveyor')
+) 'The 3x3x3 Worldspike keeps the legacy block ID, both creative tabs and operating instructions'
+$worldspikeOrientations = Get-Content -Raw (Join-Path $root 'assets/gearwright/blocktypes/ground-surveyor-oriented.json') | ConvertFrom-Json
+Assert-Project (
+    $worldspikeOrientations.code -ceq 'worldspike' -and
+    $worldspikeOrientations.entityClass -ceq $groundSurveyor.entityClass -and
+    ($worldspikeOrientations.variantgroups[0].states -join ',') -ceq 'east,south,west' -and
+    $worldspikeOrientations.drops[0].code -ceq 'gearwright:ground-surveyor' -and
+    $null -eq $worldspikeOrientations.PSObject.Properties['creativeinventory']
+) 'Worldspike placement variants use the legacy inventory item and only add the missing orientations'
 $gravityDrainCode = Get-Content -Raw (Join-Path $root "code\Hydraulics\BlockEntityPassiveFluidPump.cs")
 Assert-Project (
     $gravityDrainCode -match 'GetOffer\(\)' -and

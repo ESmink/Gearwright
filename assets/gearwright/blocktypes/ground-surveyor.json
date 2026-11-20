@@ -1,0 +1,61 @@
+{
+  "code": "ground-surveyor",
+  "class": "GearwrightGroundSurveyor",
+  "entityClass": "GearwrightWorldspike",
+  "drawtype": "json",
+  "shape": { "base": "gearwright:block/ground-surveyor" },
+  "behaviors": [
+    { "name": "GearwrightGroundSurveyorMultiblock", "properties": {
+      "sizex": 3, "sizey": 3, "sizez": 3, "cposition": { "x": 1, "y": 0, "z": 1 }
+    } }
+  ],
+  "textures": {
+    "wood": { "base": "game:block/wood/planks/generic" },
+    "red": { "base": "game:block/leather/red" },
+    "bauxite": { "base": "game:block/stone/rock/bauxite1" },
+    "chalk": { "base": "game:block/stone/rock/chalk1" },
+    "chert": { "base": "game:block/stone/rock/chert1" },
+    "claystone": { "base": "game:block/stone/rock/claystone1" },
+    "conglomerate": { "base": "game:block/stone/rock/conglomerate1" },
+    "limestone": { "base": "game:block/stone/rock/limestone1" },
+    "sandstone": { "base": "game:block/stone/rock/sandstone1" },
+    "shale": { "base": "game:block/stone/rock/shale1" },
+    "phyllite": { "base": "game:block/stone/rock/phyllite1" },
+    "slate": { "base": "game:block/stone/rock/slate1" },
+    "andesite": { "base": "game:block/stone/rock/andesite1" },
+    "basalt": { "base": "game:block/stone/rock/basalt1" },
+    "kimberlite": { "base": "game:block/stone/rock/kimberlite1" },
+    "peridotite": { "base": "game:block/stone/rock/peridotite1" },
+    "scoria": { "base": "game:block/stone/rock/scoria1" },
+    "tuff": { "base": "game:block/stone/rock/tuff1" },
+    "greenmarble": { "base": "game:block/stone/rock/greenmarble1" },
+    "redmarble": { "base": "game:block/stone/rock/redmarble1" },
+    "whitemarble": { "base": "game:block/stone/rock/whitemarble1" },
+    "halite": { "base": "game:block/stone/rock/halite1" },
+    "obsidian": { "base": "game:block/stone/rock/obsidian1" },
+    "suevite": { "base": "game:block/stone/rock/suevite1" },
+    "travertine": { "base": "game:block/stone/rock/travertine1" },
+    "oak": { "base": "game:block/wood/debarked/oak" },
+    "iron": { "base": "game:block/metal/sheet-plain/iron2" },
+    "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
+    "temporal": { "base": "game:item/resource/temporalgear" },
+    "maple": { "base": "game:block/wood/debarked/maple" },
+    "steel": { "base": "game:block/metal/sheet-plain/steel1" },
+    "granite": { "base": "game:block/stone/rock/granite1" },
+    "brass": { "base": "game:block/metal/sheet-plain/brass3" }
+  },
+  "attributes": { "handbook": { "include": true, "extraSections": [
+    { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-text-ground-surveyor" }
+  ] } },
+  "creativeinventory": { "general": ["*"], "gearwright": ["*"] },
+  "blockmaterial": "Wood",
+  "resistance": 6,
+  "lightAbsorption": 0,
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "maxStackSize": 1,
+  "sounds": { "hit": "game:block/planks", "break": "game:block/planks", "place": "game:block/planks", "walk": "game:walk/wood" },
+  "guiTransform": { "translation": { "x": 0, "y": -0.8, "z": 0 }, "scale": 0.35 },
+  "tpHandTransform": { "scale": 0.2 },
+  "groundTransform": { "scale": 0.3 }
+}

@@ -1,4 +1,5 @@
 using System;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -6,7 +7,7 @@ using Vintagestory.API.MathTools;
 namespace Gearwright.Mechanics;
 
 /// <summary>Draws both live shaft networks and phase-driven orbiting pawls.</summary>
-internal sealed class OverrunningTransmissionRenderer : IRenderer, IDisposable
+internal sealed class OverrunningTransmissionRenderer : BlockEntityRenderer
 {
     private const float PawlMountRadius = 5.82f / 16f;
     private const float PawlPivotLead = .62f / 16f;
@@ -33,7 +34,7 @@ internal sealed class OverrunningTransmissionRenderer : IRenderer, IDisposable
 
     public OverrunningTransmissionRenderer(
         BEBehaviorMPOverrunningTransmission transmission,
-        ICoreClientAPI capi)
+        ICoreClientAPI capi) : base(transmission.Owner, capi)
     {
         this.transmission = transmission;
         this.capi = capi;
@@ -58,10 +59,10 @@ internal sealed class OverrunningTransmissionRenderer : IRenderer, IDisposable
         }
     }
 
-    public double RenderOrder => .5;
-    public int RenderRange => 48;
+    public override double RenderOrder => .5;
+    public override int RenderRange => 48;
 
-    public void OnRenderFrame(float deltaTime, EnumRenderStage stage)
+    protected override void RenderFrame(float deltaTime, EnumRenderStage stage)
     {
         bool available = transmission.TryGetRotorState(out OverrunningRotorState current);
         if (available)
@@ -225,7 +226,7 @@ internal sealed class OverrunningTransmissionRenderer : IRenderer, IDisposable
         return 0;
     }
 
-    public void Dispose()
+    protected override void DisposeResources()
     {
         sound.Dispose();
         foreach (MeshRef mesh in inputMeshes) mesh.Dispose();

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "rubricStatus": "Historical trial under the original six-criterion rubric. The current workflow starts three entrants and adds a double-weight modeled-mechanism requirement. These scores do not certify omitted transmission internals; models need a mechanism pass before runtime promotion.",
+  "brief": "Autonomous temporal-gear cartography table for storing and sharing map markers between players and future marker-producing machines. No external power or fuel. Explore approximately 2 wide by 2 high by 1 deep blocks. Review models and animations only.",
+  "workflow": "skills/vintage-story-modeling/references/tournament.md",
+  "model": "gpt-6.1-sol",
+  "maximumRounds": 5,
+  "criteria": ["implementation creativity", "execution quality", "interesting without clutter", "adherence to existing designs", "clipping and clearances", "animation quality"],
+  "scale": "Equal weights; each criterion 0 to 5; maximum total 30. Scores are coordinator judgment, not measured engine quality. Unresolved interference blocks final selection regardless of total.",
+  "dispatch": "Four independent first-round Sol entrants in two waves because the coordinator leaves three simultaneous worker slots. Three promising branches receive fresh Sol refiners with compact evidence and feedback.",
+  "rounds": [
+    {
+      "round": 1,
+      "evidence": "Strict-texture CPU photoshoot: identical orthographic scale, target, lighting, front/back/left/right/top/oblique views and five phases. OBB audit includes every 15 frames, keyframes, interval midpoints and loop boundary. Stationary construction joints and within-assembly joints are excluded; named bearing contacts are reported explicitly.",
+      "entries": [
+        {
+          "candidate": "a-drafting",
+          "sourceSha256": "fc52099f3bab1de1c7f3918ab95919daa8159bfcff7c6b58da3263a16516517d",
+          "parent": null,
+          "seconds": 48,
+          "scores": [4, 3, 4, 4, 1, 3],
+          "total": 19,
+          "unapprovedCollisionPairs": 46,
+          "decision": "refine",
+          "observations": "Strongest open drafting-table silhouette and clear large map; light XY plotting mechanism is readable. Temporal rim and teeth intersect pedestal, pen enters map/board at touchdown, spindle corners catch spokes and the small reduction is not a convincing drive. Front depth slightly exceeds envelope.",
+          "feedback": "Preserve the map and open frame. Correct pen touchdown, support clockwork clear of wheel, provide a credible enclosed transfer to screw, reveal a small anchored plotting head, maintain exact named-pose loop closure and full block bounds. No blanket collision exceptions."
+        },
+        {
+          "candidate": "b-triangulator",
+          "sourceSha256": "c4aceb399eac4900e4544b26c19d7a4f9390a6cdaed3aa951bc9136637b0e468",
+          "parent": null,
+          "seconds": 50,
+          "scores": [4, 2, 3, 4, 3, 3],
+          "total": 19,
+          "unapprovedCollisionPairs": 8,
+          "decision": "refine",
+          "observations": "Distinct shallow survey desk with twin tools and a hand-drawn chart. Working view shows blank back of tall clock board and hides temporal source. Straight support beams pierce inclined-board region; knee braces lean outward. Spindle corners intersect spokes. Ninety-degree symmetric gear endpoint hides a named-joint pose jump.",
+          "feedback": "Use open front-readable clock cage, underside supports, inward knees and supported enclosed arm drive. Make instrument phases deliberate rather than generic wagging. Close wheel joints by whole turns and trim spokes clear of pins."
+        },
+        {
+          "candidate": "c-atlas",
+          "sourceSha256": "03a65855ee2fef99bafe60dd0c76c3af087574cb3b92b03ab2a77be918e99b25",
+          "parent": null,
+          "seconds": 50.0333333333,
+          "scores": [3, 3, 4, 4, 1, 3],
+          "total": 18,
+          "unapprovedCollisionPairs": 103,
+          "decision": "eliminate",
+          "observations": "Readable broad scroll, useful archive idea and clear lifted cursor return. Roller flanges sweep through board/apron; temporal teeth catch rear roller, paper and cheek. Many repairs would preserve an argument already served more clearly by A. Not included in final catalog."
+        },
+        {
+          "candidate": "d-wayfinder",
+          "sourceSha256": "c7e8c479715d74b42f6849e63e33f1a18afb8eb5cc3c40e33c943cd2a31997c8",
+          "parent": null,
+          "seconds": 52,
+          "scores": [4, 4, 4, 4, 5, 3],
+          "total": 24,
+          "unapprovedCollisionPairs": 0,
+          "decision": "refine",
+          "observations": "Strong upright bureau alternative with legible map, open sight ring, exposed source, marker-card archive and exchange tray. Clean 107-pose audit with two justified bearing contacts. Rear input-to-head and head-to-locator drive paths are implied rather than visibly supported; locator arc needs more purposeful measuring phases.",
+          "feedback": "Keep front/map/negative space. Add a compact supported rear transmission with input and output bearing paths. Refine three slow inspection holds and settling; avoid extra ornaments and preserve the clean bounds and loop."
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "evidence": "Fresh Sol refiners implemented the retained A/B/D feedback. Coordinator inspected six views and five phases. B and D additionally passed step-5 audits (303 and 323 poses) and exact named-cuboid endpoint comparison. A passed its 105-pose moving audit but failed static support review.",
+      "entries": [
+        {
+          "candidate": "a-drafting",
+          "sourceSha256": "9bea05a5642fb2cf7a1147601b1a1ade553cbadd17d4872f9931028c71f2b557",
+          "parent": "round-1/a-drafting",
+          "seconds": 48,
+          "scores": [4, 2, 4, 4, 5, 4],
+          "total": 23,
+          "unapprovedCollisionPairs": 0,
+          "decision": "refine",
+          "observations": "Clear plotting carriage, corrected parchment touchdown, split journals and supported enclosed reversing transmission resolve moving interference. Back view exposes floating rear diagonal ends and an unsupported record drawer; moving collision checks alone cannot approve execution.",
+          "feedback": "One focused static repair: brace must join real frame members at both ends; record drawer needs an actual load path through hangers/rails to the frame. Make front board seating explicit. Preserve all movement and the clean swept envelope."
+        },
+        {
+          "candidate": "b-triangulator",
+          "sourceSha256": "3495ef2b33a1428ed3b79ae1ef9422c7b4ee0510db2c395347f06c4cfa16f2ab",
+          "parent": "round-1/b-triangulator",
+          "seconds": 50,
+          "scores": [4, 3, 4, 4, 5, 4],
+          "total": 24,
+          "unapprovedCollisionPairs": 0,
+          "decision": "eliminate-from-final-catalog",
+          "observations": "Now technically viable: open clock cage exposes the source, inward knees and sloped bearers seat correctly, arms make alternating measured sweeps, gear completes a true turn. Dense 303-pose audit is clean. Normal viewing angle still flattens the chart and hides much of the instrument action; the tall narrow clock cage and shallow board have weaker visual balance than D and less legible active work than A. Retain source as an eliminated branch, not a selectable finalist."
+        },
+        {
+          "candidate": "d-wayfinder",
+          "sourceSha256": "607a9bf6c1b9443e4c9b7fc550b12a6037f671f91e365002436b4b39389e65ea",
+          "parent": "round-1/d-wayfinder",
+          "seconds": 52,
+          "scores": [4, 4, 5, 4, 5, 4],
+          "total": 26,
+          "unapprovedCollisionPairs": 0,
+          "decision": "finalist",
+          "observations": "Supported rear cases, input axle and output quill explain the temporal-to-locator path while the front stays clear. Three inspection marks and small settling improve the sight-ring work. The upright map, archive cards and exchange tray explain the workstation role. All six views, 323 sampled poses and named-cuboid loop closure pass; two genuine bearing contacts remain explicit. Strongest overall clarity and balance."
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "evidence": "Only A required another implemented revision. Coordinator inspected the repaired back and oblique renders. A new transformed-cuboid connectivity test proves the drawer has a stationary support path to a foot; full graphics tests also sweep both finalists every five animation frames and compare every named cuboid at loop endpoints.",
+      "entries": [
+        {
+          "candidate": "a-drafting",
+          "sourceSha256": "3b1489d096e26c564d50cf0fbf9b7821e09df8e8b7bd7e93c8ae73f873f85506",
+          "parent": "round-2/a-drafting",
+          "seconds": 48,
+          "scores": [4, 4, 4, 4, 5, 4],
+          "total": 25,
+          "unapprovedCollisionPairs": 0,
+          "decision": "finalist",
+          "observations": "Rear brace now joins the two rear legs; drawer runners, hangers and underside rails transfer storage load into the board/frame; explicit corner saddles clarify front seating. Updated renders retain the open drafting silhouette and readable map. Three-band XY plotting, pen touchdown/raised travel and slow temporal input clearly express autonomous map work. Enclosed cam internals are intentionally not modeled. One real hub/spindle bearing contact remains explicit."
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "status": "awaiting-maintainer-selection",
+    "runtimePromotion": false,
+    "completedRounds": 3,
+    "finalists": ["a-drafting", "d-wayfinder"],
+    "recommended": "d-wayfinder",
+    "stopReason": "Two supported, distinct finalists pass sampled motion and loop checks. D has the clearest overall marker-workstation composition; A offers the stronger plotting-machine motion. Another round would mostly polish viable alternatives. B is technically sound but reads less clearly at normal viewing height; C was mechanically unworkable without substantial repair.",
+    "limits": "CPU stills, sampled cuboid separation and authored animation evaluation are diagnostics. No automated game or reviewer UI interaction was used. Vintage Story placement, atlas behavior and runtime playback remain for maintainer checks after model selection. Marker storage and sharing are not implemented by this design package."
+  }
+}

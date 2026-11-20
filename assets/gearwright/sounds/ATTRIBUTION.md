@@ -32,6 +32,17 @@ pour layer. Input
 hashes and logical references are retained in the audio manifest. Unmodified
 source files remain in the game installation and are not included separately.
 
+## Original Cartography Table contacts
+
+`machines/cartography-arm*.ogg`, `machines/cartography-cam*.ogg`,
+`machines/cartography-clutch*.ogg` and `machines/cartography-stamp*.ogg` are
+original Gearwright synthesis from `tools/audio/cartography_sound_assets.py`.
+The four variants of each contact use newly synthesized iron, brass, wood,
+leather and paper detail; no sampled recordings are used. The separate
+`cartography-sounds.manifest.json` records their format, source method,
+waveform checks and checksums. These original assets are covered by
+Gearwright's Apache License 2.0.
+
 ## Retained third-party assets
 
 The following files remain under their existing public asset codes for
@@ -59,6 +70,15 @@ Gearwright converts these recordings to mono Ogg Vorbis, normalizes their
 levels, trims unused edges, and crossfades the water recordings for looping.
 The source creators retain their rights in the recordings; Gearwright's Apache
 License 2.0 does not replace the Pixabay Content License for these files.
+
+## Original Worldspike recordings
+
+The `machines/worldspike-selector`, `worldspike-hoist`, `worldspike-release`
+and `worldspike-impact` Ogg files, including their `-2`, `-3` and `-4`
+variants, are original Gearwright synthesis under the repository's Apache
+License 2.0. They contain no sampled recordings. The reproducible source is
+`tools/audio/worldspike_sound_assets.py`; its manifest records file hashes,
+decoded formats and waveform checks.
 
 ## Researched mechanical sound candidates
 

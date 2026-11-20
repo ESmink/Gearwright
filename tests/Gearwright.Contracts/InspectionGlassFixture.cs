@@ -161,14 +161,17 @@ internal static class InspectionGlassFixture
                 }
                 return null;
             });
-            var accessor = Stub.Create<IBlockAccessor>((method, _) => method.Name == "GetLightRGBs" ? new Vec4f(1, 1, 1, 1) : null);
+            BlockEntityPneumaticTransport? host = null;
+            IWorldChunk chunk = Stub.Create<IWorldChunk>((_, _) => null);
+            var accessor = Stub.Create<IBlockAccessor>((method, _) => method.Name switch
+            { "GetLightRGBs" => new Vec4f(1, 1, 1, 1), "GetBlockEntity" => host, "GetChunkAtBlockPos" => chunk, _ => null });
             var player = Stub.Create<IClientPlayer>((method, _) => method.Name == "get_Entity" ? new EntityPlayer() : null);
             var world = Stub.Create<IClientWorldAccessor>((method, _) => method.Name switch
             { "get_BlockAccessor" => accessor, "get_Player" => player, _ => null });
             var events = Stub.Create<IClientEventAPI>((_, _) => null);
             var api = Stub.Create<ICoreClientAPI>((method, _) => method.Name switch
             { "get_World" => world, "get_Render" => render, "get_Event" => events, _ => null });
-            var host = new BlockEntityPneumaticTransport { Api = api, Pos = new(0, 0, 0) };
+            host = new BlockEntityPneumaticTransport { Api = api, Pos = new(0, 0, 0) };
             Set(host, "Block", new Block { Code = new("gearwright:pneumatic-tube") });
             host.State.Input = BlockFacing.WEST; host.State.Output = BlockFacing.EAST;
             using var renderer = new PneumaticRenderer(host, api);
@@ -188,6 +191,12 @@ internal static class InspectionGlassFixture
                 uniforms["alphaTest"] is float threshold && threshold < 64f / 255 && ubo.Identity,
                 "The OIT stage retains 25% glass and the engine's weighted blending without redrawing hardware");
             check(!depthWrite && cull, "Glass rendering preserves the OIT stage's depth state and restores culling after draws or failures");
+            host = null;
+            renderer.OnRenderFrame(.016f, EnumRenderStage.OIT);
+            renderer.OnRenderFrame(.016f, EnumRenderStage.Opaque);
+            renderer.Dispose();
+            check(opaqueDraws == 1 && glassDraws == 1,
+                "A removed pneumatic machine cannot draw hardware or glass from a stale frame callback");
         }
     }
 

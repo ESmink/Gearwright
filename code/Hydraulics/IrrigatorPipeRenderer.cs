@@ -1,4 +1,5 @@
 using System;
+using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
@@ -6,7 +7,7 @@ using Vintagestory.API.MathTools;
 namespace Gearwright.Hydraulics;
 
 /// <summary>Spawns pressure-scaled drops from the three drilled outlets.</summary>
-internal sealed class IrrigatorPipeRenderer : IRenderer, IDisposable
+internal sealed class IrrigatorPipeRenderer : BlockEntityRenderer
 {
     private const int ParticleAlpha = 72;
     private readonly BlockEntityIrrigatorPipe pipe;
@@ -14,16 +15,16 @@ internal sealed class IrrigatorPipeRenderer : IRenderer, IDisposable
     private float particleAccumulator;
     private int nextOutlet;
 
-    public IrrigatorPipeRenderer(BlockEntityIrrigatorPipe pipe, ICoreClientAPI capi)
+    public IrrigatorPipeRenderer(BlockEntityIrrigatorPipe pipe, ICoreClientAPI capi) : base(pipe, capi)
     {
         this.pipe = pipe;
         this.capi = capi;
     }
 
-    public double RenderOrder => .5;
-    public int RenderRange => 48;
+    public override double RenderOrder => .5;
+    public override int RenderRange => 48;
 
-    public void OnRenderFrame(float deltaTime, EnumRenderStage stage)
+    protected override void RenderFrame(float deltaTime, EnumRenderStage stage)
     {
         if (pipe.CurrentContentCode == null || pipe.ContentAmountLitres <= 0 ||
             PipeContent.IsSteam(pipe.CurrentContentCode)) return;
@@ -102,5 +103,5 @@ internal sealed class IrrigatorPipeRenderer : IRenderer, IDisposable
     private static double RandomBetween(Random random, double minimum, double maximum) =>
         minimum + (maximum - minimum) * random.NextDouble();
 
-    public void Dispose() { }
+    protected override void DisposeResources() { }
 }

@@ -21,12 +21,19 @@ internal static class Program
 
     public static int Main(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--model-pose-probe") return ModelPoseFixture.VerifyFile(args[1]);
+        if (args.Length == 2 && args[0] == "--cartography-rig-probe") return ModelPoseFixture.VerifyFile(args[1], runtimeRig: true);
+        if (args.Contains("--cartography-renderer")) { CartographyRendererFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--surveyor")) { GroundSurveyorFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--model-poses")) { ModelPoseFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--cartography")) { CartographyMapFixture.Run(Check); CartographyInputFixture.Run(Check); CartographySharingFixture.Run(Check); CartographyMarkerFixture.Run(Check); CartographyTableFixture.Run(Check); CartographyTableTransportFixture.Run(Check); CartographyRigFixture.Run(Check); CartographySurfaceFixture.Run(Check); CartographyAudioFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Length == 2 && args[0] == "--printer-preview") { PneumaticPrinterPaperFixture.Preview(args[1]); return 0; }
         if (args.Length == 3 && args[0] == "--pneumatic-crash") return PneumaticPersistenceFixture.CrashChild(args[1], args[2]);
         if (args.Contains("--audio")) { MachineAudioFixture.Run(Check); PneumaticTransportFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Contains("--router")) { PneumaticRouterFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Contains("--stockkeeper")) { PneumaticStockkeeperFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Contains("--glass")) { InspectionGlassFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--renderers")) { RendererLifetimeFixture.Run(Check); BellowsRendererFixture.Run(Check); InspectionGlassFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Contains("--pneumatic"))
         {
             PneumaticAirFixture.Run(Check);
@@ -39,6 +46,18 @@ internal static class Program
             return failures == 0 ? 0 : 1;
         }
         NewDocumentsUseCurrentSchema();
+        ModelPoseFixture.Run(Check);
+        CartographyMapFixture.Run(Check);
+        CartographyInputFixture.Run(Check);
+        CartographySharingFixture.Run(Check);
+        CartographyMarkerFixture.Run(Check);
+        CartographyTableFixture.Run(Check);
+        CartographyTableTransportFixture.Run(Check);
+        CartographyRigFixture.Run(Check);
+        CartographyRendererFixture.Run(Check);
+        CartographySurfaceFixture.Run(Check);
+        GroundSurveyorFixture.Run(Check);
+        CartographyAudioFixture.Run(Check);
         SchemaZeroMigratesWithoutLosingUnknownData();
         CurrentSchemaRoundTripPreservesUnknownData();
         FutureSchemasAreReadOnly();
@@ -82,6 +101,7 @@ internal static class Program
         PneumaticPlacementFixture.Run(Check);
         PneumaticPersistenceFixture.Run(Check);
         BellowsRendererFixture.Run(Check);
+        RendererLifetimeFixture.Run(Check);
         InspectionGlassFixture.Run(Check);
         PumpTimingFixture.Run(Check);
         PumpLiquidSurfaceMeetsItsSidesBelowThePiston();

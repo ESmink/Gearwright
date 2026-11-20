@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import json
 import math
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -20,9 +18,8 @@ from PySide6.QtOpenGL import (
 )
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
 
-from .animation import apply_animation
 from .assets import AssetError, AssetResolver, permissive_json, texture_mapping
-from .geometry import Triangle, bounds, triangles
+from .live_mesh import DrawRange, PreparedMesh
 
 
 GL_BLEND = 0x0BE2
@@ -93,16 +90,6 @@ void main() {
 """
 
 
-@dataclass
-class _GpuBatch:
-    texture: str
-    transparent: bool
-    center: np.ndarray
-    count: int
-    buffer: QOpenGLBuffer
-    vao: QOpenGLVertexArrayObject
-
-
 def camera_position(azimuth: float, elevation: float, distance: float, target: list[float]) -> np.ndarray:
     elevation_radians = math.radians(max(-89.0, min(89.0, elevation)))
     azimuth_radians = math.radians(azimuth)
@@ -112,16 +99,6 @@ def camera_position(azimuth: float, elevation: float, distance: float, target: l
         target[1] + math.sin(elevation_radians) * distance,
         target[2] + math.cos(azimuth_radians) * horizontal,
     ), dtype=float)
-
-
-def _triangle_rows(items: list[Triangle]) -> np.ndarray:
-    rows: list[np.ndarray] = []
-    for triangle in items:
-        normal = np.repeat(triangle.normal[np.newaxis, :], 3, axis=0)
-        glow = np.full((3, 1), float(triangle.glow) / 255.0)
-        opacity = np.full((3, 1), float(triangle.opacity))
-        rows.append(np.concatenate((triangle.vertices, triangle.uvs, normal, glow, opacity), axis=1))
-    return np.asarray(np.concatenate(rows), dtype=np.float32)
 
 
 class LiveModelViewport(QOpenGLWidget):
@@ -138,12 +115,15 @@ class LiveModelViewport(QOpenGLWidget):
         self.shape_path: Path | None = None
         self.animation_code = ""
         self.frame = 0.0
-        self.scene_triangles: list[Triangle] = []
+        self.mesh: PreparedMesh | None = None
         self.texture_payloads: dict[str, bytes | None] = {"missing": None}
         self.texture_objects: dict[str, QOpenGLTexture] = {}
-        self.batches: list[_GpuBatch] = []
+        self.vertex_buffer: QOpenGLBuffer | None = None
+        self.vertex_array: QOpenGLVertexArrayObject | None = None
+        self.buffer_bytes = 0
         self.program: QOpenGLShaderProgram | None = None
         self.scene_dirty = False
+        self.pose_dirty = False
         self.textures_dirty = False
         self.azimuth = 28.0
         self.elevation = 12.0
@@ -171,9 +151,10 @@ class LiveModelViewport(QOpenGLWidget):
         self.update()
 
     def fit_model(self) -> None:
-        if not self.scene_triangles:
+        self._update_pose()
+        if self.mesh is None or not len(self.mesh.rows):
             return
-        minimum, maximum = bounds(self.scene_triangles)
+        minimum, maximum = self.mesh.bounds()
         center = (minimum + maximum) * .5
         extent = maximum - minimum
         self.target = [float(value) for value in center]
@@ -190,7 +171,10 @@ class LiveModelViewport(QOpenGLWidget):
         self.frame = frame
         self.texture_payloads, warnings = self._resolve_textures(self.base_shape)
         self.textures_dirty = True
-        self._rebuild_geometry()
+        self.mesh = PreparedMesh(self.base_shape)
+        self.pose_dirty = bool(animation)
+        self.scene_dirty = True
+        self.update()
         if warnings:
             self.sceneStatus.emit("; ".join(warnings))
         else:
@@ -203,16 +187,16 @@ class LiveModelViewport(QOpenGLWidget):
             return
         self.animation_code = animation
         self.frame = float(frame)
-        self._rebuild_geometry()
-
-    def _rebuild_geometry(self) -> None:
-        if self.base_shape is None:
-            self.scene_triangles = []
-        else:
-            posed = apply_animation(self.base_shape, self.animation_code, self.frame, mode="loop") if self.animation_code else self.base_shape
-            self.scene_triangles = triangles(posed)
-        self.scene_dirty = True
+        # Qt coalesces update requests. Only evaluate the newest requested pose
+        # when a paint is due, rather than doing work for every slider event.
+        self.pose_dirty = True
         self.update()
+
+    def _update_pose(self) -> None:
+        if self.pose_dirty and self.mesh is not None:
+            self.mesh.set_pose(self.animation_code, self.frame)
+            self.pose_dirty = False
+            self.scene_dirty = True
 
     def _resolve_textures(self, shape: dict[str, Any]) -> tuple[dict[str, bytes | None], list[str]]:
         sources = [path for path in (self.vintage_story, self.project_root) if path is not None]
@@ -253,12 +237,16 @@ class LiveModelViewport(QOpenGLWidget):
         if not self.program.link():
             raise RuntimeError(self.program.log())
         self.scene_dirty = True
+        self.textures_dirty = True
 
-    def _release_batches(self) -> None:
-        for batch in self.batches:
-            batch.buffer.destroy()
-            batch.vao.destroy()
-        self.batches.clear()
+    def _release_geometry(self) -> None:
+        if self.vertex_buffer is not None:
+            self.vertex_buffer.destroy()
+            self.vertex_buffer = None
+        if self.vertex_array is not None:
+            self.vertex_array.destroy()
+            self.vertex_array = None
+        self.buffer_bytes = 0
 
     def _release_textures(self) -> None:
         for texture in self.texture_objects.values():
@@ -266,7 +254,7 @@ class LiveModelViewport(QOpenGLWidget):
         self.texture_objects.clear()
 
     def _release_scene(self) -> None:
-        self._release_batches()
+        self._release_geometry()
         self._release_textures()
 
     def _create_texture(self, data: bytes | None) -> QOpenGLTexture:
@@ -285,49 +273,42 @@ class LiveModelViewport(QOpenGLWidget):
         texture.setWrapMode(QOpenGLTexture.CoordinateDirection.DirectionT, QOpenGLTexture.WrapMode.Repeat)
         return texture
 
-    def _create_batch(self, texture: str, transparent: bool, items: list[Triangle]) -> _GpuBatch:
+    def _create_geometry_buffer(self) -> None:
         if self.program is None:
             raise RuntimeError("OpenGL program is not initialized")
-        data = _triangle_rows(items)
-        vao = QOpenGLVertexArrayObject(self)
+        vao = self.vertex_array = QOpenGLVertexArrayObject(self)
         vao.create()
         vao.bind()
-        buffer = QOpenGLBuffer(QOpenGLBuffer.Type.VertexBuffer)
+        buffer = self.vertex_buffer = QOpenGLBuffer(QOpenGLBuffer.Type.VertexBuffer)
         buffer.create()
         buffer.bind()
-        buffer.setUsagePattern(QOpenGLBuffer.UsagePattern.DynamicDraw if transparent else QOpenGLBuffer.UsagePattern.StaticDraw)
-        buffer.allocate(data.tobytes(), data.nbytes)
+        buffer.setUsagePattern(QOpenGLBuffer.UsagePattern.DynamicDraw)
         self.program.bind()
-        stride = data.shape[1] * 4
+        stride = 10 * 4
         for location, offset, size in ((0, 0, 3), (1, 12, 2), (2, 20, 3), (3, 32, 1), (4, 36, 1)):
             self.program.enableAttributeArray(location)
             self.program.setAttributeBuffer(location, GL_FLOAT, offset, size, stride)
         self.program.release()
         buffer.release()
         vao.release()
-        center = np.mean(np.concatenate([item.vertices for item in items]), axis=0)
-        return _GpuBatch(texture, transparent, center, len(data), buffer, vao)
 
     def _upload_scene(self) -> None:
-        self._release_batches()
         if self.textures_dirty:
             self._release_textures()
             for key, payload in self.texture_payloads.items():
                 self.texture_objects[key] = self._create_texture(payload)
             self.textures_dirty = False
-        opaque: dict[str, list[Triangle]] = {}
-        transparent: list[Triangle] = []
-        for triangle in self.scene_triangles:
-            if triangle.alpha_mode == "transparent":
-                transparent.append(triangle)
+        if self.mesh is not None and len(self.mesh.rows):
+            if self.vertex_buffer is None:
+                self._create_geometry_buffer()
+            data = self.mesh.rows
+            self.vertex_buffer.bind()
+            if self.buffer_bytes != data.nbytes:
+                self.vertex_buffer.allocate(data.tobytes(), data.nbytes)
+                self.buffer_bytes = data.nbytes
             else:
-                opaque.setdefault(triangle.texture, []).append(triangle)
-        for texture, items in opaque.items():
-            self.batches.append(self._create_batch(texture, False, items))
-        # Transparent triangles stay independent so their global draw order can
-        # follow the camera instead of being accidentally grouped by texture.
-        for triangle in transparent:
-            self.batches.append(self._create_batch(triangle.texture, True, [triangle]))
+                self.vertex_buffer.write(0, data.tobytes(), data.nbytes)
+            self.vertex_buffer.release()
         self.scene_dirty = False
 
     def _matrix(self) -> QMatrix4x4:
@@ -350,18 +331,23 @@ class LiveModelViewport(QOpenGLWidget):
         gl.glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
         if self.program is None:
             return
+        self._update_pose()
         if self.scene_dirty:
             self._upload_scene()
+        if self.mesh is None or not len(self.mesh.rows) or self.vertex_array is None:
+            return
         self.program.bind()
         self.program.setUniformValue("mvp", self._matrix())
         self.program.setUniformValue("colorTexture", 0)
-        opaque = [batch for batch in self.batches if not batch.transparent]
-        transparent = [batch for batch in self.batches if batch.transparent]
+        self.vertex_array.bind()
+        opaque = [batch for batch in self.mesh.draw_ranges if not batch.transparent]
+        transparent = [batch for batch in self.mesh.draw_ranges if batch.transparent]
         for batch in opaque:
             self._draw_batch(batch, 0)
         if transparent:
             position = camera_position(self.azimuth, self.elevation, self.distance, self.target)
-            transparent.sort(key=lambda batch: float(np.linalg.norm(batch.center - position)), reverse=True)
+            distances = np.sum((self.mesh.centers - position) ** 2, axis=1)
+            transparent.sort(key=lambda batch: distances[batch.first // 3], reverse=True)
             gl.glEnable(GL_BLEND)
             gl.glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
             gl.glDepthMask(False)
@@ -369,9 +355,10 @@ class LiveModelViewport(QOpenGLWidget):
                 self._draw_batch(batch, 1)
             gl.glDepthMask(True)
             gl.glDisable(GL_BLEND)
+        self.vertex_array.release()
         self.program.release()
 
-    def _draw_batch(self, batch: _GpuBatch, transparent: int) -> None:
+    def _draw_batch(self, batch: DrawRange, transparent: int) -> None:
         if self.program is None:
             return
         texture = self.texture_objects.get(batch.texture, self.texture_objects.get("missing"))
@@ -379,9 +366,7 @@ class LiveModelViewport(QOpenGLWidget):
             return
         self.program.setUniformValue("transparentPass", transparent)
         texture.bind(0)
-        batch.vao.bind()
-        self.context().functions().glDrawArrays(GL_TRIANGLES, 0, batch.count)
-        batch.vao.release()
+        self.context().functions().glDrawArrays(GL_TRIANGLES, batch.first, batch.count)
         texture.release(0)
 
     def mousePressEvent(self, event: QMouseEvent) -> None:

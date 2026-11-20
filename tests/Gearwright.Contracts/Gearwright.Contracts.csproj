@@ -12,14 +12,35 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Reference Include="OpenTK.Windowing.Common"><HintPath>$(VintageStoryPath)\Lib\OpenTK.Windowing.Common.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="OpenTK.Windowing.GraphicsLibraryFramework"><HintPath>$(VintageStoryPath)\Lib\OpenTK.Windowing.GraphicsLibraryFramework.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="OpenTK.Windowing.Desktop"><HintPath>$(VintageStoryPath)\Lib\OpenTK.Windowing.Desktop.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="OpenTK.Core"><HintPath>$(VintageStoryPath)\Lib\OpenTK.Core.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="OpenTK.Input"><HintPath>$(VintageStoryPath)\Lib\OpenTK.Input.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="OpenTK.Graphics"><HintPath>$(VintageStoryPath)\Lib\OpenTK.Graphics.dll</HintPath><Private>true</Private></Reference>
     <Reference Include="cairo-sharp"><HintPath>$(VintageStoryPath)\Lib\cairo-sharp.dll</HintPath><Private>true</Private></Reference>
     <Compile Include="Program.cs" />
+    <Compile Include="ModelPoseFixture.cs" />
+    <Compile Include="CartographyMapFixture.cs" />
+    <Compile Include="CartographyInputFixture.cs" />
+    <Compile Include="CartographySharingFixture.cs" />
+    <Compile Include="CartographyMarkerFixture.cs" />
+    <Compile Include="CartographyTableFixture.cs" />
+    <Compile Include="CartographyTableTransportFixture.cs" />
+    <Compile Include="CartographyRigFixture.cs" />
+    <Compile Include="CartographyRendererFixture.cs" />
+    <Compile Include="CartographyMeshFixture.cs" />
+    <Compile Include="CartographySurfaceFixture.cs" />
+    <Compile Include="GroundSurveyorFixture.cs" />
+    <Compile Include="WorldspikeRangeFixture.cs" />
+    <Compile Include="CartographyAudioFixture.cs" />
     <Compile Include="MachineAudioFixture.cs" />
     <Compile Include="HydraulicAudioFixture.cs" />
     <Compile Include="MechanicalAudioFixture.cs" />
     <Compile Include="OverrunningTransmissionFixture.cs" />
     <Compile Include="PumpCircuitFixture.cs" />
     <Compile Include="..\..\code\**\*.cs" LinkBase="Runtime" />
+    <EmbeddedResource Include="..\..\code\Cartography\worldspike-stones.json" LogicalName="Gearwright.WorldspikeStones" />
     <Compile Include="PumpRuntimeFixture.cs" />
     <Compile Include="ReciprocatingDriveFixture.cs" />
     <Compile Include="LargeBellowsFixture.cs" />
@@ -37,6 +58,7 @@
     <Reference Include="SQLitePCLRaw.batteries_v2"><HintPath>$(VintageStoryPath)\Lib\SQLitePCLRaw.batteries_v2.dll</HintPath><Private>true</Private></Reference>
     <Reference Include="SQLitePCLRaw.provider.e_sqlite3"><HintPath>$(VintageStoryPath)\Lib\SQLitePCLRaw.provider.e_sqlite3.dll</HintPath><Private>true</Private></Reference>
     <Compile Include="BellowsRendererFixture.cs" />
+    <Compile Include="RendererLifetimeFixture.cs" />
     <Compile Include="InspectionGlassFixture.cs" />
     <Compile Include="PumpTimingFixture.cs" />
     <Compile Include="PipePressureFixture.cs" />
@@ -80,7 +102,26 @@
 
   <ItemGroup>
     <None Include="fixtures\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\blocktypes\cartography-table.json"
+          Link="runtime-blocktypes\cartography-table.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\blocktypes\ground-surveyor.json"
+          Link="runtime-blocktypes\ground-surveyor.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\blocktypes\ground-surveyor-oriented.json"
+          Link="runtime-blocktypes\ground-surveyor-oriented.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\shapes\block\cartography-table-mechanism.json"
+          Link="runtime-shapes\cartography-table-mechanism.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\shapes\block\worldspike-*.json"
+          Link="runtime-shapes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(VintageStoryPath)\assets\survival\worldgen\rockstrata.json"
+          Link="runtime-worldgen\rockstrata.json" CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('$(VintageStoryPath)\assets\survival\worldgen\rockstrata.json')" />
+    <None Include="$(VintageStoryPath)\assets\survival\worldgen\geologicprovinces.json"
+          Link="runtime-worldgen\geologicprovinces.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(VintageStoryPath)\assets\survival\worldgen\schematics\surface\housetiny\tiny1.json"
+          Link="runtime-worldgen\tiny1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(VintageStoryPath)\Lib\libcairo-2.dll" Link="libcairo-2.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(VintageStoryPath)\Lib\libcairo-2.dll')" />
+    <None Include="$(VintageStoryPath)\Lib\*nanosvg*" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(VintageStoryPath)\assets\survival\textures\icons\worldmap\vessel.svg" Link="runtime-worldgen\vessel.svg" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(VintageStoryPath)\Lib\e_sqlite3.dll" Link="e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(VintageStoryPath)\Lib\e_sqlite3.dll')" />
     <None Include="$(VintageStoryPath)\assets\game\shaders\standard.fsh"
           Link="sdk\standard.fsh" CopyToOutputDirectory="PreserveNewest" />

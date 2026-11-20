@@ -1,0 +1,6 @@
+{
+  "sedimentary": ["bauxite", "chalk", "chert", "claystone", "conglomerate", "limestone", "sandstone", "shale"],
+  "metamorphic": ["phyllite", "slate"],
+  "igneous": ["andesite", "basalt", "granite", "kimberlite", "peridotite", "scoria", "tuff"],
+  "special": ["greenmarble", "redmarble", "whitemarble", "halite", "obsidian", "suevite", "travertine"]
+}

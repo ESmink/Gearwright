@@ -27,6 +27,11 @@ $python = Resolve-GearwrightPython -PythonPath $PythonPath
 Assert-GearwrightPythonDependencies -Python $python
 $env:PYTHONPATH = Join-Path $root "tools\graphics"
 $selector = if (-not [string]::IsNullOrWhiteSpace($Definition)) { $Definition } else { $Model }
+if ([string]::IsNullOrWhiteSpace($selector) -or $selector -match 'ground_surveyor') {
+    $game = Find-VintageStoryInstall $VintageStoryPath
+    $dialCode = Invoke-GearwrightPython $python @("-m", "graphics.recipes.worldspike_dial", "--vintage-story", $game)
+    if ($dialCode -ne 0) { throw "Worldspike dial texture build failed." }
+}
 $arguments = @("-m", "gearwright_graphics.cli", "build", "--root", $root)
 if (-not [string]::IsNullOrWhiteSpace($selector)) { $arguments += @("--definition", $selector) }
 $exitCode = Invoke-GearwrightPython $python $arguments

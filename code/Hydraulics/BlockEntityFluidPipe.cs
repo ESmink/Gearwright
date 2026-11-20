@@ -55,6 +55,7 @@ public partial class BlockEntityFluidPipe : BlockEntityHydraulicNode
         base.Initialize(api);
         if (api is ICoreClientAPI capi)
         {
+            StopClientPresentation();
             soundController = new HydraulicPipeSoundController(this, capi);
             soundTickListenerId = RegisterGameTickListener(
                 soundController.Update, 100, api.World.Rand.Next(100));
@@ -238,6 +239,7 @@ public partial class BlockEntityFluidPipe : BlockEntityHydraulicNode
     {
         StopClientPresentation();
         base.OnBlockRemoved();
+        Gearwright.Rendering.MachineChunkRedraw.AfterRemoval(Api, Pos);
     }
 
     public override void OnBlockUnloaded()
@@ -384,12 +386,8 @@ public partial class BlockEntityFluidPipe : BlockEntityHydraulicNode
         }
         soundController?.Dispose();
         soundController = null;
-        if (renderer != null && Api is ICoreClientAPI capi)
-        {
-            capi.Event.UnregisterRenderer(renderer, EnumRenderStage.Opaque);
-            renderer.Dispose();
-            renderer = null;
-        }
+        renderer?.Dispose();
+        renderer = null;
     }
 
     internal void EnableReciprocalPort(BlockFacing face)
