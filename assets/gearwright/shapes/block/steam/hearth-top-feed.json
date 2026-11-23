@@ -1,0 +1,150 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/bituminous",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay"
+  },
+  "elements": [
+    {
+      "name": "feed-collar-front",
+      "from": [
+        4.2,
+        16.0,
+        4.2
+      ],
+      "to": [
+        11.8,
+        16.55,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "feed-collar-back",
+      "from": [
+        4.2,
+        16.0,
+        11.25
+      ],
+      "to": [
+        11.8,
+        16.55,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "feed-collar-left",
+      "from": [
+        4.2,
+        16.0,
+        4.75
+      ],
+      "to": [
+        4.75,
+        16.55,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "feed-collar-right",
+      "from": [
+        11.25,
+        16.0,
+        4.75
+      ],
+      "to": [
+        11.8,
+        16.55,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    }
+  ]
+}

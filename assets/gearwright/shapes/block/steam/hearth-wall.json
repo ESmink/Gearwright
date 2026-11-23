@@ -1,0 +1,54 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/bituminous",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay"
+  },
+  "elements": [
+    {
+      "name": "masonry-0-0",
+      "from": [
+        1.2,
+        1.5,
+        0
+      ],
+      "to": [
+        14.8,
+        14.9,
+        1.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "down": {
+          "texture": "#brick"
+        }
+      }
+    }
+  ]
+}

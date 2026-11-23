@@ -1,0 +1,93 @@
+{
+  "code": "steamshaft",
+  "class": "GearwrightSteamEngine",
+  "entityClass": "GearwrightSteamMachine",
+  "variantgroups": [
+    {
+      "code": "rotation",
+      "states": [
+        "we",
+        "ns"
+      ]
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "GearwrightSteamEngineDrive"
+    }
+  ],
+  "shape": {
+    "base": "gearwright:block/gearwright-empty"
+  },
+  "shapeInventory": {
+    "base": "gearwright:block/steam/shaft-bare"
+  },
+  "textures": {
+    "oak": {
+      "base": "game:block/wood/debarked/oak"
+    },
+    "iron": {
+      "base": "game:block/metal/sheet-plain/iron2"
+    },
+    "copper": {
+      "base": "game:block/metal/sheet/copper1"
+    },
+    "bronze": {
+      "base": "game:block/metal/sheet/tinbronze1"
+    },
+    "refractory": {
+      "base": "game:block/clay/refractory/tier1/side"
+    }
+  },
+  "drops": [
+    {
+      "type": "block",
+      "code": "gearwright:steamshaft-we"
+    }
+  ],
+  "attributes": {
+    "handbook": {
+      "include": true,
+      "extraSections": [
+        {
+          "title": "gearwright:handbook-title-how-to-use",
+          "text": "gearwright:handbook-text-steamshaft"
+        }
+      ]
+    },
+    "mechanicalPower": {
+      "renderer": "generic"
+    }
+  },
+  "blockmaterial": "Metal",
+  "resistance": 4,
+  "maxStackSize": 16,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/metaldoor-place",
+    "hit": "game:block/heavymetal-hit",
+    "break": "game:block/heavymetal-hit2"
+  },
+  "creativeinventory": {
+    "general": [
+      "*-we"
+    ],
+    "gearwright": [
+      "*-we"
+    ]
+  },
+  "collisionSelectionBox": {
+    "x1": 0,
+    "y1": 0,
+    "z1": 0,
+    "x2": 1,
+    "y2": 0.67,
+    "z2": 1
+  }
+}

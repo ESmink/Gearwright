@@ -1,0 +1,3442 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay"
+  },
+  "elements": [
+    {
+      "name": "bay-1",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "rotationOrigin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "bay-1-runner-0-1.1",
+          "from": [
+            1.1,
+            0,
+            0.35
+          ],
+          "to": [
+            3.6,
+            1.4,
+            15.65
+          ],
+          "faces": {
+            "north": {
+              "texture": "#oak"
+            },
+            "east": {
+              "texture": "#oak"
+            },
+            "south": {
+              "texture": "#oak"
+            },
+            "west": {
+              "texture": "#oak"
+            },
+            "up": {
+              "texture": "#oak"
+            },
+            "down": {
+              "texture": "#oak"
+            }
+          }
+        },
+        {
+          "name": "bay-1-runner-0-12.4",
+          "from": [
+            12.4,
+            0,
+            0.35
+          ],
+          "to": [
+            14.9,
+            1.4,
+            15.65
+          ],
+          "faces": {
+            "north": {
+              "texture": "#oak"
+            },
+            "east": {
+              "texture": "#oak"
+            },
+            "south": {
+              "texture": "#oak"
+            },
+            "west": {
+              "texture": "#oak"
+            },
+            "up": {
+              "texture": "#oak"
+            },
+            "down": {
+              "texture": "#oak"
+            }
+          }
+        },
+        {
+          "name": "bay-1-tie-2.0",
+          "from": [
+            3.6,
+            0.42,
+            2.0
+          ],
+          "to": [
+            12.4,
+            1.3,
+            3.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#oak"
+            },
+            "east": {
+              "texture": "#oak"
+            },
+            "south": {
+              "texture": "#oak"
+            },
+            "west": {
+              "texture": "#oak"
+            },
+            "up": {
+              "texture": "#oak"
+            },
+            "down": {
+              "texture": "#oak"
+            }
+          }
+        },
+        {
+          "name": "bay-1-tie-13.0",
+          "from": [
+            3.6,
+            0.42,
+            13.0
+          ],
+          "to": [
+            12.4,
+            1.3,
+            14.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#oak"
+            },
+            "east": {
+              "texture": "#oak"
+            },
+            "south": {
+              "texture": "#oak"
+            },
+            "west": {
+              "texture": "#oak"
+            },
+            "up": {
+              "texture": "#oak"
+            },
+            "down": {
+              "texture": "#oak"
+            }
+          }
+        },
+        {
+          "name": "bay-1-bearing-2.15-sole",
+          "from": [
+            0.91,
+            1.4,
+            6.0
+          ],
+          "to": [
+            3.39,
+            2.0,
+            10.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "bay-1-bearing-2.15-stool",
+          "from": [
+            1.24,
+            2.0,
+            6.63
+          ],
+          "to": [
+            3.06,
+            6.6,
+            9.37
+          ],
+          "faces": {
+            "north": {
+              "texture": "#oak"
+            },
+            "east": {
+              "texture": "#oak"
+            },
+            "south": {
+              "texture": "#oak"
+            },
+            "west": {
+              "texture": "#oak"
+            },
+            "up": {
+              "texture": "#oak"
+            },
+            "down": {
+              "texture": "#oak"
+            }
+          }
+        },
+        {
+          "name": "bay-1-bearing-2.15-cap-seat",
+          "from": [
+            1.15,
+            6.6,
+            6.52
+          ],
+          "to": [
+            3.15,
+            6.85,
+            9.48
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "bay-1-bearing-2.15-bush",
+          "from": [
+            2.15,
+            8.0,
+            8.0
+          ],
+          "to": [
+            2.15,
+            8.0,
+            8.0
+          ],
+          "rotationOrigin": [
+            2.15,
+            8.0,
+            8.0
+          ],
+          "rotationY": 90.0,
+          "children": [
+            {
+              "name": "bay-1-bearing-2.15-bush-0",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-2.15-bush-1",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 45.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-2.15-bush-2",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 90.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-2.15-bush-3",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 135.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-2.15-bush-4",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 180.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-2.15-bush-5",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 225.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-2.15-bush-6",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 270.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-2.15-bush-7",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 315.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bay-1-bearing-2.15-keeper--1.77",
+          "from": [
+            1.39,
+            6.3,
+            6.23
+          ],
+          "to": [
+            2.91,
+            7.42,
+            6.66
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "bay-1-bearing-2.15-keeper-1.34",
+          "from": [
+            1.39,
+            6.3,
+            9.34
+          ],
+          "to": [
+            2.91,
+            7.42,
+            9.77
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "bay-1-bearing-13.85-sole",
+          "from": [
+            12.61,
+            1.4,
+            6.0
+          ],
+          "to": [
+            15.09,
+            2.0,
+            10.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "bay-1-bearing-13.85-stool",
+          "from": [
+            12.94,
+            2.0,
+            6.63
+          ],
+          "to": [
+            14.76,
+            6.6,
+            9.37
+          ],
+          "faces": {
+            "north": {
+              "texture": "#oak"
+            },
+            "east": {
+              "texture": "#oak"
+            },
+            "south": {
+              "texture": "#oak"
+            },
+            "west": {
+              "texture": "#oak"
+            },
+            "up": {
+              "texture": "#oak"
+            },
+            "down": {
+              "texture": "#oak"
+            }
+          }
+        },
+        {
+          "name": "bay-1-bearing-13.85-cap-seat",
+          "from": [
+            12.85,
+            6.6,
+            6.52
+          ],
+          "to": [
+            14.85,
+            6.85,
+            9.48
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "bay-1-bearing-13.85-bush",
+          "from": [
+            13.85,
+            8.0,
+            8.0
+          ],
+          "to": [
+            13.85,
+            8.0,
+            8.0
+          ],
+          "rotationOrigin": [
+            13.85,
+            8.0,
+            8.0
+          ],
+          "rotationY": 90.0,
+          "children": [
+            {
+              "name": "bay-1-bearing-13.85-bush-0",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-13.85-bush-1",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 45.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-13.85-bush-2",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 90.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-13.85-bush-3",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 135.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-13.85-bush-4",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 180.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-13.85-bush-5",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 225.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-13.85-bush-6",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 270.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "bay-1-bearing-13.85-bush-7",
+              "from": [
+                -0.6378888861,
+                1.2,
+                -0.92
+              ],
+              "to": [
+                0.6378888861,
+                1.54,
+                0.92
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 315.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "bay-1-bearing-13.85-keeper--1.77",
+          "from": [
+            13.09,
+            6.3,
+            6.23
+          ],
+          "to": [
+            14.61,
+            7.42,
+            6.66
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "bay-1-bearing-13.85-keeper-1.34",
+          "from": [
+            13.09,
+            6.3,
+            9.34
+          ],
+          "to": [
+            14.61,
+            7.42,
+            9.77
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "bay-1-shaft-mount",
+          "from": [
+            8.0,
+            8.0,
+            8.0
+          ],
+          "to": [
+            8.0,
+            8.0,
+            8.0
+          ],
+          "rotationOrigin": [
+            8.0,
+            8.0,
+            8.0
+          ],
+          "children": [
+            {
+              "name": "bay-1-shaft-mount-crank",
+              "from": [
+                0,
+                0,
+                0
+              ],
+              "to": [
+                0,
+                0,
+                0
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "name": "bay-1-shaft-mount-crank-left-shaft",
+                  "from": [
+                    -8.0,
+                    -0.79,
+                    -0.79
+                  ],
+                  "to": [
+                    -3.08,
+                    0.79,
+                    0.79
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-shaft",
+                  "from": [
+                    3.08,
+                    -0.79,
+                    -0.79
+                  ],
+                  "to": [
+                    8.0,
+                    0.79,
+                    0.79
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-web-0-0",
+                  "from": [
+                    -3.08,
+                    -1.25,
+                    -1.1
+                  ],
+                  "to": [
+                    -2.18,
+                    1.16,
+                    -0.64
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-web-0-1",
+                  "from": [
+                    -3.08,
+                    -1.25,
+                    -0.64
+                  ],
+                  "to": [
+                    -2.18,
+                    1.16,
+                    0.64
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-web-0-2",
+                  "from": [
+                    -3.08,
+                    -1.25,
+                    0.64
+                  ],
+                  "to": [
+                    -2.18,
+                    1.16,
+                    1.1
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-web-1-0",
+                  "from": [
+                    -3.08,
+                    1.16,
+                    -1.1
+                  ],
+                  "to": [
+                    -2.18,
+                    2.44,
+                    -0.64
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-web-1-2",
+                  "from": [
+                    -3.08,
+                    1.16,
+                    0.64
+                  ],
+                  "to": [
+                    -2.18,
+                    2.44,
+                    1.1
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-web-2-0",
+                  "from": [
+                    -3.08,
+                    2.44,
+                    -1.1
+                  ],
+                  "to": [
+                    -2.18,
+                    2.65,
+                    -0.64
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-web-2-1",
+                  "from": [
+                    -3.08,
+                    2.44,
+                    -0.64
+                  ],
+                  "to": [
+                    -2.18,
+                    2.65,
+                    0.64
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-web-2-2",
+                  "from": [
+                    -3.08,
+                    2.44,
+                    0.64
+                  ],
+                  "to": [
+                    -2.18,
+                    2.65,
+                    1.1
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-counterweight-0",
+                  "from": [
+                    -3.08,
+                    -3.65,
+                    -1.6
+                  ],
+                  "to": [
+                    -2.18,
+                    -3.05,
+                    1.6
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-counterweight-1",
+                  "from": [
+                    -3.08,
+                    -3.05,
+                    -2.42
+                  ],
+                  "to": [
+                    -2.18,
+                    -2.32,
+                    2.42
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-counterweight-2",
+                  "from": [
+                    -3.08,
+                    -2.32,
+                    -2.85
+                  ],
+                  "to": [
+                    -2.18,
+                    -1.25,
+                    2.85
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-journal-bush",
+                  "from": [
+                    -2.63,
+                    1.8,
+                    0
+                  ],
+                  "to": [
+                    -2.63,
+                    1.8,
+                    0
+                  ],
+                  "rotationOrigin": [
+                    -2.63,
+                    1.8,
+                    0
+                  ],
+                  "rotationY": 90.0,
+                  "children": [
+                    {
+                      "name": "bay-1-shaft-mount-crank-left-journal-bush-0",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-left-journal-bush-1",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 45.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-left-journal-bush-2",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 90.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-left-journal-bush-3",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 135.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-left-journal-bush-4",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 180.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-left-journal-bush-5",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 225.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-left-journal-bush-6",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 270.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-left-journal-bush-7",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 315.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-left-pin-head",
+                  "from": [
+                    -3.24,
+                    1.35,
+                    -0.45
+                  ],
+                  "to": [
+                    -3.08,
+                    2.25,
+                    0.45
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-web-0-0",
+                  "from": [
+                    2.18,
+                    -1.25,
+                    -1.1
+                  ],
+                  "to": [
+                    3.08,
+                    1.16,
+                    -0.64
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-web-0-1",
+                  "from": [
+                    2.18,
+                    -1.25,
+                    -0.64
+                  ],
+                  "to": [
+                    3.08,
+                    1.16,
+                    0.64
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-web-0-2",
+                  "from": [
+                    2.18,
+                    -1.25,
+                    0.64
+                  ],
+                  "to": [
+                    3.08,
+                    1.16,
+                    1.1
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-web-1-0",
+                  "from": [
+                    2.18,
+                    1.16,
+                    -1.1
+                  ],
+                  "to": [
+                    3.08,
+                    2.44,
+                    -0.64
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-web-1-2",
+                  "from": [
+                    2.18,
+                    1.16,
+                    0.64
+                  ],
+                  "to": [
+                    3.08,
+                    2.44,
+                    1.1
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-web-2-0",
+                  "from": [
+                    2.18,
+                    2.44,
+                    -1.1
+                  ],
+                  "to": [
+                    3.08,
+                    2.65,
+                    -0.64
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-web-2-1",
+                  "from": [
+                    2.18,
+                    2.44,
+                    -0.64
+                  ],
+                  "to": [
+                    3.08,
+                    2.65,
+                    0.64
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-web-2-2",
+                  "from": [
+                    2.18,
+                    2.44,
+                    0.64
+                  ],
+                  "to": [
+                    3.08,
+                    2.65,
+                    1.1
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-counterweight-0",
+                  "from": [
+                    2.18,
+                    -3.65,
+                    -1.6
+                  ],
+                  "to": [
+                    3.08,
+                    -3.05,
+                    1.6
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-counterweight-1",
+                  "from": [
+                    2.18,
+                    -3.05,
+                    -2.42
+                  ],
+                  "to": [
+                    3.08,
+                    -2.32,
+                    2.42
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-counterweight-2",
+                  "from": [
+                    2.18,
+                    -2.32,
+                    -2.85
+                  ],
+                  "to": [
+                    3.08,
+                    -1.25,
+                    2.85
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-journal-bush",
+                  "from": [
+                    2.63,
+                    1.8,
+                    0
+                  ],
+                  "to": [
+                    2.63,
+                    1.8,
+                    0
+                  ],
+                  "rotationOrigin": [
+                    2.63,
+                    1.8,
+                    0
+                  ],
+                  "rotationY": 90.0,
+                  "children": [
+                    {
+                      "name": "bay-1-shaft-mount-crank-right-journal-bush-0",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-right-journal-bush-1",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 45.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-right-journal-bush-2",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 90.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-right-journal-bush-3",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 135.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-right-journal-bush-4",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 180.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-right-journal-bush-5",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 225.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-right-journal-bush-6",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 270.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    },
+                    {
+                      "name": "bay-1-shaft-mount-crank-right-journal-bush-7",
+                      "from": [
+                        -0.3437972568,
+                        0.61,
+                        -0.5
+                      ],
+                      "to": [
+                        0.3437972568,
+                        0.83,
+                        0.5
+                      ],
+                      "rotationOrigin": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "rotationZ": 315.0,
+                      "faces": {
+                        "north": {
+                          "texture": "#bronze"
+                        },
+                        "east": {
+                          "texture": "#bronze"
+                        },
+                        "south": {
+                          "texture": "#bronze"
+                        },
+                        "west": {
+                          "texture": "#bronze"
+                        },
+                        "up": {
+                          "texture": "#bronze"
+                        },
+                        "down": {
+                          "texture": "#bronze"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-right-pin-head",
+                  "from": [
+                    3.08,
+                    1.35,
+                    -0.45
+                  ],
+                  "to": [
+                    3.24,
+                    2.25,
+                    0.45
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "bay-1-shaft-mount-crank-journal",
+                  "from": [
+                    -3.08,
+                    1.31,
+                    -0.49
+                  ],
+                  "to": [
+                    3.08,
+                    2.29,
+                    0.49
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "name": "Shaft revolution",
+      "code": "run",
+      "quantityframes": 61,
+      "version": 1,
+      "onActivityStopped": "Stop",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 0,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 1,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 6,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 2,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 12,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 3,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 18,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 4,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 24,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 5,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 30,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 6,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 36,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 7,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 42,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 8,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 48,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 9,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 54,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 10,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 60,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 11,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 66,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 72,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 13,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 78,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 14,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 84,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 90,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 16,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 96,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 17,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 102,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 18,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 108,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 19,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 114,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 20,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 120,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 21,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 126,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 22,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 132,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 23,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 138,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 24,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 144,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 25,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 150,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 26,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 156,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 27,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 162,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 28,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 168,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 29,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 174,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 30,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 180,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 31,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 186,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 32,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 192,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 33,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 198,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 34,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 204,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 35,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 210,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 36,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 216,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 37,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 222,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 38,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 228,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 39,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 234,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 40,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 240,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 41,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 246,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 42,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 252,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 43,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 258,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 44,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 264,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 45,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 270,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 46,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 276,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 47,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 282,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 48,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 288,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 49,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 294,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 50,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 300,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 51,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 306,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 52,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 312,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 53,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 318,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 54,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 324,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 55,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 330,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 56,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 336,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 57,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 342,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 58,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 348,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 59,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 354,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 60,
+          "elements": {
+            "bay-1-shaft-mount-crank": {
+              "rotationX": 360,
+              "rotShortestDistanceX": false,
+              "rotationY": 0,
+              "rotationZ": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

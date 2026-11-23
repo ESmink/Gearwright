@@ -1,3 +1,6 @@
 {
-  "tabname-gearwright": "Gearwright"
+  "tabname-gearwright": "Gearwright",
+  "placefailure-gearwright-cylinder-shaft": "Fit the cylinder against the open side of a metal crankshaft. Each shaft block takes one cylinder.",
+  "placefailure-gearwright-compound-pair": "Place the receiver behind the wider of two side-by-side cylinders. Face the inlets with the wider cylinder on your right.",
+  "placefailure-gearwright-radiator-mount": "Mount the heater on a wall or floor."
 }

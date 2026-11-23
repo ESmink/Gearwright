@@ -21,6 +21,7 @@ internal static class Program
 
     public static int Main(string[] args)
     {
+        if (args.Contains("--steam")) { SteamWorkshopFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Length == 2 && args[0] == "--model-pose-probe") return ModelPoseFixture.VerifyFile(args[1]);
         if (args.Length == 2 && args[0] == "--cartography-rig-probe") return ModelPoseFixture.VerifyFile(args[1], runtimeRig: true);
         if (args.Contains("--cartography-renderer")) { CartographyRendererFixture.Run(Check); return failures == 0 ? 0 : 1; }
@@ -46,6 +47,7 @@ internal static class Program
             return failures == 0 ? 0 : 1;
         }
         NewDocumentsUseCurrentSchema();
+        SteamWorkshopFixture.Run(Check);
         ModelPoseFixture.Run(Check);
         CartographyMapFixture.Run(Check);
         CartographyInputFixture.Run(Check);

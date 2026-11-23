@@ -82,8 +82,12 @@ public partial class BlockEntityFluidPipe : BlockEntityHydraulicNode
     {
         if (!CanConnect(face) || Api == null) return false;
         BlockPos otherPos = Pos.AddCopy(face);
-        return Api.World.BlockAccessor.GetBlockEntity(otherPos) is IHydraulicNetworkNode other &&
-            other.CanConnect(face.Opposite);
+        if (Api.World.BlockAccessor.GetBlockEntity(otherPos) is IHydraulicNetworkNode other)
+            return other.CanConnect(face.Opposite);
+        // The engine's inlet sits in the far block of its native two-block footprint.
+        return Api.World.BlockAccessor.GetBlock(otherPos) is Vintagestory.GameContent.BlockMultiblock part &&
+            Api.World.BlockAccessor.GetBlockEntity(part.GetControlBlockPos(otherPos)) is Gearwright.Steam.SteamMachine { IsEngine: true } engine &&
+            engine.Pos.Equals(otherPos.AddCopy(face)) && engine.CylinderSide == face.Opposite;
     }
 
     public void ConfigurePlacedPort(BlockFacing initialFace)

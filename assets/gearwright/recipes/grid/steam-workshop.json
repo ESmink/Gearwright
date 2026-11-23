@@ -1,0 +1,167 @@
+[
+  {
+    "ingredientPattern": "FIF,F_F,FFF",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "F": {
+        "type": "block",
+        "code": "game:claybricks-good-fire"
+      },
+      "I": {
+        "type": "item",
+        "code": "game:metalplate-iron"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:steamfirebox"
+    }
+  },
+  {
+    "ingredientPattern": "_P_,C_C,CCC",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "P": {
+        "type": "block",
+        "code": "gearwright:fluid-pipe-copper"
+      },
+      "C": {
+        "type": "item",
+        "code": "game:metalplate-copper"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:steamkettle-copper"
+    }
+  },
+  {
+    "ingredientPattern": "_R_,RKR,_R_",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "R": {
+        "type": "block",
+        "code": "game:refractorybricks-good-tier1"
+      },
+      "K": {
+        "type": "block",
+        "code": "gearwright:steamkettle-copper"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:steamkettle-ceramic-clad"
+    }
+  },
+  {
+    "ingredientPattern": "_P_,IBI,III",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "P": {
+        "type": "block",
+        "code": "gearwright:fluid-pipe-copper"
+      },
+      "I": {
+        "type": "item",
+        "code": "game:metalplate-iron"
+      },
+      "B": {
+        "type": "item",
+        "code": "game:metalplate-tinbronze"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:steamkettle-riveted-iron"
+    }
+  },
+  {
+    "ingredientPattern": "IPI,ICI,IPI",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "game:metalplate-iron"
+      },
+      "P": {
+        "type": "block",
+        "code": "gearwright:fluid-pipe-copper"
+      },
+      "C": {
+        "type": "item",
+        "code": "game:metalplate-copper"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:steamradiator"
+    }
+  },
+  {
+    "ingredientPattern": "_I_,CPC,FFF",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "game:metalplate-iron"
+      },
+      "C": {
+        "type": "item",
+        "code": "game:metalplate-copper"
+      },
+      "P": {
+        "type": "block",
+        "code": "gearwright:fluid-pipe-copper"
+      },
+      "F": {
+        "type": "block",
+        "code": "game:claybricks-good-fire"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:steamhotplate"
+    }
+  },
+  {
+    "ingredientPattern": "BCP,IAI,OOO",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:metalplate-tinbronze"
+      },
+      "C": {
+        "type": "item",
+        "code": "game:metalplate-copper"
+      },
+      "P": {
+        "type": "block",
+        "code": "gearwright:fluid-pipe-copper"
+      },
+      "I": {
+        "type": "item",
+        "code": "game:metalplate-iron"
+      },
+      "A": {
+        "type": "block",
+        "code": "game:woodenaxle-ud"
+      },
+      "O": {
+        "type": "block",
+        "code": "game:debarkedlog-oak-ud"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:steamengine-we"
+    }
+  }
+]

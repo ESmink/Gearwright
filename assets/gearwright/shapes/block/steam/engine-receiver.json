@@ -1,0 +1,2656 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay"
+  },
+  "elements": [
+    {
+      "name": "mount",
+      "from": [
+        -16.0,
+        0,
+        -32.0
+      ],
+      "to": [
+        -16.0,
+        0,
+        -32.0
+      ],
+      "rotationOrigin": [
+        -16.0,
+        0,
+        -32.0
+      ],
+      "children": [
+        {
+          "name": "mount-interstage-feed-run-0-0--1-0-0",
+          "from": [
+            12.92,
+            12.65,
+            20.02
+          ],
+          "to": [
+            13.1,
+            14.12,
+            21.08
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-0-0-1-0-0",
+          "from": [
+            13.8,
+            12.65,
+            20.02
+          ],
+          "to": [
+            13.98,
+            14.12,
+            21.08
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-0-2--1-0-0",
+          "from": [
+            13.1,
+            12.65,
+            20.02
+          ],
+          "to": [
+            13.8,
+            14.12,
+            20.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-0-2-1-0-0",
+          "from": [
+            13.1,
+            12.65,
+            20.9
+          ],
+          "to": [
+            13.8,
+            14.12,
+            21.08
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-1-0--1-0-0",
+          "from": [
+            12.92,
+            14.12,
+            21.08
+          ],
+          "to": [
+            13.1,
+            15.18,
+            36.67
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-1-0-1-0-0",
+          "from": [
+            13.8,
+            14.12,
+            21.08
+          ],
+          "to": [
+            13.98,
+            15.18,
+            36.67
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-1-1--1-0-0",
+          "from": [
+            13.1,
+            14.12,
+            21.08
+          ],
+          "to": [
+            13.8,
+            14.3,
+            36.67
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-1-1-1-0-0",
+          "from": [
+            13.1,
+            15.0,
+            21.08
+          ],
+          "to": [
+            13.8,
+            15.18,
+            36.67
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-1-0--1-0-0",
+          "from": [
+            12.92,
+            14.12,
+            20.02
+          ],
+          "to": [
+            13.1,
+            15.18,
+            21.08
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-1-0-1-0-0",
+          "from": [
+            13.8,
+            14.12,
+            20.02
+          ],
+          "to": [
+            13.98,
+            15.18,
+            21.08
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-1-1-1-0-0",
+          "from": [
+            13.1,
+            15.0,
+            20.02
+          ],
+          "to": [
+            13.8,
+            15.18,
+            21.08
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-1-2--1-0-0",
+          "from": [
+            13.1,
+            14.12,
+            20.02
+          ],
+          "to": [
+            13.8,
+            15.0,
+            20.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-2-0--1-0-0",
+          "from": [
+            12.92,
+            10.43,
+            36.67
+          ],
+          "to": [
+            13.1,
+            14.12,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-2-0-1-0-0",
+          "from": [
+            13.8,
+            10.43,
+            36.67
+          ],
+          "to": [
+            13.98,
+            14.12,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-2-2--1-0-0",
+          "from": [
+            13.1,
+            10.43,
+            36.67
+          ],
+          "to": [
+            13.8,
+            14.12,
+            36.85
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-2-2-1-0-0",
+          "from": [
+            13.1,
+            10.43,
+            37.55
+          ],
+          "to": [
+            13.8,
+            14.12,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-2-0--1-0-0",
+          "from": [
+            12.92,
+            14.12,
+            36.67
+          ],
+          "to": [
+            13.1,
+            15.18,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-2-0-1-0-0",
+          "from": [
+            13.8,
+            14.12,
+            36.67
+          ],
+          "to": [
+            13.98,
+            15.18,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-2-1-1-0-0",
+          "from": [
+            13.1,
+            15.0,
+            36.67
+          ],
+          "to": [
+            13.8,
+            15.18,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-2-2-1-0-0",
+          "from": [
+            13.1,
+            14.12,
+            37.55
+          ],
+          "to": [
+            13.8,
+            15.0,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-3-1--1-0-0",
+          "from": [
+            13.98,
+            9.37,
+            36.67
+          ],
+          "to": [
+            14.68,
+            9.55,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-3-1-1-0-0",
+          "from": [
+            13.98,
+            10.25,
+            36.67
+          ],
+          "to": [
+            14.68,
+            10.43,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-3-2--1-0-0",
+          "from": [
+            13.98,
+            9.55,
+            36.67
+          ],
+          "to": [
+            14.68,
+            10.25,
+            36.85
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-run-3-2-1-0-0",
+          "from": [
+            13.98,
+            9.55,
+            37.55
+          ],
+          "to": [
+            14.68,
+            10.25,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-3-0--1-0-0",
+          "from": [
+            12.92,
+            9.37,
+            36.67
+          ],
+          "to": [
+            13.1,
+            10.43,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-3-1--1-0-0",
+          "from": [
+            13.1,
+            9.37,
+            36.67
+          ],
+          "to": [
+            13.98,
+            9.55,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-3-2--1-0-0",
+          "from": [
+            13.1,
+            9.55,
+            36.67
+          ],
+          "to": [
+            13.98,
+            10.43,
+            36.85
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-feed-bend-3-2-1-0-0",
+          "from": [
+            13.1,
+            9.55,
+            37.55
+          ],
+          "to": [
+            13.98,
+            10.43,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-receiver",
+          "from": [
+            18.4,
+            9.9,
+            37.2
+          ],
+          "to": [
+            18.4,
+            9.9,
+            37.2
+          ],
+          "rotationOrigin": [
+            18.4,
+            9.9,
+            37.2
+          ],
+          "rotationY": 90.0,
+          "children": [
+            {
+              "name": "mount-receiver-0",
+              "from": [
+                -0.9526911935,
+                1.97,
+                -3.08
+              ],
+              "to": [
+                0.9526911935,
+                2.3,
+                3.08
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-1",
+              "from": [
+                -0.9526911935,
+                1.97,
+                -3.08
+              ],
+              "to": [
+                0.9526911935,
+                2.3,
+                3.08
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 45.0,
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-2",
+              "from": [
+                -0.9526911935,
+                1.97,
+                -3.08
+              ],
+              "to": [
+                0.9526911935,
+                2.3,
+                3.08
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 90.0,
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-3",
+              "from": [
+                -0.9526911935,
+                1.97,
+                -3.08
+              ],
+              "to": [
+                0.9526911935,
+                2.3,
+                3.08
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 135.0,
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-4",
+              "from": [
+                -0.9526911935,
+                1.97,
+                -3.08
+              ],
+              "to": [
+                0.9526911935,
+                2.3,
+                3.08
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 180.0,
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-5",
+              "from": [
+                -0.9526911935,
+                1.97,
+                -3.08
+              ],
+              "to": [
+                0.9526911935,
+                2.3,
+                3.08
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 225.0,
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-6",
+              "from": [
+                -0.9526911935,
+                1.97,
+                -3.08
+              ],
+              "to": [
+                0.9526911935,
+                2.3,
+                3.08
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 270.0,
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-7",
+              "from": [
+                -0.9526911935,
+                1.97,
+                -3.08
+              ],
+              "to": [
+                0.9526911935,
+                2.3,
+                3.08
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 315.0,
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mount-receiver-head-15",
+          "from": [
+            15.0,
+            9.9,
+            37.2
+          ],
+          "to": [
+            15.0,
+            9.9,
+            37.2
+          ],
+          "rotationOrigin": [
+            15.0,
+            9.9,
+            37.2
+          ],
+          "rotationY": 90.0,
+          "children": [
+            {
+              "name": "mount-receiver-head-15-0-0-0",
+              "from": [
+                -1.15,
+                -2.3,
+                -0.32
+              ],
+              "to": [
+                1.15,
+                -1.61,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-15-1-0-0",
+              "from": [
+                -1.886,
+                -1.61,
+                -0.32
+              ],
+              "to": [
+                1.886,
+                -0.92,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-15-2-0-0",
+              "from": [
+                -2.3,
+                -0.92,
+                -0.32
+              ],
+              "to": [
+                2.3,
+                -0.5,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-15-2-1-0",
+              "from": [
+                -2.3,
+                -0.5,
+                -0.32
+              ],
+              "to": [
+                -0.5,
+                0.5,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-15-2-1-1",
+              "from": [
+                0.5,
+                -0.5,
+                -0.32
+              ],
+              "to": [
+                2.3,
+                0.5,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-15-2-2-0",
+              "from": [
+                -2.3,
+                0.5,
+                -0.32
+              ],
+              "to": [
+                2.3,
+                0.92,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-15-3-0-0",
+              "from": [
+                -1.886,
+                0.92,
+                -0.32
+              ],
+              "to": [
+                1.886,
+                1.61,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-15-4-0-0",
+              "from": [
+                -1.15,
+                1.61,
+                -0.32
+              ],
+              "to": [
+                1.15,
+                2.3,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mount-receiver-head-21.8",
+          "from": [
+            21.8,
+            9.9,
+            37.2
+          ],
+          "to": [
+            21.8,
+            9.9,
+            37.2
+          ],
+          "rotationOrigin": [
+            21.8,
+            9.9,
+            37.2
+          ],
+          "rotationY": 90.0,
+          "children": [
+            {
+              "name": "mount-receiver-head-21.8-0-0-0",
+              "from": [
+                -1.15,
+                -2.3,
+                -0.32
+              ],
+              "to": [
+                1.15,
+                -1.61,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-21.8-1-0-0",
+              "from": [
+                -1.886,
+                -1.61,
+                -0.32
+              ],
+              "to": [
+                1.886,
+                -0.92,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-21.8-2-0-0",
+              "from": [
+                -2.3,
+                -0.92,
+                -0.32
+              ],
+              "to": [
+                2.3,
+                -0.5,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-21.8-2-1-0",
+              "from": [
+                -2.3,
+                -0.5,
+                -0.32
+              ],
+              "to": [
+                -0.5,
+                0.5,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-21.8-2-1-1",
+              "from": [
+                0.5,
+                -0.5,
+                -0.32
+              ],
+              "to": [
+                2.3,
+                0.5,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-21.8-2-2-0",
+              "from": [
+                -2.3,
+                0.5,
+                -0.32
+              ],
+              "to": [
+                2.3,
+                0.92,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-21.8-3-0-0",
+              "from": [
+                -1.886,
+                0.92,
+                -0.32
+              ],
+              "to": [
+                1.886,
+                1.61,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "mount-receiver-head-21.8-4-0-0",
+              "from": [
+                -1.15,
+                1.61,
+                -0.32
+              ],
+              "to": [
+                1.15,
+                2.3,
+                0.32
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mount-interstage-delivery-run-0-1--1-0-0",
+          "from": [
+            22.12,
+            9.37,
+            36.67
+          ],
+          "to": [
+            23.47,
+            9.55,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-0-1-1-0-0",
+          "from": [
+            22.12,
+            10.25,
+            36.67
+          ],
+          "to": [
+            23.47,
+            10.43,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-0-2--1-0-0",
+          "from": [
+            22.12,
+            9.55,
+            36.67
+          ],
+          "to": [
+            23.47,
+            10.25,
+            36.85
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-0-2-1-0-0",
+          "from": [
+            22.12,
+            9.55,
+            37.55
+          ],
+          "to": [
+            23.47,
+            10.25,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-1-0--1-0-0",
+          "from": [
+            23.47,
+            8.53,
+            36.67
+          ],
+          "to": [
+            23.65,
+            9.37,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-1-0-1-0-0",
+          "from": [
+            24.35,
+            8.53,
+            36.67
+          ],
+          "to": [
+            24.53,
+            9.37,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-1-2--1-0-0",
+          "from": [
+            23.65,
+            8.53,
+            36.67
+          ],
+          "to": [
+            24.35,
+            9.37,
+            36.85
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-1-2-1-0-0",
+          "from": [
+            23.65,
+            8.53,
+            37.55
+          ],
+          "to": [
+            24.35,
+            9.37,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-bend-1-0-1-0-0",
+          "from": [
+            24.35,
+            9.37,
+            36.67
+          ],
+          "to": [
+            24.53,
+            10.43,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-bend-1-1-1-0-0",
+          "from": [
+            23.47,
+            10.25,
+            36.67
+          ],
+          "to": [
+            24.35,
+            10.43,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-bend-1-2--1-0-0",
+          "from": [
+            23.47,
+            9.37,
+            36.67
+          ],
+          "to": [
+            24.35,
+            10.25,
+            36.85
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-bend-1-2-1-0-0",
+          "from": [
+            23.47,
+            9.37,
+            37.55
+          ],
+          "to": [
+            24.35,
+            10.25,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-2-0--1-0-0",
+          "from": [
+            23.47,
+            7.47,
+            32.0
+          ],
+          "to": [
+            23.65,
+            8.53,
+            36.67
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-2-0-1-0-0",
+          "from": [
+            24.35,
+            7.47,
+            32.0
+          ],
+          "to": [
+            24.53,
+            8.53,
+            36.67
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-2-1--1-0-0",
+          "from": [
+            23.65,
+            7.47,
+            32.0
+          ],
+          "to": [
+            24.35,
+            7.65,
+            36.67
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-run-2-1-1-0-0",
+          "from": [
+            23.65,
+            8.35,
+            32.0
+          ],
+          "to": [
+            24.35,
+            8.53,
+            36.67
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-bend-2-0--1-0-0",
+          "from": [
+            23.47,
+            7.47,
+            36.67
+          ],
+          "to": [
+            23.65,
+            8.53,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-bend-2-0-1-0-0",
+          "from": [
+            24.35,
+            7.47,
+            36.67
+          ],
+          "to": [
+            24.53,
+            8.53,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-bend-2-1--1-0-0",
+          "from": [
+            23.65,
+            7.47,
+            36.67
+          ],
+          "to": [
+            24.35,
+            7.65,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-interstage-delivery-bend-2-2-1-0-0",
+          "from": [
+            23.65,
+            7.65,
+            37.55
+          ],
+          "to": [
+            24.35,
+            8.53,
+            37.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "mount-receiver-foot-16.2",
+          "from": [
+            15.54,
+            0,
+            35.0
+          ],
+          "to": [
+            16.86,
+            1.22,
+            39.4
+          ],
+          "faces": {
+            "north": {
+              "texture": "#oak"
+            },
+            "east": {
+              "texture": "#oak"
+            },
+            "south": {
+              "texture": "#oak"
+            },
+            "west": {
+              "texture": "#oak"
+            },
+            "up": {
+              "texture": "#oak"
+            },
+            "down": {
+              "texture": "#oak"
+            }
+          }
+        },
+        {
+          "name": "mount-receiver-post-16.2",
+          "from": [
+            15.7,
+            1.22,
+            36.32
+          ],
+          "to": [
+            16.7,
+            7.6,
+            38.08
+          ],
+          "faces": {
+            "north": {
+              "texture": "#oak"
+            },
+            "east": {
+              "texture": "#oak"
+            },
+            "south": {
+              "texture": "#oak"
+            },
+            "west": {
+              "texture": "#oak"
+            },
+            "up": {
+              "texture": "#oak"
+            },
+            "down": {
+              "texture": "#oak"
+            }
+          }
+        },
+        {
+          "name": "mount-receiver-foot-20.6",
+          "from": [
+            19.94,
+            0,
+            35.0
+          ],
+          "to": [
+            21.26,
+            1.22,
+            39.4
+          ],
+          "faces": {
+            "north": {
+              "texture": "#oak"
+            },
+            "east": {
+              "texture": "#oak"
+            },
+            "south": {
+              "texture": "#oak"
+            },
+            "west": {
+              "texture": "#oak"
+            },
+            "up": {
+              "texture": "#oak"
+            },
+            "down": {
+              "texture": "#oak"
+            }
+          }
+        },
+        {
+          "name": "mount-receiver-post-20.6",
+          "from": [
+            20.1,
+            1.22,
+            36.32
+          ],
+          "to": [
+            21.1,
+            7.6,
+            38.08
+          ],
+          "faces": {
+            "north": {
+              "texture": "#oak"
+            },
+            "east": {
+              "texture": "#oak"
+            },
+            "south": {
+              "texture": "#oak"
+            },
+            "west": {
+              "texture": "#oak"
+            },
+            "up": {
+              "texture": "#oak"
+            },
+            "down": {
+              "texture": "#oak"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

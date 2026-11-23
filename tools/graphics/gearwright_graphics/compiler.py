@@ -238,6 +238,8 @@ def build_package(package: ModelPackage, root: Path, *, write: bool = False) -> 
     if write:
         for relative, data in output.items():
             destination = safe_output(root, relative)
+            if destination.is_file() and destination.read_bytes() == data:
+                continue
             destination.parent.mkdir(parents=True, exist_ok=True)
             handle, temp_name = tempfile.mkstemp(prefix=f".{destination.name}.", suffix=".tmp", dir=destination.parent)
             try:

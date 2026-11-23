@@ -31,7 +31,7 @@ internal sealed class MapMarkerOverlay
             else
             {
                 using var context = new Context(surface);
-                api.Gui.Icons.DrawIcon(context, "circle", 1, 1, Size - 2, Size - 2,
+                api.Gui.Icons.DrawIcon(context, "wpCircle", 1, 1, Size - 2, Size - 2,
                     new[] { ((color >> 16) & 255) / 255.0, ((color >> 8) & 255) / 255.0, (color & 255) / 255.0, 1.0 });
             }
             surface.Flush();

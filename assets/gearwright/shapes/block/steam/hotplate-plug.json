@@ -1,0 +1,415 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay"
+  },
+  "elements": [
+    {
+      "name": "plug-seat",
+      "from": [
+        8.0,
+        8.0,
+        0.88
+      ],
+      "to": [
+        8.0,
+        8.0,
+        0.88
+      ],
+      "rotationOrigin": [
+        8.0,
+        8.0,
+        0.88
+      ],
+      "children": [
+        {
+          "name": "plug-seat-0",
+          "from": [
+            -0.7124473273,
+            1.21,
+            -0.48
+          ],
+          "to": [
+            0.7124473273,
+            1.72,
+            0.48
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "plug-seat-1",
+          "from": [
+            -0.7124473273,
+            1.21,
+            -0.48
+          ],
+          "to": [
+            0.7124473273,
+            1.72,
+            0.48
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "plug-seat-2",
+          "from": [
+            -0.7124473273,
+            1.21,
+            -0.48
+          ],
+          "to": [
+            0.7124473273,
+            1.72,
+            0.48
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "plug-seat-3",
+          "from": [
+            -0.7124473273,
+            1.21,
+            -0.48
+          ],
+          "to": [
+            0.7124473273,
+            1.72,
+            0.48
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "plug-seat-4",
+          "from": [
+            -0.7124473273,
+            1.21,
+            -0.48
+          ],
+          "to": [
+            0.7124473273,
+            1.72,
+            0.48
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "plug-seat-5",
+          "from": [
+            -0.7124473273,
+            1.21,
+            -0.48
+          ],
+          "to": [
+            0.7124473273,
+            1.72,
+            0.48
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "plug-seat-6",
+          "from": [
+            -0.7124473273,
+            1.21,
+            -0.48
+          ],
+          "to": [
+            0.7124473273,
+            1.72,
+            0.48
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "plug-seat-7",
+          "from": [
+            -0.7124473273,
+            1.21,
+            -0.48
+          ],
+          "to": [
+            0.7124473273,
+            1.72,
+            0.48
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "plug",
+      "from": [
+        6.9,
+        6.9,
+        0.03
+      ],
+      "to": [
+        9.1,
+        9.1,
+        0.58
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "plug-key",
+      "from": [
+        7.3,
+        7.8,
+        0.01
+      ],
+      "to": [
+        8.7,
+        8.2,
+        0.03
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 using Gearwright.Storage;
+using Gearwright.Steam;
 using Gearwright.Cartography;
 using Gearwright.Hydraulics;
 using Gearwright.Mechanics;
@@ -22,6 +23,16 @@ public sealed class GearwrightModSystem : ModSystem
 
     public override void Start(ICoreAPI api)
     {
+        api.RegisterBlockClass("GearwrightSteamMachine", typeof(BlockSteamMachine));
+        api.RegisterBlockClass("GearwrightBoilerFirebox", typeof(BlockBoilerFirebox));
+        api.RegisterBlockClass("GearwrightSteamEngine", typeof(BlockSteamEngine));
+        api.RegisterBlockClass("GearwrightCylinderFitting", typeof(BlockCylinderFitting));
+        api.RegisterBlockEntityClass("GearwrightSteamCylinder", typeof(SteamCylinder));
+        api.RegisterBlockEntityClass("GearwrightSteamReceiver", typeof(SteamReceiver));
+        api.RegisterBlockBehaviorClass("GearwrightSteamEngineFootprint", typeof(SteamEngineFootprint));
+        api.RegisterBlockEntityClass("GearwrightSteamMachine", typeof(SteamMachine));
+        api.RegisterBlockEntityClass("GearwrightSteamCooker", typeof(SteamCooker));
+        api.RegisterBlockEntityBehaviorClass("GearwrightSteamEngineDrive", typeof(SteamEngineDrive));
         api.RegisterBlockClass("GearwrightPneumaticTransport", typeof(BlockPneumaticTransport));
         api.RegisterBlockEntityClass("GearwrightPneumaticTransport", typeof(BlockEntityPneumaticTransport));
         api.RegisterBlockEntityClass("GearwrightPneumaticAirIntake", typeof(BlockEntityPneumaticAirIntake));

@@ -4,6 +4,19 @@ All notable changes are documented here. Each entry that changes persisted data 
 
 ## 0.1.0 - unreleased
 
+- The Cartography Table shows a colored circle when a waypoint icon is missing. Release checks exercise this fallback with the dedicated server SDK and verify the installed icon with the full game.
+
+- Boiler banks now have one side-hinged service hatch, a permanent grate, a flush kettle seat, a working outlet gauge and smoke at the flue. Light the coal through the open hatch with a torch. A lit bank consumes its remaining fuel even with the hatch closed. Hopper fittings follow the feeding hopper or chute. Firebox documents migrate from steam schema 1 through 2 to 3. The steam workshop fixture checks active and banked charges, hatch state, unknown fields and read-only recovery.
+- The metal shaft, counterweights and pistons follow the mechanical network angle. The engine inlet has a square pipe flange.
+- The steam cooking station opens Vintage Story's firepit interface from any face. It cooks pot recipes and individual foods, accepts pots directly and serves meals into bowls. An open steam pipe supplies the heat.
+- Kettles have a closed, rounded head above the highest course. A merged boiler has four open heat-exchange flues. Each vents smoke from the fireboxes beneath its section. The ceramic jacket has horizontal bands around its corners.
+
+- Added a metal crankshaft with counterweighted webs, detachable cylinders and a compound exhaust receiver. Stroke, bore, jacket and inlet pressure determine speed, torque and steam use. The original two-block steam engines retain their asset codes and operation. Cylinder temperature and receiver contents use the existing versioned steam document.
+
+- Added hopper-fed boiler fireboxes, three kettle finishes, a greenhouse radiator, a steam cooking station and modular shaft engines. A single firebox supports one kettle. The new independent `gearwrightSteam` schema starts at version 1. The steam workshop contract fixture covers load, save, reload and read-only handling of damaged or newer records.
+- The greenhouse radiator mounts on a wall or floor and vents through its grille as it consumes steam. Newly mounted radiators store their inlet face in steam schema 2. Schema 1 radiators keep their east inlet.
+- The brick cooking station accepts steam through all four sides and its underside. Open pipe connections show a bolted socket. Four crosswise slits in the iron grate expose the copper heating coil. The pot sits directly on the grate and working steam vents at the corner.
+
 - Worldspikes predict ordinary rock layers within 10,000 blocks on a shared background worker. Merchants also have a 10,000-block range. A new independent schema-one document, `gearwright:worldspike-traders`, remembers verified trader camps across unloads. The surveyor contracts cover loading, round-tripping and refusing unknown trader records. Matching special stones have 1,000-block pin spacing and clay veins have 50-block spacing. Ruins use their schematic names, and the table displays waypoint colors correctly.
 
 - Worldspike rock-layer surveys mark one site per stone per geological province. The seventh dial stop finds surface red, blue and fire clay. Reports use material colors and category icons, identify live traders by trade, verify surviving ruins, and skip sites within 10 blocks of a table pin or visible waypoint.

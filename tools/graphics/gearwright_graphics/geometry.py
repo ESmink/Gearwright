@@ -8,13 +8,14 @@ from typing import Any, Iterable, Mapping
 
 import numpy as np
 
+# Vertex order in CubeMeshUtil.CubeVertices, used by the game's shape tesselator.
 FACE_CORNERS = {
     "north": ((0, 0, 0), (0, 1, 0), (1, 1, 0), (1, 0, 0)),
     "east": ((1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)),
-    "south": ((0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)),
-    "west": ((0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0)),
-    "up": ((0, 1, 0), (0, 1, 1), (1, 1, 1), (1, 1, 0)),
-    "down": ((0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)),
+    "south": ((1, 0, 1), (1, 1, 1), (0, 1, 1), (0, 0, 1)),
+    "west": ((0, 0, 1), (0, 1, 1), (0, 1, 0), (0, 0, 0)),
+    "up": ((1, 1, 1), (1, 1, 0), (0, 1, 0), (0, 1, 1)),
+    "down": ((0, 0, 1), (0, 0, 0), (1, 0, 0), (1, 0, 1)),
 }
 FACE_NORMALS = {
     "north": (0, 0, -1), "east": (1, 0, 0), "south": (0, 0, 1),
@@ -66,9 +67,9 @@ def _face_uv(face: Mapping[str, Any], name: str, dimensions: np.ndarray, width: 
     }
     uv = face.get("uv", face.get("Uv", defaults[name]))
     u0, v0, u1, v1 = [float(value) for value in uv]
-    corners = np.asarray(((u0 / width, 1 - v1 / height), (u1 / width, 1 - v1 / height), (u1 / width, 1 - v0 / height), (u0 / width, 1 - v0 / height)), dtype=float)
+    corners = np.asarray(((u1 / width, 1 - v1 / height), (u1 / width, 1 - v0 / height), (u0 / width, 1 - v0 / height), (u0 / width, 1 - v1 / height)), dtype=float)
     turns = int(round(float(face.get("rotation", face.get("Rotation", 0))) / 90.0)) % 4
-    return np.roll(corners, turns, axis=0)
+    return np.roll(corners, -turns, axis=0)
 
 
 def _element_triangles(element: Mapping[str, Any], transform: np.ndarray, texture_width: float, texture_height: float, texture_sizes: Mapping[str, tuple[float, float]]) -> list[Triangle]:

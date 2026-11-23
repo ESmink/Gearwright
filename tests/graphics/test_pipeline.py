@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -17,7 +18,7 @@ from gearwright_graphics.animation import apply_animation, evaluate_animation
 from gearwright_graphics.compiler import build_package, compile_shape, definition_paths, load_definition
 from gearwright_graphics.geometry import Triangle, bounds, triangles
 from gearwright_graphics.materials import Material, load_material
-from gearwright_graphics.model import ModelError, Shape, Vec3, animate
+from gearwright_graphics.model import ModelError, ModelPackage, Shape, Vec3, animate
 from gearwright_graphics.raster import Camera, render
 
 
@@ -282,6 +283,22 @@ class PipelineTests(unittest.TestCase):
                 first_bytes.update(build_package(package, first_root, write=True))
                 second_bytes.update(build_package(load_definition(ROOT, path), second_root, write=True))
             self.assertEqual(first_bytes, second_bytes)
+
+    def test_rebuild_leaves_identical_shapes_in_place_and_repairs_changed_bytes(self):
+        package = ModelPackage("boiler")
+        shape = Shape("shell")
+        shape.texture("iron","game:block/metal/sheet-plain/iron2")
+        shape.box("plate",(0,0,0),(16,1,16),texture="#iron")
+        relative = "assets/gearwright/shapes/block/shell.json"
+        package.shape(shape,relative)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            expected = build_package(package,root,write=True)[relative]
+            with patch("gearwright_graphics.compiler.os.replace",side_effect=PermissionError("open shape")):
+                self.assertEqual(expected,build_package(package,root,write=True)[relative])
+            (root/relative).write_bytes(b"stale")
+            build_package(package,root,write=True)
+            self.assertEqual(expected,(root/relative).read_bytes())
 
     def test_hierarchy_and_renderer_output_are_nonempty(self):
         shape = Shape("test")

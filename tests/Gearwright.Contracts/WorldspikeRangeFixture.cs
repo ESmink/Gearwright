@@ -57,16 +57,26 @@ internal static class WorldspikeRangeFixture
 
     private static void Colors(Action<bool,string> check)
     {
-        byte[] svg=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"runtime-worldgen","vessel.svg"));
-        var asset=Stub.Create<IAsset>((m,_)=>m.Name switch {
-            "get_Name"=>"vessel.svg","get_Data"=>svg,"ToText"=>Encoding.UTF8.GetString(svg),_=>null });
-        var assets=Stub.Create<IAssetManager>((m,_)=>m.Name=="GetMany"?new List<IAsset>{asset}:null);
-        var loaderType=Assembly.Load("VintagestoryLib").GetType("Vintagestory.Client.NoObf.SvgLoader",true)!;
-        var nativeDraw=loaderType.GetMethods().Single(m=>m.Name=="DrawSvg" && m.GetParameters().Length==7);
+        string iconPath=Path.Combine(AppContext.BaseDirectory,"runtime-worldgen","vessel.svg");
+        var icons=new List<IAsset>();
         object? loader=null;
-        var gui=Stub.Create<IGuiAPI>((m,args)=>m.Name=="DrawSvg"?nativeDraw.Invoke(loader,args):null);
+        MethodInfo? nativeDraw=null;
+        IconUtil? fallbackIcons=null;
+        var assets=Stub.Create<IAssetManager>((m,_)=>m.Name=="GetMany"?icons:null);
+        var gui=Stub.Create<IGuiAPI>((m,args)=>m.Name switch {
+            "DrawSvg"=>nativeDraw!.Invoke(loader,args),"get_Icons"=>fallbackIcons,_=>null });
         var client=Stub.Create<ICoreClientAPI>((m,_)=>m.Name switch { "get_Assets"=>assets,"get_Gui"=>gui,_=>null });
-        loader=Activator.CreateInstance(loaderType,client);
+        // The dedicated server SDK has Cairo, but omits the client's map icons and native SVG loader.
+        if (File.Exists(iconPath))
+        {
+            byte[] svg=File.ReadAllBytes(iconPath);
+            icons.Add(Stub.Create<IAsset>((m,_)=>m.Name switch {
+                "get_Name"=>"vessel.svg","get_Data"=>svg,"ToText"=>Encoding.UTF8.GetString(svg),_=>null }));
+            var loaderType=Assembly.Load("VintagestoryLib").GetType("Vintagestory.Client.NoObf.SvgLoader",true)!;
+            nativeDraw=loaderType.GetMethods().Single(m=>m.Name=="DrawSvg" && m.GetParameters().Length==7);
+            loader=Activator.CreateInstance(loaderType,client);
+        }
+        else fallbackIcons=new IconUtil(client);
         var overlay=new MapMarkerOverlay(client);
         var view=new MapPrototypeSnapshot{CenterX=100,CenterZ=100,Scale=64};
         foreach (string material in new[]{"red","blue"})
@@ -79,7 +89,7 @@ internal static class WorldspikeRangeFixture
             var tint=(Vec4f)typeof(WaypointMapComponent).GetField("color",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(native)!;
             check(pixels.Contains(expected) && (tint.R>tint.B)==(material=="red") &&
                 ((expected&255)>((expected>>16)&255))==(material=="red"),
-                $"The installed SVG renderer and the personal waypoint renderer both show {material} clay in its material color");
+                $"The {(icons.Count>0 ? "installed SVG" : "fallback Cairo")} marker and the personal waypoint both show {material} clay in its material color");
         }
         GC.KeepAlive(loader);
     }

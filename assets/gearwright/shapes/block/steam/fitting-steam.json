@@ -1,0 +1,1498 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay"
+  },
+  "elements": [
+    {
+      "name": "port-steam",
+      "from": [
+        8.0,
+        8.0,
+        0.6
+      ],
+      "to": [
+        8.0,
+        8.0,
+        0.6
+      ],
+      "rotationOrigin": [
+        8.0,
+        8.0,
+        0.6
+      ],
+      "children": [
+        {
+          "name": "port-steam-0",
+          "from": [
+            -1.221930009,
+            2.45,
+            -0.6
+          ],
+          "to": [
+            1.221930009,
+            2.95,
+            0.6
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "port-steam-1",
+          "from": [
+            -1.221930009,
+            2.45,
+            -0.6
+          ],
+          "to": [
+            1.221930009,
+            2.95,
+            0.6
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "port-steam-2",
+          "from": [
+            -1.221930009,
+            2.45,
+            -0.6
+          ],
+          "to": [
+            1.221930009,
+            2.95,
+            0.6
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "port-steam-3",
+          "from": [
+            -1.221930009,
+            2.45,
+            -0.6
+          ],
+          "to": [
+            1.221930009,
+            2.95,
+            0.6
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "port-steam-4",
+          "from": [
+            -1.221930009,
+            2.45,
+            -0.6
+          ],
+          "to": [
+            1.221930009,
+            2.95,
+            0.6
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "port-steam-5",
+          "from": [
+            -1.221930009,
+            2.45,
+            -0.6
+          ],
+          "to": [
+            1.221930009,
+            2.95,
+            0.6
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "port-steam-6",
+          "from": [
+            -1.221930009,
+            2.45,
+            -0.6
+          ],
+          "to": [
+            1.221930009,
+            2.95,
+            0.6
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "port-steam-7",
+          "from": [
+            -1.221930009,
+            2.45,
+            -0.6
+          ],
+          "to": [
+            1.221930009,
+            2.95,
+            0.6
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "neck",
+      "from": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "to": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "children": [
+        {
+          "name": "neck-0",
+          "from": [
+            -0.9319805153,
+            1.8,
+            -1.25
+          ],
+          "to": [
+            0.9319805153,
+            2.25,
+            1.25
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "neck-1",
+          "from": [
+            -0.9319805153,
+            1.8,
+            -1.25
+          ],
+          "to": [
+            0.9319805153,
+            2.25,
+            1.25
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "neck-2",
+          "from": [
+            -0.9319805153,
+            1.8,
+            -1.25
+          ],
+          "to": [
+            0.9319805153,
+            2.25,
+            1.25
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "neck-3",
+          "from": [
+            -0.9319805153,
+            1.8,
+            -1.25
+          ],
+          "to": [
+            0.9319805153,
+            2.25,
+            1.25
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "neck-4",
+          "from": [
+            -0.9319805153,
+            1.8,
+            -1.25
+          ],
+          "to": [
+            0.9319805153,
+            2.25,
+            1.25
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "neck-5",
+          "from": [
+            -0.9319805153,
+            1.8,
+            -1.25
+          ],
+          "to": [
+            0.9319805153,
+            2.25,
+            1.25
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "neck-6",
+          "from": [
+            -0.9319805153,
+            1.8,
+            -1.25
+          ],
+          "to": [
+            0.9319805153,
+            2.25,
+            1.25
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "neck-7",
+          "from": [
+            -0.9319805153,
+            1.8,
+            -1.25
+          ],
+          "to": [
+            0.9319805153,
+            2.25,
+            1.25
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "gauge-stem",
+      "from": [
+        7.6,
+        10.1,
+        0.05
+      ],
+      "to": [
+        8.4,
+        12.1,
+        0.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "name": "gauge-bezel",
+      "from": [
+        8.0,
+        13.0,
+        0.25
+      ],
+      "to": [
+        8.0,
+        13.0,
+        0.25
+      ],
+      "rotationOrigin": [
+        8.0,
+        13.0,
+        0.25
+      ],
+      "children": [
+        {
+          "name": "gauge-bezel-0",
+          "from": [
+            -0.704163056,
+            1.2,
+            -0.4
+          ],
+          "to": [
+            0.704163056,
+            1.7,
+            0.4
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "gauge-bezel-1",
+          "from": [
+            -0.704163056,
+            1.2,
+            -0.4
+          ],
+          "to": [
+            0.704163056,
+            1.7,
+            0.4
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "gauge-bezel-2",
+          "from": [
+            -0.704163056,
+            1.2,
+            -0.4
+          ],
+          "to": [
+            0.704163056,
+            1.7,
+            0.4
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "gauge-bezel-3",
+          "from": [
+            -0.704163056,
+            1.2,
+            -0.4
+          ],
+          "to": [
+            0.704163056,
+            1.7,
+            0.4
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "gauge-bezel-4",
+          "from": [
+            -0.704163056,
+            1.2,
+            -0.4
+          ],
+          "to": [
+            0.704163056,
+            1.7,
+            0.4
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "gauge-bezel-5",
+          "from": [
+            -0.704163056,
+            1.2,
+            -0.4
+          ],
+          "to": [
+            0.704163056,
+            1.7,
+            0.4
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "gauge-bezel-6",
+          "from": [
+            -0.704163056,
+            1.2,
+            -0.4
+          ],
+          "to": [
+            0.704163056,
+            1.7,
+            0.4
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "gauge-bezel-7",
+          "from": [
+            -0.704163056,
+            1.2,
+            -0.4
+          ],
+          "to": [
+            0.704163056,
+            1.7,
+            0.4
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "gauge-face",
+      "from": [
+        8.0,
+        13.0,
+        0.23
+      ],
+      "to": [
+        8.0,
+        13.0,
+        0.23
+      ],
+      "rotationOrigin": [
+        8.0,
+        13.0,
+        0.23
+      ],
+      "children": [
+        {
+          "name": "gauge-face-0-0-0",
+          "from": [
+            -0.725,
+            -1.45,
+            -0.32
+          ],
+          "to": [
+            0.725,
+            -1.015,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#porcelain"
+            },
+            "east": {
+              "texture": "#porcelain"
+            },
+            "south": {
+              "texture": "#porcelain"
+            },
+            "west": {
+              "texture": "#porcelain"
+            },
+            "up": {
+              "texture": "#porcelain"
+            },
+            "down": {
+              "texture": "#porcelain"
+            }
+          }
+        },
+        {
+          "name": "gauge-face-1-0-0",
+          "from": [
+            -1.189,
+            -1.015,
+            -0.32
+          ],
+          "to": [
+            1.189,
+            -0.58,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#porcelain"
+            },
+            "east": {
+              "texture": "#porcelain"
+            },
+            "south": {
+              "texture": "#porcelain"
+            },
+            "west": {
+              "texture": "#porcelain"
+            },
+            "up": {
+              "texture": "#porcelain"
+            },
+            "down": {
+              "texture": "#porcelain"
+            }
+          }
+        },
+        {
+          "name": "gauge-face-2-0-0",
+          "from": [
+            -1.45,
+            -0.58,
+            -0.32
+          ],
+          "to": [
+            1.45,
+            0.58,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#porcelain"
+            },
+            "east": {
+              "texture": "#porcelain"
+            },
+            "south": {
+              "texture": "#porcelain"
+            },
+            "west": {
+              "texture": "#porcelain"
+            },
+            "up": {
+              "texture": "#porcelain"
+            },
+            "down": {
+              "texture": "#porcelain"
+            }
+          }
+        },
+        {
+          "name": "gauge-face-3-0-0",
+          "from": [
+            -1.189,
+            0.58,
+            -0.32
+          ],
+          "to": [
+            1.189,
+            1.015,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#porcelain"
+            },
+            "east": {
+              "texture": "#porcelain"
+            },
+            "south": {
+              "texture": "#porcelain"
+            },
+            "west": {
+              "texture": "#porcelain"
+            },
+            "up": {
+              "texture": "#porcelain"
+            },
+            "down": {
+              "texture": "#porcelain"
+            }
+          }
+        },
+        {
+          "name": "gauge-face-4-0-0",
+          "from": [
+            -0.725,
+            1.015,
+            -0.32
+          ],
+          "to": [
+            0.725,
+            1.45,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#porcelain"
+            },
+            "east": {
+              "texture": "#porcelain"
+            },
+            "south": {
+              "texture": "#porcelain"
+            },
+            "west": {
+              "texture": "#porcelain"
+            },
+            "up": {
+              "texture": "#porcelain"
+            },
+            "down": {
+              "texture": "#porcelain"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tick--120",
+      "from": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "to": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "rotationOrigin": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "rotationZ": -120.0,
+      "children": [
+        {
+          "name": "tick--120-mark",
+          "from": [
+            -0.08,
+            0.96,
+            -0.07
+          ],
+          "to": [
+            0.08,
+            1.25,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tick--60",
+      "from": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "to": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "rotationOrigin": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "rotationZ": -60.0,
+      "children": [
+        {
+          "name": "tick--60-mark",
+          "from": [
+            -0.08,
+            0.96,
+            -0.07
+          ],
+          "to": [
+            0.08,
+            1.25,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tick-0",
+      "from": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "to": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "rotationOrigin": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "children": [
+        {
+          "name": "tick-0-mark",
+          "from": [
+            -0.08,
+            0.96,
+            -0.07
+          ],
+          "to": [
+            0.08,
+            1.25,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tick-60",
+      "from": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "to": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "rotationOrigin": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "rotationZ": 60.0,
+      "children": [
+        {
+          "name": "tick-60-mark",
+          "from": [
+            -0.08,
+            0.96,
+            -0.07
+          ],
+          "to": [
+            0.08,
+            1.25,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tick-120",
+      "from": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "to": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "rotationOrigin": [
+        8.0,
+        13.0,
+        -0.16
+      ],
+      "rotationZ": 120.0,
+      "children": [
+        {
+          "name": "tick-120-mark",
+          "from": [
+            -0.08,
+            0.96,
+            -0.07
+          ],
+          "to": [
+            0.08,
+            1.25,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

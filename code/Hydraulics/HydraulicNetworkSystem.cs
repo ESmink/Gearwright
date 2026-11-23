@@ -91,6 +91,13 @@ public sealed partial class HydraulicNetworkSystem : ModSystem
         return codes.Count > 1;
     }
 
+    internal bool AcceptsSteam(BlockEntityFluidPipe pipe)
+    {
+        HashSet<string> codes = new(StringComparer.Ordinal);
+        CollectFilledContentCodes(pipe, new HashSet<IHydraulicNetworkNode> { pipe }, codes);
+        return codes.All(code => code == HydraulicCodes.Steam);
+    }
+
     private void CollectFilledContentCodes(
         IHydraulicNetworkNode seed,
         HashSet<IHydraulicNetworkNode> visited,

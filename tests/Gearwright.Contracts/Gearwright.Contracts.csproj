@@ -20,6 +20,7 @@
     <Reference Include="OpenTK.Graphics"><HintPath>$(VintageStoryPath)\Lib\OpenTK.Graphics.dll</HintPath><Private>true</Private></Reference>
     <Reference Include="cairo-sharp"><HintPath>$(VintageStoryPath)\Lib\cairo-sharp.dll</HintPath><Private>true</Private></Reference>
     <Compile Include="Program.cs" />
+    <Compile Include="SteamWorkshopFixture.cs" />
     <Compile Include="ModelPoseFixture.cs" />
     <Compile Include="CartographyMapFixture.cs" />
     <Compile Include="CartographyInputFixture.cs" />
@@ -112,6 +113,8 @@
           Link="runtime-shapes\cartography-table-mechanism.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\shapes\block\worldspike-*.json"
           Link="runtime-shapes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\shapes\block\steam\shaft-*.json;..\..\assets\gearwright\shapes\block\steam\cylinder-standard-standard-bronze.json;..\..\assets\gearwright\shapes\block\steam\engine.json"
+          Link="runtime-shapes\steam\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(VintageStoryPath)\assets\survival\worldgen\rockstrata.json"
           Link="runtime-worldgen\rockstrata.json" CopyToOutputDirectory="PreserveNewest"
           Condition="Exists('$(VintageStoryPath)\assets\survival\worldgen\rockstrata.json')" />
@@ -121,7 +124,8 @@
           Link="runtime-worldgen\tiny1.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(VintageStoryPath)\Lib\libcairo-2.dll" Link="libcairo-2.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(VintageStoryPath)\Lib\libcairo-2.dll')" />
     <None Include="$(VintageStoryPath)\Lib\*nanosvg*" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(VintageStoryPath)\assets\survival\textures\icons\worldmap\vessel.svg" Link="runtime-worldgen\vessel.svg" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(VintageStoryPath)\assets\survival\textures\icons\worldmap\vessel.svg" Link="runtime-worldgen\vessel.svg" CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('$(VintageStoryPath)\assets\survival\textures\icons\worldmap\vessel.svg') Or Exists('$(VintageStoryPath)\Vintagestory.exe')" />
     <None Include="$(VintageStoryPath)\Lib\e_sqlite3.dll" Link="e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(VintageStoryPath)\Lib\e_sqlite3.dll')" />
     <None Include="$(VintageStoryPath)\assets\game\shaders\standard.fsh"
           Link="sdk\standard.fsh" CopyToOutputDirectory="PreserveNewest" />

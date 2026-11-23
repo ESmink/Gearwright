@@ -1,0 +1,135 @@
+{
+  "code": "steamengine",
+  "class": "GearwrightSteamEngine",
+  "entityClass": "GearwrightSteamMachine",
+  "variantgroups": [
+    {
+      "code": "rotation",
+      "states": [
+        "we",
+        "ns"
+      ]
+    }
+  ],
+  "entityBehaviors": [
+    {
+      "name": "GearwrightSteamEngineDrive"
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "GearwrightSteamEngineFootprint",
+      "propertiesByType": {
+        "*-we": {
+          "sizex": 1,
+          "sizey": 1,
+          "sizez": 2,
+          "cposition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "*-ns": {
+          "sizex": 2,
+          "sizey": 1,
+          "sizez": 1,
+          "cposition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      }
+    }
+  ],
+  "drops": [
+    {
+      "type": "block",
+      "code": "gearwright:steamengine-we"
+    }
+  ],
+  "shape": {
+    "base": "gearwright:block/gearwright-empty"
+  },
+  "shapeInventory": {
+    "base": "gearwright:block/steam/engine"
+  },
+  "textures": {
+    "brick": {
+      "base": "game:block/clay/brick/fire3"
+    },
+    "oak": {
+      "base": "game:block/wood/debarked/oak"
+    },
+    "iron": {
+      "base": "game:block/metal/sheet-plain/iron2"
+    },
+    "copper": {
+      "base": "game:block/metal/sheet/copper1"
+    },
+    "bronze": {
+      "base": "game:block/metal/sheet/tinbronze1"
+    },
+    "coal": {
+      "base": "game:block/coal/charcoal"
+    },
+    "ember": {
+      "base": "game:block/coal/ember"
+    },
+    "porcelain": {
+      "base": "game:block/clay/flintporcelain/fired"
+    },
+    "refractory": {
+      "base": "game:block/clay/refractory/tier1/side"
+    },
+    "fireclay": {
+      "base": "game:block/clay/fireclay"
+    }
+  },
+  "attributes": {
+    "handbook": {
+      "include": true,
+      "extraSections": [
+        {
+          "title": "gearwright:handbook-title-how-to-use",
+          "text": "gearwright:handbook-text-steamengine"
+        }
+      ]
+    },
+    "mechanicalPower": {
+      "renderer": "generic"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-we"
+    ],
+    "gearwright": [
+      "*-we"
+    ]
+  },
+  "blockmaterial": "Metal",
+  "resistance": 4,
+  "maxStackSize": 16,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/metaldoor-place",
+    "hit": "game:block/heavymetal-hit",
+    "break": "game:block/heavymetal-hit2"
+  },
+  "guiTransform": {
+    "scale": 0.65,
+    "rotation": {
+      "x": -15,
+      "y": -30,
+      "z": 0
+    }
+  }
+}

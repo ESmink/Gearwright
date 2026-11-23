@@ -1,0 +1,102 @@
+{
+  "code": "steamreceiver",
+  "class": "GearwrightCylinderFitting",
+  "entityClass": "GearwrightSteamReceiver",
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "*-north": {
+      "base": "gearwright:block/steam/engine-receiver",
+      "rotateY": 180
+    },
+    "*-east": {
+      "base": "gearwright:block/steam/engine-receiver",
+      "rotateY": 90
+    },
+    "*-south": {
+      "base": "gearwright:block/steam/engine-receiver",
+      "rotateY": 0
+    },
+    "*-west": {
+      "base": "gearwright:block/steam/engine-receiver",
+      "rotateY": 270
+    }
+  },
+  "shapeInventory": {
+    "base": "gearwright:block/steam/engine-receiver"
+  },
+  "textures": {
+    "oak": {
+      "base": "game:block/wood/debarked/oak"
+    },
+    "iron": {
+      "base": "game:block/metal/sheet-plain/iron2"
+    },
+    "copper": {
+      "base": "game:block/metal/sheet/copper1"
+    },
+    "bronze": {
+      "base": "game:block/metal/sheet/tinbronze1"
+    },
+    "refractory": {
+      "base": "game:block/clay/refractory/tier1/side"
+    }
+  },
+  "drops": [
+    {
+      "type": "block",
+      "code": "gearwright:steamreceiver-south"
+    }
+  ],
+  "attributes": {
+    "handbook": {
+      "include": true,
+      "extraSections": [
+        {
+          "title": "gearwright:handbook-title-how-to-use",
+          "text": "gearwright:handbook-text-steamreceiver"
+        }
+      ]
+    }
+  },
+  "blockmaterial": "Metal",
+  "resistance": 4,
+  "maxStackSize": 16,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/metaldoor-place",
+    "hit": "game:block/heavymetal-hit",
+    "break": "game:block/heavymetal-hit2"
+  },
+  "creativeinventory": {
+    "general": [
+      "*-south"
+    ],
+    "gearwright": [
+      "*-south"
+    ]
+  },
+  "collisionSelectionBox": {
+    "x1": 0,
+    "y1": 0,
+    "z1": 0,
+    "x2": 1,
+    "y2": 0.82,
+    "z2": 1
+  }
+}

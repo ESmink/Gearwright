@@ -1,0 +1,111 @@
+{
+  "code": "steamcylinder",
+  "class": "GearwrightCylinderFitting",
+  "entityClass": "GearwrightSteamCylinder",
+  "variantgroups": [
+    {
+      "code": "stroke",
+      "states": [
+        "short",
+        "standard",
+        "long"
+      ]
+    },
+    {
+      "code": "bore",
+      "states": [
+        "narrow",
+        "standard",
+        "wide"
+      ]
+    },
+    {
+      "code": "jacket",
+      "states": [
+        "bronze",
+        "iron",
+        "ceramic"
+      ]
+    },
+    {
+      "code": "side",
+      "states": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "gearwright:block/gearwright-empty"
+  },
+  "shapeInventory": {
+    "base": "gearwright:block/steam/cylinder-{stroke}-{bore}-{jacket}"
+  },
+  "textures": {
+    "oak": {
+      "base": "game:block/wood/debarked/oak"
+    },
+    "iron": {
+      "base": "game:block/metal/sheet-plain/iron2"
+    },
+    "copper": {
+      "base": "game:block/metal/sheet/copper1"
+    },
+    "bronze": {
+      "base": "game:block/metal/sheet/tinbronze1"
+    },
+    "refractory": {
+      "base": "game:block/clay/refractory/tier1/side"
+    }
+  },
+  "drops": [
+    {
+      "type": "block",
+      "code": "gearwright:steamcylinder-{stroke}-{bore}-{jacket}-south"
+    }
+  ],
+  "attributes": {
+    "handbook": {
+      "include": true,
+      "extraSections": [
+        {
+          "title": "gearwright:handbook-title-how-to-use",
+          "text": "gearwright:handbook-text-steamcylinder"
+        }
+      ]
+    }
+  },
+  "blockmaterial": "Metal",
+  "resistance": 4,
+  "maxStackSize": 16,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/metaldoor-place",
+    "hit": "game:block/heavymetal-hit",
+    "break": "game:block/heavymetal-hit2"
+  },
+  "creativeinventory": {
+    "general": [
+      "*-south"
+    ],
+    "gearwright": [
+      "*-south"
+    ]
+  },
+  "collisionSelectionBox": {
+    "x1": 0,
+    "y1": 0,
+    "z1": 0,
+    "x2": 1,
+    "y2": 0.82,
+    "z2": 1
+  }
+}

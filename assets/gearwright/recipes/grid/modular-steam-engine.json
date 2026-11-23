@@ -1,0 +1,151 @@
+[
+  {
+    "ingredientPattern": "BIB,_A_,O_O", "width": 3, "height": 3,
+    "ingredients": {
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "I": {"type": "item", "code": "game:metalplate-iron"},
+      "A": {"type": "block", "code": "game:woodenaxle-ud"},
+      "O": {"type": "block", "code": "game:debarkedlog-oak-ud"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamshaft-we"}
+  },
+  {
+    "ingredientPattern": "PCP,BCB,_O_", "width": 3, "height": 3,
+    "ingredients": {
+      "P": {"type": "block", "code": "gearwright:fluid-pipe-copper"},
+      "C": {"type": "item", "code": "game:metalplate-copper"},
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "O": {"type": "block", "code": "game:debarkedlog-oak-ud"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamreceiver-south"}
+  },
+  {
+    "ingredientPattern": "_BP,CI_,O__", "width": 3, "height": 3,
+    "ingredients": {
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "P": {"type": "block", "code": "gearwright:fluid-pipe-copper"},
+      "C": {"type": "item", "code": "game:metalplate-copper"},
+      "I": {"type": "item", "code": "game:metalplate-iron"},
+      "O": {"type": "block", "code": "game:debarkedlog-oak-ud"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-short-narrow-bronze-south"}
+  },
+  {
+    "ingredientPattern": "BXB", "width": 3, "height": 1,
+    "ingredients": {
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-short-narrow-bronze-south"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-short-standard-bronze-south"}
+  },
+  {
+    "ingredientPattern": "BXB", "width": 3, "height": 1,
+    "ingredients": {
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-short-standard-bronze-south"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-short-wide-bronze-south"}
+  },
+  {
+    "ingredientPattern": "IXI", "width": 3, "height": 1,
+    "ingredients": {
+      "I": {"type": "item", "code": "game:metalplate-iron"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-short-*-bronze-south", "name": "bore", "allowedVariants": ["narrow", "standard", "wide"]}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-short-{bore}-iron-south"}
+  },
+  {
+    "ingredientPattern": "RXR", "width": 3, "height": 1,
+    "ingredients": {
+      "R": {"type": "block", "code": "game:refractorybricks-good-tier1"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-short-*-iron-south", "name": "bore", "allowedVariants": ["narrow", "standard", "wide"]}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-short-{bore}-ceramic-south"}
+  },
+  {
+    "ingredientPattern": "_BP,CI_,OO_", "width": 3, "height": 3,
+    "ingredients": {
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "P": {"type": "block", "code": "gearwright:fluid-pipe-copper"},
+      "C": {"type": "item", "code": "game:metalplate-copper"},
+      "I": {"type": "item", "code": "game:metalplate-iron"},
+      "O": {"type": "block", "code": "game:debarkedlog-oak-ud"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-standard-narrow-bronze-south"}
+  },
+  {
+    "ingredientPattern": "BXB", "width": 3, "height": 1,
+    "ingredients": {
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-standard-narrow-bronze-south"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-standard-standard-bronze-south"}
+  },
+  {
+    "ingredientPattern": "BXB", "width": 3, "height": 1,
+    "ingredients": {
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-standard-standard-bronze-south"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-standard-wide-bronze-south"}
+  },
+  {
+    "ingredientPattern": "IXI", "width": 3, "height": 1,
+    "ingredients": {
+      "I": {"type": "item", "code": "game:metalplate-iron"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-standard-*-bronze-south", "name": "bore", "allowedVariants": ["narrow", "standard", "wide"]}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-standard-{bore}-iron-south"}
+  },
+  {
+    "ingredientPattern": "RXR", "width": 3, "height": 1,
+    "ingredients": {
+      "R": {"type": "block", "code": "game:refractorybricks-good-tier1"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-standard-*-iron-south", "name": "bore", "allowedVariants": ["narrow", "standard", "wide"]}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-standard-{bore}-ceramic-south"}
+  },
+  {
+    "ingredientPattern": "_BP,CI_,OOO", "width": 3, "height": 3,
+    "ingredients": {
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "P": {"type": "block", "code": "gearwright:fluid-pipe-copper"},
+      "C": {"type": "item", "code": "game:metalplate-copper"},
+      "I": {"type": "item", "code": "game:metalplate-iron"},
+      "O": {"type": "block", "code": "game:debarkedlog-oak-ud"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-long-narrow-bronze-south"}
+  },
+  {
+    "ingredientPattern": "BXB", "width": 3, "height": 1,
+    "ingredients": {
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-long-narrow-bronze-south"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-long-standard-bronze-south"}
+  },
+  {
+    "ingredientPattern": "BXB", "width": 3, "height": 1,
+    "ingredients": {
+      "B": {"type": "item", "code": "game:metalplate-tinbronze"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-long-standard-bronze-south"}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-long-wide-bronze-south"}
+  },
+  {
+    "ingredientPattern": "IXI", "width": 3, "height": 1,
+    "ingredients": {
+      "I": {"type": "item", "code": "game:metalplate-iron"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-long-*-bronze-south", "name": "bore", "allowedVariants": ["narrow", "standard", "wide"]}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-long-{bore}-iron-south"}
+  },
+  {
+    "ingredientPattern": "RXR", "width": 3, "height": 1,
+    "ingredients": {
+      "R": {"type": "block", "code": "game:refractorybricks-good-tier1"},
+      "X": {"type": "block", "code": "gearwright:steamcylinder-long-*-iron-south", "name": "bore", "allowedVariants": ["narrow", "standard", "wide"]}
+    },
+    "output": {"type": "block", "code": "gearwright:steamcylinder-long-{bore}-ceramic-south"}
+  }
+]

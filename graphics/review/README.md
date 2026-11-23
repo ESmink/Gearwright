@@ -133,3 +133,23 @@ reference digest. The runtime mesh samples the same gear ratios and drop.
 Fully wound, its input has made more than 28,600 turns. The native renderer
 reduces angles after double-precision interpolation. Its short playback buffer
 uses work confirmed by the server and holds when updates stop.
+
+### Steam workshop
+
+The approved B greenhouse heater and D brick cooking station have a separate decision package. Run
+`python -m graphics.review.steam_consumers --vintage-story <installation>` with
+`PYTHONPATH=tools/graphics` to rebuild `generated/steam-consumers-review/current/`.
+`heaters.png` shows the header grille on a sealed wall and on the floor.
+`cooking.png` shows the brick cooking station and its side and bottom pipe connections.
+`cutaways.png` exposes the exchanger and cooking coil. Working GIFs preview their exhaust.
+`grates.png` shows the approved G surface and the seated pot. `grate-details.png`
+shows the four crosswise slots from above and the five copper passes beneath them.
+
+With `PYTHONPATH=tools/graphics`, run `python -m graphics.review.steam_workshop --vintage-story <installation>` to rebuild `generated/steam-workshop-review/current/`. The approved B kettle starts on one firebox. A row of four kettles uses a single row of four fireboxes. A filled 2×2 kettle merges into a shared chamber. The same footprint accepts a second kettle course. The package compares those layouts and the approved copper, ceramic-clad and riveted iron finishes. It includes the greenhouse radiator, hotplate, vanilla hopper feed and quarter-phased engine cylinders. See `boilers.png`, `cutaways.png`, `materials.png` and `equipment.png`.
+
+For the modular engine design review, run `python -m graphics.review.modular_steam_engine --vintage-story <installation>` with the same Python path.
+`generated/modular-steam-engine-review/current/comparison.png` shows the approved B counterweighted webs loose and installed.
+`motion.gif` shows a short- and a long-stroke cylinder on the same shaft. `cutaway.gif` exposes the moving piston.
+The assembly, sizes, materials and layouts sheets show the placement sequence, the independent bore and stroke choices, the three cylinder finishes and the compound receiver.
+
+Run `python -m graphics.review.boiler_service --vintage-story <installation>` to rebuild the approved service hatch, flush kettle seat and square cylinder union. The open and closed views are in `generated/boiler-service-review/current/hatches.png`.

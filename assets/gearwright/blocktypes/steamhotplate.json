@@ -1,0 +1,83 @@
+{
+  "code": "steamhotplate",
+  "placedPriorityInteract": true,
+  "class": "GearwrightSteamMachine",
+  "entityClass": "GearwrightSteamCooker",
+  "shape": {
+    "base": "gearwright:block/steam/hotplate"
+  },
+  "textures": {
+    "brick": {
+      "base": "game:block/clay/brick/fire3"
+    },
+    "oak": {
+      "base": "game:block/wood/debarked/oak"
+    },
+    "iron": {
+      "base": "game:block/metal/sheet-plain/iron2"
+    },
+    "copper": {
+      "base": "game:block/metal/sheet/copper1"
+    },
+    "bronze": {
+      "base": "game:block/metal/sheet/tinbronze1"
+    },
+    "coal": {
+      "base": "game:block/coal/charcoal"
+    },
+    "ember": {
+      "base": "game:block/coal/ember"
+    },
+    "porcelain": {
+      "base": "game:block/clay/flintporcelain/fired"
+    },
+    "refractory": {
+      "base": "game:block/clay/refractory/tier1/side"
+    },
+    "fireclay": {
+      "base": "game:block/clay/fireclay"
+    }
+  },
+  "attributes": {
+    "handbook": {
+      "include": true,
+      "extraSections": [
+        {
+          "title": "gearwright:handbook-title-how-to-use",
+          "text": "gearwright:handbook-text-steamhotplate"
+        }
+      ]
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "gearwright": [
+      "*"
+    ]
+  },
+  "blockmaterial": "Metal",
+  "resistance": 4,
+  "maxStackSize": 16,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sounds": {
+    "place": "game:block/metaldoor-place",
+    "hit": "game:block/heavymetal-hit",
+    "break": "game:block/heavymetal-hit2"
+  },
+  "collisionSelectionBox": {
+    "x1": 0.05,
+    "y1": 0,
+    "z1": 0.05,
+    "x2": 0.95,
+    "y2": 0.72,
+    "z2": 0.95
+  }
+}
