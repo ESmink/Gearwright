@@ -1,0 +1,61 @@
+{
+  "code": "jonas-blank",
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "oscillator",
+        "gearbox"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "*-oscillator": {
+      "base": "game:item/jonas/frames/oscillator01"
+    },
+    "*-gearbox": {
+      "base": "game:item/jonas/frames/gearbox01"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "gearwright": [
+      "*"
+    ]
+  },
+  "maxstacksize": 16,
+  "attributes": {
+    "handbook": {
+      "include": true,
+      "extraSections": [
+        {
+          "title": "gearwright:handbook-title-how-to-use",
+          "text": "gearwright:handbook-jonas-blank"
+        }
+      ]
+    }
+  },
+  "textures": {
+    "cupronickel1": {
+      "base": "game:block/metal/sheet/brass1"
+    },
+    "steel1": {
+      "base": "game:block/metal/sheet-plain/iron2"
+    }
+  },
+  "guiTransform": {
+    "origin": {
+      "x": 0.5,
+      "y": 0.09,
+      "z": 0.5
+    },
+    "rotation": {
+      "x": 153,
+      "y": -150,
+      "z": 0
+    },
+    "scale": 2.1
+  }
+}

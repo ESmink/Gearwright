@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1, "ingredient": "game:grain-spelt", "count": 10, "water": 1000,
+  "turns": 20.0, "restUntil": 268.0, "remaining": 0,
+  "ingredientAttributes": { "lot": "north-field" }, "extension": "retain"
+}

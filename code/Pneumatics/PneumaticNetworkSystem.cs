@@ -10,6 +10,7 @@ using Vintagestory.API.Server;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.GameContent;
 using Gearwright.Audio;
+using Gearwright.Rifts;
 
 namespace Gearwright.Pneumatics;
 
@@ -25,6 +26,7 @@ public sealed partial class PneumaticNetworkSystem : ModSystem
     private int fairCursor;
     private long nextOrders;
     private bool adapterUnavailable;
+    private RiftWorkshopSystem? rifts;
     internal static PneumaticPosition Position(BlockPos p) => new(p.dimension, p.X, p.Y, p.Z);
     internal static string Encode(BlockPos p) => FormattableString.Invariant($"{p.dimension},{p.X},{p.Y},{p.Z}");
     internal static BlockPos? ParsePosition(string value)
@@ -38,6 +40,7 @@ public sealed partial class PneumaticNetworkSystem : ModSystem
     public override void StartServerSide(ICoreServerAPI api)
     {
         this.api = api;
+        rifts = api.ModLoader.GetModSystem<RiftWorkshopSystem>();
         patches = new Harmony("gearwright.pneumatic-transfers");
         PneumaticTransferStore.Install(patches);
         listener = api.Event.RegisterGameTickListener(Tick, 100);
@@ -103,7 +106,7 @@ public sealed partial class PneumaticNetworkSystem : ModSystem
         if (!store.Ready) { foreach (var h in hosts.Values) SetStatus(h, "save-paused"); return; }
         // No extrapolation after hitches. One common bounded interval per tick.
         const double seconds = .1;
-        var active = hosts.Values.Where(h => Loaded(h.Pos) && h.Node.Valid && h.CanWrite).ToArray();
+        var active = hosts.Values.Where(h => Loaded(h.Pos) && h.Node.Valid && h.CanWrite && Powered(h)).ToArray();
         searchBudget = 32768;
         foreach (var router in active.Where(h => h.Kind == PneumaticLineKind.Router && h.State.Cargo != null).Take(64)) CheckRouterRoute(router);
         PrepareRouters(active, seconds);
@@ -134,7 +137,9 @@ public sealed partial class PneumaticNetworkSystem : ModSystem
         {
             bool supplied = flow.Sections.TryGetValue(h.Position, out var f) && f.Received > h.Node.LossPerSecond * seconds;
             h.Air = supplied ? f.Received / seconds : 0;
-            if (h.IsSmartReceiver && supplied && Access(h.State.Owner, h.Pos)) h.Stockkeeper.AdvancePrint(seconds);
+            bool printing = h.IsSmartReceiver && h.Stockkeeper.Printing && supplied && Access(h.State.Owner, h.Pos);
+            if (printing) h.Stockkeeper.AdvancePrint(seconds);
+            if ((printing || f.Movement > 0) && h.Kind != PneumaticLineKind.Tube) rifts?.Source(h.Pos)?.Draw(h.Pos);
             if (h.Kind == PneumaticLineKind.Router) h.Router.SupplyPort = f.SelectedInput == null ? 0 : h.Router.Port(f.SelectedInput);
             if (h.State.Returning)
             {
@@ -177,6 +182,14 @@ public sealed partial class PneumaticNetworkSystem : ModSystem
             if (receivers.Length > 0) fairCursor = (fairCursor + 1) % receivers.Length;
         }
         foreach (var h in active) h.MarkDirty(false);
+    }
+
+    internal bool Powered(BlockEntityPneumaticTransport h)
+    {
+        if (rifts == null || h.Kind is PneumaticLineKind.Tube or PneumaticLineKind.Intake || rifts.Source(h.Pos) != null) return true;
+        h.Air = 0;
+        if (h.Status != "no-rift") SetStatus(h, "no-rift");
+        return false;
     }
 
     private static void SetStatus(BlockEntityPneumaticTransport h, string status) { h.Status = status; h.MarkDirty(false); }
@@ -308,6 +321,7 @@ public sealed partial class PneumaticNetworkSystem : ModSystem
         if (!hosts.TryGetValue(Position(nextPos), out var next) || !next.CanWrite || !Loaded(nextPos) || exit == null ||
             !host.Node.Outlets.Contains(exit) || !next.Node.Inlets.Contains(exit.Opposite) ||
             !Access(s.Owner, nextPos)) { SetStatus(host, "route-broken"); return false; }
+        if (!Powered(next)) { SetStatus(host, "no-rift"); return false; }
         if (!RouterHandoffAllowed(host, next, exit)) return false;
         if (next.State.Cargo != null || next.State.Returning) { SetStatus(host, "occupied"); return false; }
         string transfer = Guid.NewGuid().ToString("N");

@@ -1,0 +1,206 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay",
+    "steel": "game:block/metal/sheet/steel1",
+    "lining": "game:block/clay/hardened/fire",
+    "hot": "game:block/fire-orange"
+  },
+  "elements": [
+    {
+      "name": "outlet",
+      "from": [
+        8.0,
+        0,
+        8.0
+      ],
+      "to": [
+        8.0,
+        0,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        0,
+        8.0
+      ],
+      "children": [
+        {
+          "name": "outlet-gate-guide--2.72",
+          "from": [
+            -2.72,
+            6.7,
+            -5.7
+          ],
+          "to": [
+            -2.23,
+            9.8,
+            -4.88
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "outlet-gate-guide-2.23",
+          "from": [
+            2.23,
+            6.7,
+            -5.7
+          ],
+          "to": [
+            2.72,
+            9.8,
+            -4.88
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "outlet-blade",
+          "from": [
+            -2.13,
+            5.55,
+            -5.5
+          ],
+          "to": [
+            2.13,
+            7.1,
+            -5.13
+          ],
+          "faces": {
+            "north": {
+              "texture": "#steel"
+            },
+            "east": {
+              "texture": "#steel"
+            },
+            "south": {
+              "texture": "#steel"
+            },
+            "west": {
+              "texture": "#steel"
+            },
+            "up": {
+              "texture": "#steel"
+            },
+            "down": {
+              "texture": "#steel"
+            }
+          }
+        },
+        {
+          "name": "outlet-stem",
+          "from": [
+            -0.26,
+            7.1,
+            -5.55
+          ],
+          "to": [
+            0.26,
+            8.4,
+            -5.08
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "outlet-pull",
+          "from": [
+            -1.2,
+            8.35,
+            -5.68
+          ],
+          "to": [
+            1.2,
+            8.79,
+            -4.99
+          ],
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

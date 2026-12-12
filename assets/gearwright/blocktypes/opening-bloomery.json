@@ -1,0 +1,143 @@
+{
+  "code": "opening-bloomery",
+  "class": "GearwrightOpeningBloomery",
+  "entityClass": "GearwrightOpeningBloomery",
+  "variantgroups": [
+    {
+      "code": "facing",
+      "states": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "GearwrightFurnaceFootprint",
+      "properties": {
+        "sizex": 1,
+        "sizey": 2,
+        "sizez": 1,
+        "cposition": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    }
+  ],
+  "drawtype": "json",
+  "shapeByType": {
+    "*-north": {
+      "base": "gearwright:block/foundry/bloomery-cold"
+    },
+    "*-east": {
+      "base": "gearwright:block/foundry/bloomery-cold",
+      "rotateY": -90
+    },
+    "*-south": {
+      "base": "gearwright:block/foundry/bloomery-cold",
+      "rotateY": -180
+    },
+    "*-west": {
+      "base": "gearwright:block/foundry/bloomery-cold",
+      "rotateY": -270
+    }
+  },
+  "textures": {
+    "masonry": {
+      "base": "game:block/clay/refractory/tier3/front1"
+    },
+    "lining": {
+      "base": "game:block/clay/refractory/tier3/side"
+    },
+    "rim": {
+      "base": "game:block/clay/refractory/tier3/top"
+    },
+    "soot": {
+      "base": "game:block/clay/bloomery/inside"
+    },
+    "iron": {
+      "base": "game:block/metal/sheet-plain/iron2"
+    },
+    "black": {
+      "base": "game:block/metal/anvil/iron"
+    },
+    "bronze": {
+      "base": "game:block/metal/sheet/tinbronze1"
+    },
+    "temporal": {
+      "base": "game:item/resource/temporalgear"
+    },
+    "ember": {
+      "base": "game:block/coal/ember"
+    },
+    "coal": {
+      "base": "game:block/coal/charcoal"
+    },
+    "heat": {
+      "base": "game:block/fire-orange"
+    }
+  },
+  "attributes": {
+    "handbook": {
+      "include": true,
+      "groupBy": [
+        "opening-bloomery-*"
+      ],
+      "extraSections": [
+        {
+          "title": "gearwright:handbook-title-how-to-use",
+          "text": "gearwright:handbook-opening-bloomery"
+        }
+      ]
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-north"
+    ],
+    "gearwright": [
+      "*-north"
+    ]
+  },
+  "blockmaterial": "Ceramic",
+  "resistance": 6,
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "collisionSelectionBox": {
+    "x1": 0.02,
+    "y1": 0,
+    "z1": 0.02,
+    "x2": 0.98,
+    "y2": 1,
+    "z2": 0.98
+  },
+  "sounds": {
+    "place": "game:block/ceramicplace",
+    "hit": "game:block/heavymetal-hit",
+    "break": "game:block/heavymetal-hit2"
+  },
+  "maxstacksize": 1,
+  "drops": [
+    {
+      "type": "block",
+      "code": "gearwright:opening-bloomery-north"
+    }
+  ],
+  "guiTransform": {
+    "translation": {
+      "x": 0,
+      "y": -4,
+      "z": 0
+    },
+    "scale": 0.56
+  }
+}

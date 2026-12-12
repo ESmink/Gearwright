@@ -25,13 +25,7 @@ public sealed class BlockCartographyTable : Block, IMultiBlockColSelBoxes, IMult
     public override bool TryPlaceBlock(IWorldAccessor world, IPlayer byPlayer, ItemStack itemstack,
         BlockSelection blockSel, ref string failureCode)
     {
-        double dx = byPlayer.Entity.Pos.X - blockSel.Position.X - .5;
-        double dz = byPlayer.Entity.Pos.Z - blockSel.Position.Z - .5;
-        string facing = Math.Abs(dx) > Math.Abs(dz) ? dx > 0 ? "east" : "west" : dz > 0 ? "south" : "north";
-        if (world.GetBlock(FacingCode(facing)) is not BlockCartographyTable selected)
-        { failureCode = "notenoughspace"; return false; }
-        return selected.CanPlaceBlock(world, byPlayer, blockSel, ref failureCode) &&
-            selected.DoPlaceBlock(world, byPlayer, blockSel, itemstack);
+        return Rendering.TablePlacementPreview.Place(world, byPlayer, this, itemstack, blockSel, ref failureCode);
     }
 
     public override bool CanPlaceBlock(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, ref string failureCode)
@@ -110,7 +104,7 @@ public sealed class BlockCartographyTable : Block, IMultiBlockColSelBoxes, IMult
     public BlockSounds MBGetSounds(IBlockAccessor accessor, BlockSelection selection, ItemStack stack, Vec3i offset) =>
         GetSounds(accessor, ControllerSelection(selection, offset), stack);
 
-    private static BlockSelection ControllerSelection(BlockSelection selection, Vec3i offset)
+    internal static BlockSelection ControllerSelection(BlockSelection selection, Vec3i offset)
     {
         var controller = selection.Clone();
         controller.Position = selection.Position.AddCopy(offset);

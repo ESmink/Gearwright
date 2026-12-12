@@ -1,0 +1,33 @@
+{
+  "code": "rift-stabilizer", "class": "GearwrightRiftMachine", "entityClass": "GearwrightRiftMachine",
+  "variantgroups": [{ "code": "facing", "states": ["north", "east", "south", "west"] }],
+  "behaviors": [{ "name": "GearwrightRiftFork", "properties": {
+    "sizex": 1, "sizey": 2, "sizez": 1, "cposition": { "x": 0, "y": 0, "z": 0 }
+  } }],
+  "drawtype": "json",
+  "shapeByType": {
+    "*-north": { "base": "gearwright:block/rift/stabilizer" },
+    "*-east": { "base": "gearwright:block/rift/stabilizer", "rotateY": -90 },
+    "*-south": { "base": "gearwright:block/rift/stabilizer", "rotateY": -180 },
+    "*-west": { "base": "gearwright:block/rift/stabilizer", "rotateY": -270 }
+  },
+  "textures": {
+    "stone": { "base": "game:block/stone/polishedrock/basalt" },
+    "iron": { "base": "game:block/metal/sheet-plain/iron2" },
+    "copper": { "base": "game:block/metal/sheet/copper1" },
+    "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
+    "clay": { "base": "game:block/clay/flintporcelain/fired" },
+    "oak": { "base": "game:block/wood/debarked/oak" },
+    "dark": { "base": "game:block/coal/charcoal" },
+    "temporal": { "base": "game:item/resource/temporalgear" }
+  },
+  "attributes": { "handbook": { "include": true, "groupBy": ["rift-stabilizer-*"], "extraSections": [
+    { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-rift-stabilizer" }
+  ] } },
+  "creativeinventory": { "general": ["*-north"], "gearwright": ["*-north"] },
+  "blockmaterial": "Metal", "resistance": 6, "lightAbsorption": 0,
+  "sideopaque": { "all": false }, "sidesolid": { "all": false },
+  "sounds": { "hit": "game:block/heavymetal-hit", "place": "game:block/metaldoor-place", "break": "game:block/heavymetal-hit2" },
+  "maxstacksize": 1, "drops": [{ "type": "block", "code": "gearwright:rift-stabilizer-north" }],
+  "guiTransform": { "translation": { "x": 0, "y": -1.4, "z": 0 }, "scale": 0.78 }
+}

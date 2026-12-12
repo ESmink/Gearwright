@@ -55,6 +55,7 @@ public sealed partial class MapPrototypeSystem
         { SendMarkers(player, false, input.Serial, "unavailable"); return; }
         if (input.Operation == 0) { SendMarkers(player, input.Personal, input.Serial, "snapshot"); return; }
         if (!markerStore.CanWrite) { SendMarkers(player, true, input.Serial, "read-only"); return; }
+        if (!ArmPowered) { SendMarkers(player, true, input.Serial, "no-rift"); return; }
         if (input.Revision != markerStore.Revision) { SendMarkers(player, true, input.Serial, "stale"); return; }
         var layer = NativeMarkers;
         if (layer == null) { SendMarkers(player, true, input.Serial, "native-unavailable"); return; }

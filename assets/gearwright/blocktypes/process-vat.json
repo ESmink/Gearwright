@@ -1,0 +1,35 @@
+{
+  "code": "process-vat", "class": "GearwrightProcessVat", "entityClass": "GearwrightProcessVat",
+  "variantgroups": [{ "code": "facing", "states": ["north", "east", "south", "west"] }],
+  "behaviors": [{ "name": "GearwrightVatFootprint", "properties": {
+    "sizex": 1, "sizey": 2, "sizez": 1, "cposition": { "x": 0, "y": 0, "z": 0 }
+  } }],
+  "drawtype": "json",
+  "shapeByType": {
+    "*-north": { "base": "gearwright:block/process-vat" },
+    "*-east": { "base": "gearwright:block/process-vat", "rotateY": -90 },
+    "*-south": { "base": "gearwright:block/process-vat", "rotateY": -180 },
+    "*-west": { "base": "gearwright:block/process-vat", "rotateY": -270 }
+  },
+  "textures": {
+    "copper": { "base": "game:block/metal/sheet/copper1" },
+    "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
+    "iron": { "base": "game:block/metal/sheet-plain/iron2" },
+    "oak": { "base": "game:block/wood/debarked/oak" },
+    "mash": { "base": "game:block/soil/fertcompost" },
+    "grain": { "base": "game:block/food/grain/spelt" },
+    "fruit": { "base": "game:block/food/pie/fill-blueberry" },
+    "pulp": { "base": "game:block/liquid/slakedlime" }
+  },
+  "attributes": { "handbook": { "include": true, "groupBy": ["process-vat-*"], "extraSections": [
+    { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-process-vat" },
+    { "title": "gearwright:vat-batches", "text": "gearwright:handbook-vat-recipes" }
+  ] } },
+  "creativeinventory": { "general": ["*-north"], "gearwright": ["*-north"] },
+  "blockmaterial": "Metal", "resistance": 5, "lightAbsorption": 0,
+  "sideopaque": { "all": false }, "sidesolid": { "all": false },
+  "collisionSelectionBox": { "x1": 0.02, "y1": 0, "z1": 0.02, "x2": 0.98, "y2": 1, "z2": 0.98 },
+  "sounds": { "hit": "game:block/heavymetal-hit", "place": "game:block/metaldoor-place", "break": "game:block/heavymetal-hit2" },
+  "maxstacksize": 1, "drops": [{ "type": "block", "code": "gearwright:process-vat-north" }],
+  "guiTransform": { "translation": { "x": 0, "y": -3, "z": 0 }, "scale": 0.62 }
+}

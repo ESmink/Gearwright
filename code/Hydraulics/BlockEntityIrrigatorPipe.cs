@@ -26,7 +26,9 @@ public sealed class BlockEntityIrrigatorPipe : BlockEntityFluidPipe
     public BlockFacing NegativeFace => alongX ? BlockFacing.WEST : BlockFacing.NORTH;
     public BlockFacing PositiveFace => alongX ? BlockFacing.EAST : BlockFacing.SOUTH;
 
-    public void ConfigureAxis(bool placeAlongX)
+    public void ConfigureAxis(bool placeAlongX) => ConfigureAxis(placeAlongX, null);
+
+    internal void ConfigureAxis(bool placeAlongX, PipePlacement? plan)
     {
         if (!CanWriteState) return;
         alongX = placeAlongX;
@@ -35,7 +37,8 @@ public sealed class BlockEntityIrrigatorPipe : BlockEntityFluidPipe
             MarkHydraulicsDirty(true);
             return;
         }
-        ConfigureStraightPorts(NegativeFace, PositiveFace);
+        if (plan.HasValue) ConfigurePlacedPorts(plan.Value);
+        else ConfigureStraightPorts(NegativeFace, PositiveFace);
         MarkHydraulicsDirty(true);
     }
 

@@ -1,0 +1,142 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1"
+  },
+  "elements": [
+    {
+      "name": "chute-seat-0",
+      "from": [
+        3.84,
+        15.65,
+        2.05
+      ],
+      "to": [
+        12.16,
+        16.0,
+        4.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "chute-keeper-0",
+      "from": [
+        3.84,
+        16.0,
+        3.72
+      ],
+      "to": [
+        12.16,
+        16.47,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "name": "chute-seat-1",
+      "from": [
+        3.84,
+        15.65,
+        11.15
+      ],
+      "to": [
+        12.16,
+        16.0,
+        13.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "chute-keeper-1",
+      "from": [
+        3.84,
+        16.0,
+        12.0
+      ],
+      "to": [
+        12.16,
+        16.47,
+        12.28
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    }
+  ]
+}

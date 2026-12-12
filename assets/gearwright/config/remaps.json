@@ -1,0 +1,39 @@
+{
+  "gearwright:retire-washed-tailings": [
+    "/iir remapq game:stone-slate gearwright:wash-tailings force"
+  ],
+  "gearwright:retire-wash-charges": [
+    "/iir remapq game:ore-poor-limonite-basalt gearwright:washcharge-poor-limonite force",
+    "/iir remapq game:ore-medium-limonite-basalt gearwright:washcharge-medium-limonite force",
+    "/iir remapq game:ore-rich-limonite-shale gearwright:washcharge-rich-limonite force",
+    "/iir remapq game:ore-bountiful-limonite-shale gearwright:washcharge-bountiful-limonite force",
+    "/iir remapq game:ore-poor-magnetite-andesite gearwright:washcharge-poor-magnetite force",
+    "/iir remapq game:ore-medium-magnetite-andesite gearwright:washcharge-medium-magnetite force",
+    "/iir remapq game:ore-rich-magnetite-andesite gearwright:washcharge-rich-magnetite force",
+    "/iir remapq game:ore-bountiful-magnetite-slate gearwright:washcharge-bountiful-magnetite force",
+    "/iir remapq game:ore-poor-hematite-granite gearwright:washcharge-poor-hematite force",
+    "/iir remapq game:ore-medium-hematite-granite gearwright:washcharge-medium-hematite force",
+    "/iir remapq game:ore-rich-hematite-granite gearwright:washcharge-rich-hematite force",
+    "/iir remapq game:ore-bountiful-hematite-granite gearwright:washcharge-bountiful-hematite force",
+    "/iir remapq game:ore-poor-ilmenite-andesite gearwright:washcharge-poor-ilmenite force",
+    "/iir remapq game:ore-medium-ilmenite-andesite gearwright:washcharge-medium-ilmenite force",
+    "/iir remapq game:ore-rich-ilmenite-basalt gearwright:washcharge-rich-ilmenite force",
+    "/iir remapq game:ore-bountiful-ilmenite-kimberlite gearwright:washcharge-bountiful-ilmenite force",
+    "/iir remapq game:ore-poor-cassiterite-andesite gearwright:washcharge-poor-cassiterite force",
+    "/iir remapq game:ore-medium-cassiterite-andesite gearwright:washcharge-medium-cassiterite force",
+    "/iir remapq game:ore-rich-cassiterite-granite gearwright:washcharge-rich-cassiterite force",
+    "/iir remapq game:ore-bountiful-cassiterite-granite gearwright:washcharge-bountiful-cassiterite force",
+    "/iir remapq game:ore-poor-chromite-andesite gearwright:washcharge-poor-chromite force",
+    "/iir remapq game:ore-medium-chromite-andesite gearwright:washcharge-medium-chromite force",
+    "/iir remapq game:ore-rich-chromite-basalt gearwright:washcharge-rich-chromite force",
+    "/iir remapq game:ore-bountiful-chromite-kimberlite gearwright:washcharge-bountiful-chromite force",
+    "/iir remapq game:ore-poor-galena-claystone gearwright:washcharge-poor-galena force",
+    "/iir remapq game:ore-medium-galena-claystone gearwright:washcharge-medium-galena force",
+    "/iir remapq game:ore-rich-galena-claystone gearwright:washcharge-rich-galena force",
+    "/iir remapq game:ore-bountiful-galena-shale gearwright:washcharge-bountiful-galena force",
+    "/iir remapq game:ore-poor-sphalerite-andesite gearwright:washcharge-poor-sphalerite force",
+    "/iir remapq game:ore-medium-sphalerite-andesite gearwright:washcharge-medium-sphalerite force",
+    "/iir remapq game:ore-rich-sphalerite-claystone gearwright:washcharge-rich-sphalerite force",
+    "/iir remapq game:ore-bountiful-sphalerite-phyllite gearwright:washcharge-bountiful-sphalerite force"
+  ]
+}

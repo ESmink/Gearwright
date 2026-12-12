@@ -1,0 +1,127 @@
+using System;
+using Gearwright.Rendering;
+using Gearwright.Steam;
+using Vintagestory.API.Client;
+using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
+using Vintagestory.GameContent;
+
+namespace Gearwright.Jonas;
+
+internal sealed class ComparatorRenderer : BlockEntityRenderer
+{
+    private readonly JonasComparator bench;
+    private readonly ICoreClientAPI client;
+    internal ComparatorRenderer(JonasComparator bench, ICoreClientAPI client) : base(bench,client)
+    {
+        this.bench = bench;
+        this.client = client;
+    }
+
+    private AnimationUtil? animation;
+    private SteamCrankPose? pose;
+    private (string Pattern,bool Work) previous;
+    private double shown, from, target, elapsed;
+    public override double RenderOrder => .49;
+    public override int RenderRange => 48;
+
+    protected override void RenderFrame(float dt,EnumRenderStage stage)
+    {
+        var view=(bench.Pattern,bench.Stage!=0);
+        if (previous!=view)
+        {
+            DisposeResources();
+            previous=view;
+            shown=from=target=bench.Progress;
+            elapsed=0;
+            if (bench.Pattern!="") Create();
+        }
+        if (animation==null || pose==null) return;
+        // Spread each 125 ms server step over the interval. Never extrapolate
+        // past the last confirmed turn if the shaft stalls or the field drops.
+        if (target!=bench.Progress)
+        {
+            target=bench.Progress;
+            from=target<shown || target-shown>.1 ? target : shown;
+            elapsed=0;
+        }
+        elapsed=Math.Min(.125,elapsed+Math.Max(0,dt));
+        shown=from+(target-from)*(elapsed/.125);
+        pose.Apply(Math.Min(shown,.99999999),animation.animator.TransformationMatrices,
+                   animation.animator.TransformationMatricesDefaultPose);
+    }
+
+    private void Create()
+    {
+        var shape=Shape.TryGet(client,$"gearwright:shapes/block/jonas/comparator-{bench.Pattern}.json").Clone();
+        if (bench.Stage!=0)
+        {
+            var sample=Shape.TryGet(client,$"game:shapes/item/jonas/frames/{bench.Pattern}01.json");
+            if (sample!=null) MountWork(shape,sample,bench.Pattern=="gearbox");
+        }
+        var frames=SteamCrankPose.Prepare(shape,"prove");
+        animation=new AnimationUtil(client,bench.Pos.ToVec3d());
+        animation.InitializeShapeAndAnimator("gearwright-comparator-"+Guid.NewGuid().ToString("N"),shape,
+            client.Tesselator.GetTextureSource(bench.Block),new Vec3f(),out _);
+        animation.renderer.rotationDeg=new Vec3f(0,-bench.Front.Index*90,0);
+        animation.animator.CalculateMatrices=false;
+        pose=new SteamCrankPose(shape,frames);
+        animation.StartAnimation(new AnimationMetaData { Code="prove",Animation="prove",AnimationSpeed=0,
+            EaseInSpeed=10000,EaseOutSpeed=10000,BlendMode=EnumAnimationBlendMode.Average }.Init());
+        animation.OnRenderFrame(0,EnumRenderStage.Opaque);
+    }
+
+    private static ShapeElement Joint(string name,double[] origin,ShapeElement[] children) =>
+        new() { Name=name, From=origin, To=(double[])origin.Clone(), RotationOrigin=(double[])origin.Clone(), Children=children };
+
+    // Fit a private copy of the installed game's item and turn the individual teeth on
+    // their native shafts. Both the drive and the workpiece follow the server's one clock.
+    internal static void MountWork(Shape benchShape,Shape itemShape,bool gearbox)
+    {
+        var sample=itemShape.Clone();
+        foreach (var texture in sample.Textures) benchShape.Textures[texture.Key]=texture.Value;
+        bool IsSpindle(string? name) => gearbox ? name is "GearLarger1" or "GearLarger26" or "GearLarger30" :
+                                                 name is "GearA1" or "GearA5";
+        void Mount(ShapeElement[] elements)
+        {
+            for (int i=0;i<elements.Length;i++)
+            {
+                var part=elements[i];
+                if (!IsSpindle(part.Name) || part.RotationOrigin is not {Length:3} origin ||
+                    part.From is not {Length:3} || part.To is not {Length:3})
+                { if (part.Children!=null) Mount(part.Children); continue; }
+                part.From=[part.From[0]-origin[0],part.From[1]-origin[1],part.From[2]-origin[2]];
+                part.To=[part.To[0]-origin[0],part.To[1]-origin[1],part.To[2]-origin[2]];
+                part.RotationOrigin=[0,0,0];
+                elements[i]=Joint("sample-"+part.Name,origin,[part]);
+            }
+        }
+        Mount(sample.Elements);
+        var center=Joint("centre-work",[-8,0,-8],sample.Elements);
+        var mount=Joint("native-workpiece",[17.55,gearbox ? 14.30 : 14.16,8],[center]);
+        mount.RotationY=90;
+        benchShape.Elements=[..benchShape.Elements,mount];
+        foreach (var key in benchShape.Animations[0].KeyFrames)
+        {
+            double drive=key.Elements["gear-axis-0-rotor"].RotationZ ?? 0;
+            if (gearbox)
+            {
+                double angle=drive*.9/1.1;
+                key.Elements["sample-GearLarger1"]=new() { RotationY=angle };
+                key.Elements["sample-GearLarger26"]=new() { RotationY=-angle };
+                key.Elements["sample-GearLarger30"]=new() { RotationY=angle };
+            }
+            else
+            {
+                double rock=48*Math.Sin(drive*Math.PI/180);
+                key.Elements["sample-GearA1"]=new() { RotationZ=rock };
+                key.Elements["sample-GearA5"]=new() { RotationZ=-2*rock };
+            }
+        }
+    }
+    protected override void DisposeResources()
+    {
+        if (animation!=null) { animation.renderer.ShouldRender=false; animation.Dispose(); }
+        animation=null; pose=null;
+    }
+}

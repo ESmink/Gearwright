@@ -1,0 +1,566 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay",
+    "steel": "game:block/metal/sheet/steel1",
+    "lining": "game:block/clay/hardened/fire",
+    "hot": "game:block/fire-orange"
+  },
+  "elements": [
+    {
+      "name": "foot",
+      "from": [
+        3.0,
+        0,
+        3.0
+      ],
+      "to": [
+        13.0,
+        1.4,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#refractory"
+        },
+        "east": {
+          "texture": "#refractory"
+        },
+        "south": {
+          "texture": "#refractory"
+        },
+        "west": {
+          "texture": "#refractory"
+        },
+        "up": {
+          "texture": "#refractory"
+        },
+        "down": {
+          "texture": "#refractory"
+        }
+      }
+    },
+    {
+      "name": "saddle-4.1",
+      "from": [
+        4.1,
+        1.4,
+        4.1
+      ],
+      "to": [
+        5.3,
+        4.65,
+        11.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "saddle-10.7",
+      "from": [
+        10.7,
+        1.4,
+        4.1
+      ],
+      "to": [
+        11.9,
+        4.65,
+        11.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "well",
+      "from": [
+        5.05,
+        4.65,
+        5.05
+      ],
+      "to": [
+        10.95,
+        5.55,
+        10.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lining"
+        },
+        "east": {
+          "texture": "#lining"
+        },
+        "south": {
+          "texture": "#lining"
+        },
+        "west": {
+          "texture": "#lining"
+        },
+        "up": {
+          "texture": "#lining"
+        },
+        "down": {
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "north",
+      "from": [
+        8.0,
+        0,
+        8.0
+      ],
+      "to": [
+        8.0,
+        0,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        0,
+        8.0
+      ],
+      "children": [
+        {
+          "name": "north-bed",
+          "from": [
+            -2.95,
+            4.65,
+            -8.0
+          ],
+          "to": [
+            2.95,
+            5.55,
+            -2.95
+          ],
+          "faces": {
+            "north": {
+              "texture": "#lining"
+            },
+            "east": {
+              "texture": "#lining"
+            },
+            "south": {
+              "texture": "#lining"
+            },
+            "west": {
+              "texture": "#lining"
+            },
+            "up": {
+              "texture": "#lining"
+            },
+            "down": {
+              "texture": "#lining"
+            }
+          }
+        },
+        {
+          "name": "north-cheek--2.95",
+          "from": [
+            -2.95,
+            5.55,
+            -8.0
+          ],
+          "to": [
+            -2.16,
+            7.14,
+            -2.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#refractory"
+            },
+            "east": {
+              "texture": "#refractory"
+            },
+            "south": {
+              "texture": "#refractory"
+            },
+            "west": {
+              "texture": "#refractory"
+            },
+            "up": {
+              "texture": "#refractory"
+            },
+            "down": {
+              "texture": "#refractory"
+            }
+          }
+        },
+        {
+          "name": "north-cheek-2.16",
+          "from": [
+            2.16,
+            5.55,
+            -8.0
+          ],
+          "to": [
+            2.95,
+            7.14,
+            -2.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#refractory"
+            },
+            "east": {
+              "texture": "#refractory"
+            },
+            "south": {
+              "texture": "#refractory"
+            },
+            "west": {
+              "texture": "#refractory"
+            },
+            "up": {
+              "texture": "#refractory"
+            },
+            "down": {
+              "texture": "#refractory"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "east",
+      "from": [
+        8.0,
+        0,
+        8.0
+      ],
+      "to": [
+        8.0,
+        0,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        0,
+        8.0
+      ],
+      "rotationY": -90.0,
+      "children": [
+        {
+          "name": "east-bed",
+          "from": [
+            -2.95,
+            4.65,
+            -8.0
+          ],
+          "to": [
+            2.95,
+            5.55,
+            -2.95
+          ],
+          "faces": {
+            "north": {
+              "texture": "#lining"
+            },
+            "east": {
+              "texture": "#lining"
+            },
+            "south": {
+              "texture": "#lining"
+            },
+            "west": {
+              "texture": "#lining"
+            },
+            "up": {
+              "texture": "#lining"
+            },
+            "down": {
+              "texture": "#lining"
+            }
+          }
+        },
+        {
+          "name": "east-cheek--2.95",
+          "from": [
+            -2.95,
+            5.55,
+            -8.0
+          ],
+          "to": [
+            -2.16,
+            7.14,
+            -2.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#refractory"
+            },
+            "east": {
+              "texture": "#refractory"
+            },
+            "south": {
+              "texture": "#refractory"
+            },
+            "west": {
+              "texture": "#refractory"
+            },
+            "up": {
+              "texture": "#refractory"
+            },
+            "down": {
+              "texture": "#refractory"
+            }
+          }
+        },
+        {
+          "name": "east-cheek-2.16",
+          "from": [
+            2.16,
+            5.55,
+            -8.0
+          ],
+          "to": [
+            2.95,
+            7.14,
+            -2.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#refractory"
+            },
+            "east": {
+              "texture": "#refractory"
+            },
+            "south": {
+              "texture": "#refractory"
+            },
+            "west": {
+              "texture": "#refractory"
+            },
+            "up": {
+              "texture": "#refractory"
+            },
+            "down": {
+              "texture": "#refractory"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "south",
+      "from": [
+        8.0,
+        0,
+        8.0
+      ],
+      "to": [
+        8.0,
+        0,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        0,
+        8.0
+      ],
+      "rotationY": 180.0,
+      "children": [
+        {
+          "name": "south-wall",
+          "from": [
+            -2.95,
+            5.55,
+            -2.95
+          ],
+          "to": [
+            2.95,
+            7.1,
+            -2.25
+          ],
+          "faces": {
+            "north": {
+              "texture": "#refractory"
+            },
+            "east": {
+              "texture": "#refractory"
+            },
+            "south": {
+              "texture": "#refractory"
+            },
+            "west": {
+              "texture": "#refractory"
+            },
+            "up": {
+              "texture": "#refractory"
+            },
+            "down": {
+              "texture": "#refractory"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "west",
+      "from": [
+        8.0,
+        0,
+        8.0
+      ],
+      "to": [
+        8.0,
+        0,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        0,
+        8.0
+      ],
+      "rotationY": 90.0,
+      "children": [
+        {
+          "name": "west-bed",
+          "from": [
+            -2.95,
+            4.65,
+            -8.0
+          ],
+          "to": [
+            2.95,
+            5.55,
+            -2.95
+          ],
+          "faces": {
+            "north": {
+              "texture": "#lining"
+            },
+            "east": {
+              "texture": "#lining"
+            },
+            "south": {
+              "texture": "#lining"
+            },
+            "west": {
+              "texture": "#lining"
+            },
+            "up": {
+              "texture": "#lining"
+            },
+            "down": {
+              "texture": "#lining"
+            }
+          }
+        },
+        {
+          "name": "west-cheek--2.95",
+          "from": [
+            -2.95,
+            5.55,
+            -8.0
+          ],
+          "to": [
+            -2.16,
+            7.14,
+            -2.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#refractory"
+            },
+            "east": {
+              "texture": "#refractory"
+            },
+            "south": {
+              "texture": "#refractory"
+            },
+            "west": {
+              "texture": "#refractory"
+            },
+            "up": {
+              "texture": "#refractory"
+            },
+            "down": {
+              "texture": "#refractory"
+            }
+          }
+        },
+        {
+          "name": "west-cheek-2.16",
+          "from": [
+            2.16,
+            5.55,
+            -8.0
+          ],
+          "to": [
+            2.95,
+            7.14,
+            -2.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#refractory"
+            },
+            "east": {
+              "texture": "#refractory"
+            },
+            "south": {
+              "texture": "#refractory"
+            },
+            "west": {
+              "texture": "#refractory"
+            },
+            "up": {
+              "texture": "#refractory"
+            },
+            "down": {
+              "texture": "#refractory"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

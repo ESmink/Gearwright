@@ -1,0 +1,496 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay",
+    "flame": "game:block/fire-orange"
+  },
+  "elements": [
+    {
+      "name": "floor",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16.0,
+        1.5,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "down": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "corner-0-0",
+      "from": [
+        0,
+        1.5,
+        0
+      ],
+      "to": [
+        1.2,
+        14.9,
+        1.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "down": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "corner-0-14.8",
+      "from": [
+        0,
+        1.5,
+        14.8
+      ],
+      "to": [
+        1.2,
+        14.9,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "down": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "corner-14.8-0",
+      "from": [
+        14.8,
+        1.5,
+        0
+      ],
+      "to": [
+        16.0,
+        14.9,
+        1.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "down": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "corner-14.8-14.8",
+      "from": [
+        14.8,
+        1.5,
+        14.8
+      ],
+      "to": [
+        16.0,
+        14.9,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "east": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#brick",
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#brick"
+        },
+        "up": {
+          "texture": "#brick"
+        },
+        "down": {
+          "texture": "#brick"
+        }
+      }
+    },
+    {
+      "name": "side-seat-0",
+      "from": [
+        0,
+        14.9,
+        0
+      ],
+      "to": [
+        1.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "side-seat-15",
+      "from": [
+        15.0,
+        14.9,
+        0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "top-heating-grate-0",
+      "from": [
+        1.35,
+        15.05,
+        0
+      ],
+      "to": [
+        2.65,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "top-heating-grate-1",
+      "from": [
+        3.08,
+        15.05,
+        0
+      ],
+      "to": [
+        3.86,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "top-heating-grate-2",
+      "from": [
+        6.14,
+        15.05,
+        0
+      ],
+      "to": [
+        6.92,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "top-heating-grate-3",
+      "from": [
+        7.35,
+        15.05,
+        0
+      ],
+      "to": [
+        8.65,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "top-heating-grate-4",
+      "from": [
+        9.1,
+        15.05,
+        0
+      ],
+      "to": [
+        9.88,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "top-heating-grate-5",
+      "from": [
+        12.14,
+        15.05,
+        0
+      ],
+      "to": [
+        12.92,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "top-heating-grate-6",
+      "from": [
+        13.35,
+        15.05,
+        0
+      ],
+      "to": [
+        14.65,
+        16.0,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    }
+  ]
+}

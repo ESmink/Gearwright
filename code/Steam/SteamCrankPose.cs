@@ -21,9 +21,9 @@ internal sealed class SteamCrankPose
     private readonly List<Node> nodes = new();
     private double previous = double.NaN;
 
-    internal static AnimationKeyFrame[] Prepare(Shape shape)
+    internal static AnimationKeyFrame[] Prepare(Shape shape, string code = "run")
     {
-        var motion = shape.Animations.Single(a => a.Code == "run");
+        var motion = shape.Animations.Single(a => a.Code == code);
         var samples = motion.KeyFrames;
         // Native skinning needs the joints in the first pose. The mechanical network supplies the clock.
         motion.KeyFrames = [samples[0]];

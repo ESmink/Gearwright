@@ -1,0 +1,195 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "fruit": "game:block/food/pie/fill-blueberry"
+  },
+  "elements": [
+    {
+      "name": "batch-surface",
+      "from": [
+        8.0,
+        13.95,
+        8.0
+      ],
+      "to": [
+        8.0,
+        13.95,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        13.95,
+        8.0
+      ],
+      "rotationX": -90.0,
+      "children": [
+        {
+          "name": "batch-surface-0-0-0",
+          "from": [
+            -2.63,
+            -5.26,
+            -0.32
+          ],
+          "to": [
+            2.63,
+            -3.682,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#fruit"
+            },
+            "east": {
+              "texture": "#fruit"
+            },
+            "south": {
+              "texture": "#fruit"
+            },
+            "west": {
+              "texture": "#fruit"
+            },
+            "up": {
+              "texture": "#fruit"
+            },
+            "down": {
+              "texture": "#fruit"
+            }
+          }
+        },
+        {
+          "name": "batch-surface-1-0-0",
+          "from": [
+            -4.3132,
+            -3.682,
+            -0.32
+          ],
+          "to": [
+            4.3132,
+            -2.104,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#fruit"
+            },
+            "east": {
+              "texture": "#fruit"
+            },
+            "south": {
+              "texture": "#fruit"
+            },
+            "west": {
+              "texture": "#fruit"
+            },
+            "up": {
+              "texture": "#fruit"
+            },
+            "down": {
+              "texture": "#fruit"
+            }
+          }
+        },
+        {
+          "name": "batch-surface-2-0-0",
+          "from": [
+            -5.26,
+            -2.104,
+            -0.32
+          ],
+          "to": [
+            5.26,
+            2.104,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#fruit"
+            },
+            "east": {
+              "texture": "#fruit"
+            },
+            "south": {
+              "texture": "#fruit"
+            },
+            "west": {
+              "texture": "#fruit"
+            },
+            "up": {
+              "texture": "#fruit"
+            },
+            "down": {
+              "texture": "#fruit"
+            }
+          }
+        },
+        {
+          "name": "batch-surface-3-0-0",
+          "from": [
+            -4.3132,
+            2.104,
+            -0.32
+          ],
+          "to": [
+            4.3132,
+            3.682,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#fruit"
+            },
+            "east": {
+              "texture": "#fruit"
+            },
+            "south": {
+              "texture": "#fruit"
+            },
+            "west": {
+              "texture": "#fruit"
+            },
+            "up": {
+              "texture": "#fruit"
+            },
+            "down": {
+              "texture": "#fruit"
+            }
+          }
+        },
+        {
+          "name": "batch-surface-4-0-0",
+          "from": [
+            -2.63,
+            3.682,
+            -0.32
+          ],
+          "to": [
+            2.63,
+            5.26,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#fruit"
+            },
+            "east": {
+              "texture": "#fruit"
+            },
+            "south": {
+              "texture": "#fruit"
+            },
+            "west": {
+              "texture": "#fruit"
+            },
+            "up": {
+              "texture": "#fruit"
+            },
+            "down": {
+              "texture": "#fruit"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

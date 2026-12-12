@@ -1,0 +1,180 @@
+{
+  "code": "jonas-comparator",
+  "class": "GearwrightJonasComparator",
+  "entityClass": "GearwrightJonasComparator",
+  "drawtype": "json",
+  "variantgroups": [
+    {
+      "code": "facing",
+      "states": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "GearwrightComparatorFootprint",
+      "propertiesByType": {
+        "*-north": {
+          "sizex": 2,
+          "sizey": 2,
+          "sizez": 1,
+          "cposition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "*-east": {
+          "sizex": 1,
+          "sizey": 2,
+          "sizez": 2,
+          "cposition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "*-south": {
+          "sizex": 2,
+          "sizey": 2,
+          "sizez": 1,
+          "cposition": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
+        },
+        "*-west": {
+          "sizex": 1,
+          "sizey": 2,
+          "sizez": 2,
+          "cposition": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          }
+        }
+      }
+    }
+  ],
+  "shapeByType": {
+    "*-north": {
+      "base": "gearwright:block/jonas/comparator-empty"
+    },
+    "*-east": {
+      "base": "gearwright:block/jonas/comparator-empty",
+      "rotateY": -90
+    },
+    "*-south": {
+      "base": "gearwright:block/jonas/comparator-empty",
+      "rotateY": -180
+    },
+    "*-west": {
+      "base": "gearwright:block/jonas/comparator-empty",
+      "rotateY": -270
+    }
+  },
+  "shapeInventory": {
+    "base": "gearwright:block/jonas/comparator-empty"
+  },
+  "textures": {
+    "oak": {
+      "base": "game:block/wood/debarked/oak"
+    },
+    "walnut": {
+      "base": "game:block/wood/planks/walnut1"
+    },
+    "iron": {
+      "base": "game:block/metal/sheet-plain/iron2"
+    },
+    "brass": {
+      "base": "game:block/metal/sheet/brass1"
+    },
+    "bronze": {
+      "base": "game:block/metal/sheet/tinbronze1"
+    },
+    "copper": {
+      "base": "game:block/metal/sheet/copper1"
+    },
+    "patina": {
+      "base": "game:block/metal/tarnished/copper"
+    },
+    "enamel": {
+      "base": "game:block/clay/flintporcelain/fired"
+    },
+    "slate": {
+      "base": "game:block/stone/polishedrock/slate"
+    },
+    "jewel": {
+      "base": "game:block/stone/gem/olivine"
+    },
+    "cupronickel1": {
+      "base": "game:block/metal/sheet/cupronickel1"
+    },
+    "steel1": {
+      "base": "game:block/metal/sheet/steel1"
+    }
+  },
+  "attributes": {
+    "tablePlacementShape": "gearwright:block/jonas/comparator-empty",
+    "handbook": {
+      "include": true,
+      "groupBy": [
+        "jonas-comparator-*"
+      ],
+      "extraSections": [
+        {
+          "title": "gearwright:handbook-title-how-to-use",
+          "text": "gearwright:handbook-jonas-comparator"
+        }
+      ]
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-north"
+    ],
+    "gearwright": [
+      "*-north"
+    ]
+  },
+  "blockmaterial": "Wood",
+  "resistance": 6,
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "maxStackSize": 1,
+  "sounds": {
+    "hit": "game:block/planks",
+    "break": "game:block/planks",
+    "place": "game:block/planks",
+    "walk": "game:walk/wood"
+  },
+  "drops": [
+    {
+      "type": "block",
+      "code": "gearwright:jonas-comparator-north"
+    }
+  ],
+  "guiTransform": {
+    "translation": {
+      "x": -0.25,
+      "y": -0.25,
+      "z": 0
+    },
+    "rotation": {
+      "x": -15,
+      "y": -30,
+      "z": 0
+    },
+    "scale": 0.6
+  }
+}

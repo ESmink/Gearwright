@@ -1,0 +1,14 @@
+{
+  "code": "fertilizer-mash",
+  "shape": { "base": "game:block/plant/dirtmound" },
+  "texture": { "base": "game:block/soil/fertcompost" },
+  "attributes": {
+    "fertilizerProps": { "n": 16, "p": 3, "k": 3 }, "fertilizerTextureCode": "compost",
+    "inContainerTexture": { "base": "game:block/soil/fertcompost" },
+    "handbook": { "include": true, "extraSections": [
+      { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-fertilizer-mash" }
+    ] }
+  },
+  "creativeinventory": { "general": ["*"], "gearwright": ["*"] }, "maxstacksize": 64,
+  "guiTransform": { "translation": { "x": 2, "y": 0, "z": -25 }, "rotation": { "x": 155, "y": 12, "z": -3 }, "origin": { "x": 0.5, "y": 0.41, "z": 0.53 }, "scale": 2 }
+}

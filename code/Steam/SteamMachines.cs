@@ -32,7 +32,8 @@ public class BlockSteamMachine : Block
             machine.State.ConfigureFirebox();
             machine.State.HatchFace = SuggestedHVOrientation(player,selection)[0].Opposite;
             machine.State.HatchOwner = !BlockFacing.HORIZONTALS.Any(f =>
-                world.BlockAccessor.GetBlockEntity(selection.Position.AddCopy(f)) is SteamMachine { IsFirebox:true } &&
+                world.BlockAccessor.GetBlockEntity(selection.Position.AddCopy(f)) is SteamMachine { IsFirebox:true } adjacent &&
+                (adjacent is LiquidFuelBurner) == (machine is LiquidFuelBurner) &&
                 SteamWorkshopSystem.SameClaim(world,selection.Position,selection.Position.AddCopy(f)));
             machine.MarkDirty(true);
             return true;
@@ -84,7 +85,7 @@ public class BlockSteamMachine : Block
     }
 }
 
-public sealed class BlockBoilerFirebox : BlockSteamMachine, IIgnitable
+public class BlockBoilerFirebox : BlockSteamMachine, IIgnitable
 {
     public override void OnNeighbourBlockChange(IWorldAccessor world, BlockPos pos, BlockPos neighbor)
     {
@@ -92,18 +93,20 @@ public sealed class BlockBoilerFirebox : BlockSteamMachine, IIgnitable
         if (world.Side == EnumAppSide.Server && world.BlockAccessor.GetBlockEntity(pos) is SteamMachine fire)
             fire.Bank?.RefreshHatch();
     }
-    private static SteamMachine? OpenHatch(EntityAgent byEntity, BlockPos pos)
+    private static SteamMachine? IgnitionPoint(EntityAgent byEntity, BlockPos pos)
     {
         if (byEntity is not EntityPlayer { Player: { } player } ||
             player.CurrentBlockSelection is not { } pick || !pos.Equals(pick.Position) ||
             !Gearwright.Pneumatics.PneumaticPlacement.InReach(player,pos) ||
             !byEntity.World.Claims.TryAccess(player,pos,EnumBlockAccessFlags.Use)) return null;
-        return byEntity.World.BlockAccessor.GetBlockEntity(pos) is SteamMachine fire &&
-            fire.AtHatch(pick.Face) && fire.State.HatchOpen ? fire : null;
+        if (byEntity.World.BlockAccessor.GetBlockEntity(pos) is not SteamMachine { Operational: true } fire) return null;
+        if (fire is LiquidFuelBurner)
+            return pick.Face == BlockFacing.UP || pick.Face.IsHorizontal && (fire.Walls & (1 << pick.Face.Index)) != 0 ? fire : null;
+        return fire.AtHatch(pick.Face) && fire.State.HatchOpen ? fire : null;
     }
     public EnumIgniteState OnTryIgniteBlock(EntityAgent byEntity, BlockPos pos, float secondsIgniting)
     {
-        var fire = OpenHatch(byEntity,pos);
+        var fire = IgnitionPoint(byEntity,pos);
         if (fire == null || fire.BankBurning || (byEntity.World.Side == EnumAppSide.Server && fire.Bank?.CanLight != true))
             return EnumIgniteState.NotIgnitablePreventDefault;
         return secondsIgniting >= 2 ? EnumIgniteState.IgniteNow : EnumIgniteState.Ignitable;
@@ -111,7 +114,7 @@ public sealed class BlockBoilerFirebox : BlockSteamMachine, IIgnitable
     public void OnTryIgniteBlockOver(EntityAgent byEntity, BlockPos pos, float secondsIgniting, ref EnumHandling handling)
     {
         handling = EnumHandling.PreventDefault;
-        if (secondsIgniting >= 2 && byEntity.World.Side == EnumAppSide.Server && OpenHatch(byEntity,pos) is { } fire)
+        if (secondsIgniting >= 2 && byEntity.World.Side == EnumAppSide.Server && IgnitionPoint(byEntity,pos) is { } fire)
             fire.Bank?.Light(fire);
     }
     public EnumIgniteState OnTryIgniteStack(EntityAgent byEntity, BlockPos pos, ItemSlot slot, float secondsIgniting)
@@ -124,7 +127,7 @@ internal sealed class FireboxInventory : InventoryGeneric
     public FireboxInventory(SteamMachine owner) : base(1, null!, null!, (_, inv) => new FuelSlot(inv))
         => this.owner = owner;
     public override ItemSlot GetAutoPushIntoSlot(BlockFacing at, ItemSlot from) =>
-        owner.IsFirebox && owner.State.Writable && FuelSlot.Accepts(from.Itemstack) &&
+        owner.IsFirebox && owner is not LiquidFuelBurner && owner.Operational && FuelSlot.Accepts(from.Itemstack) &&
         SteamWorkshopSystem.SameClaim(owner.Api.World,owner.Pos,owner.Pos.AddCopy(at)) ? this[0] : null!;
     public override ItemSlot GetAutoPullFromSlot(BlockFacing at) => null!;
     internal sealed class FuelSlot : ItemSlot
@@ -133,6 +136,7 @@ internal sealed class FireboxInventory : InventoryGeneric
         internal static bool Accepts(ItemStack? stack) => stack?.Collectible.Code is { Domain: "game" } code &&
             code.Path is "charcoal" or "ore-bituminouscoal" or "ore-anthracite" or "ore-lignite" or "ore-blackcoal";
         public override bool CanTakeFrom(ItemSlot source, EnumMergePriority priority = EnumMergePriority.AutoMerge) =>
+            Inventory is FireboxInventory slots && slots.owner is not LiquidFuelBurner && slots.owner.Operational &&
             Accepts(source.Itemstack) && base.CanTakeFrom(source, priority);
     }
 }
@@ -162,7 +166,8 @@ public class SteamMachine : BlockEntityContainer, IHydraulicNetworkNode
             flow.PushFaces?.Contains(face.Opposite) == true && SteamWorkshopSystem.SameClaim(Api.World,Pos,neighbor);
     }
     private SteamWorkshopSystem? workshop;
-    internal bool IsFirebox => Block?.Code.Path == "steamfirebox";
+    internal bool IsFirebox => this is LiquidFuelBurner || Block?.Code.Path == "steamfirebox";
+    internal virtual bool Operational => State.Writable;
     internal bool IsKettle => Block?.Variant.ContainsKey("finish") == true;
     internal bool IsRadiator => Block?.Code.Path == "steamradiator";
     internal bool IsEngine => Block?.Code.FirstCodePart() == "steamengine";
@@ -239,8 +244,8 @@ public class SteamMachine : BlockEntityContainer, IHydraulicNetworkNode
         MarkDirty(true);
     }
     internal int Mode(BlockFacing face) => face.IsHorizontal ? (State.Ports >> (face.Index * 2)) & 3 : 0;
-    public bool CanConnect(BlockFacing face) => State.Writable &&
-        (IsKettle ? Mode(face) != 0 : IsRadiator ? face == State.RadiatorInlet :
+    public bool CanConnect(BlockFacing face) => Operational &&
+        (this is LiquidFuelBurner ? AtHatch(face) : IsKettle ? Mode(face) != 0 : IsRadiator ? face == State.RadiatorInlet :
             this is SteamCylinder cylinder ? face == cylinder.Inlet : this is SteamCooker && face != BlockFacing.UP);
     public void SetNetworkState(AssetLocation? code, double pressure, string status, BlockFacing? direction) { }
     internal virtual bool Interact(IPlayer player, BlockSelection selection)
@@ -292,6 +297,7 @@ public class SteamMachine : BlockEntityContainer, IHydraulicNetworkNode
     internal void RefreshBoilerMesh()
     {
         bool changed = false;
+        if (this is LiquidFuelBurner) return;
         if (IsFirebox)
         {
             int mask = 0;
@@ -315,7 +321,7 @@ public class SteamMachine : BlockEntityContainer, IHydraulicNetworkNode
     {
         var pos = (origin ?? Pos).AddCopy(face);
         if (Api.World.BlockAccessor.GetChunkAtBlockPos(pos) == null) return null;
-        if ((IsRadiator || this is SteamCooker or SteamCylinder) && !SteamWorkshopSystem.SameClaim(Api.World, Pos, pos)) return null;
+        if ((IsRadiator || this is SteamCooker or SteamCylinder or LiquidFuelBurner) && !SteamWorkshopSystem.SameClaim(Api.World, Pos, pos)) return null;
         return Api.World.BlockAccessor.GetBlockEntity(pos) is BlockEntityFluidPipe { CanWriteState: true } p &&
             p.CanConnect(face.Opposite) ? p : null;
     }
@@ -384,7 +390,8 @@ public class SteamMachine : BlockEntityContainer, IHydraulicNetworkNode
         if (IsFirebox)
         {
             bool burning = (Fittings & 1) != 0 ? BankBurning : State.Lit;
-            text.AppendLine(Lang.Get(burning ? "gearwright:steam-hearth-burning" : "gearwright:steam-hearth-cold"));
+            string fireStatus = !burning ? "steam-hearth-cold" : this is LiquidFuelBurner ? "burner-lit" : "steam-hearth-burning";
+            text.AppendLine(Lang.Get("gearwright:" + fireStatus));
             if ((Fittings & 1) != 0 && State.HatchOpen)
                 text.AppendLine(Lang.Get("gearwright:steam-hatch-inspect",burningGrates,chargeHundredths/100.0,queuedCoal));
             text.AppendLine(Lang.Get("gearwright:steam-bank-rating",installedGrates,bankRate,bankReserve));
@@ -399,7 +406,10 @@ public class SteamMachine : BlockEntityContainer, IHydraulicNetworkNode
                 text.AppendLine(Lang.Get("gearwright:steam-no-hearth"));
             double day = Api.World.Calendar.HoursPerDay;
             double coalPerHour = 1/(day*r.BankDays) + r.CoalForHeat(r.Rate*BoilerRating.WaterPerSteam*(80*4.18+2257),day);
-            text.AppendLine(Lang.Get("gearwright:steam-fuel-rating",r.Rate/coalPerHour,r.Pressure));
+            var heatSource = below?.IsKettle == true ? Api.World.BlockAccessor.GetBlockEntity(Pos.DownCopy(2)) : below;
+            if (heatSource is LiquidFuelBurner)
+                text.AppendLine(Lang.Get("gearwright:burner-fuel-rating", r.Rate / (coalPerHour * LiquidFuelBurner.LitresPerCharge), r.Pressure));
+            else text.AppendLine(Lang.Get("gearwright:steam-fuel-rating",r.Rate/coalPerHour,r.Pressure));
             text.AppendLine(Lang.Get("gearwright:steam-kettle-fill", State.Water, State.Temperature, State.Steam));
             if (Courses == 1 && player?.InventoryManager?.ActiveHotbarSlot?.Itemstack?.Collectible.Code is { Domain: "game" } held &&
                 held.Path.StartsWith("wrench-",StringComparison.Ordinal))
@@ -447,6 +457,19 @@ public class SteamMachine : BlockEntityContainer, IHydraulicNetworkNode
         }
         if (IsFirebox)
         {
+            if (this is LiquidFuelBurner)
+            {
+                float angle = -ServiceFace.Index * GameMath.PIHALF;
+                bool front = (Walls & (1 << ServiceFace.Index)) != 0;
+                bool back = (Walls & (1 << ServiceFace.Opposite.Index)) != 0;
+                string ends = front ? (back ? "single" : "front") : (back ? "back" : "middle");
+                Draw(ends == "single" ? "burner-base" : "burner-base-" + ends, angle);
+                Draw($"burner-{ends}-{(State.Lit ? "lit" : "cold")}", angle);
+                foreach (var face in BlockFacing.HORIZONTALS)
+                    if ((Walls & (1 << face.Index)) != 0)
+                        Draw(AtHatch(face) ? "burner-inlet" : "hearth-wall", -face.Index * GameMath.PIHALF);
+                return true;
+            }
             Draw(State.Lit ? "hearth-bed" : State.Fuel > 0 || !Inventory[0].Empty ? "hearth-loaded" : "hearth-cold");
             if ((feeds & (1 << BlockFacing.UP.Index)) != 0) Draw("hearth-top-feed");
             foreach (var face in BlockFacing.HORIZONTALS)

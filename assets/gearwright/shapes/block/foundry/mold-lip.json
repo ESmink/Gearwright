@@ -1,0 +1,173 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay",
+    "steel": "game:block/metal/sheet/steel1",
+    "lining": "game:block/clay/hardened/fire",
+    "hot": "game:block/fire-orange"
+  },
+  "elements": [
+    {
+      "name": "outlet",
+      "from": [
+        8.0,
+        0,
+        8.0
+      ],
+      "to": [
+        8.0,
+        0,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        0,
+        8.0
+      ],
+      "children": [
+        {
+          "name": "outlet-drop-0",
+          "from": [
+            -1.56,
+            4.47,
+            -10.0
+          ],
+          "to": [
+            1.56,
+            5.12,
+            -8.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#lining"
+            },
+            "east": {
+              "texture": "#lining"
+            },
+            "south": {
+              "texture": "#lining"
+            },
+            "west": {
+              "texture": "#lining"
+            },
+            "up": {
+              "texture": "#lining"
+            },
+            "down": {
+              "texture": "#lining"
+            }
+          }
+        },
+        {
+          "name": "outlet-drop-1",
+          "from": [
+            -1.56,
+            4.04,
+            -12.0
+          ],
+          "to": [
+            1.56,
+            4.69,
+            -10.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#lining"
+            },
+            "east": {
+              "texture": "#lining"
+            },
+            "south": {
+              "texture": "#lining"
+            },
+            "west": {
+              "texture": "#lining"
+            },
+            "up": {
+              "texture": "#lining"
+            },
+            "down": {
+              "texture": "#lining"
+            }
+          }
+        },
+        {
+          "name": "outlet-drop-2",
+          "from": [
+            -1.56,
+            3.61,
+            -14.0
+          ],
+          "to": [
+            1.56,
+            4.26,
+            -12.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#lining"
+            },
+            "east": {
+              "texture": "#lining"
+            },
+            "south": {
+              "texture": "#lining"
+            },
+            "west": {
+              "texture": "#lining"
+            },
+            "up": {
+              "texture": "#lining"
+            },
+            "down": {
+              "texture": "#lining"
+            }
+          }
+        },
+        {
+          "name": "outlet-drop-3",
+          "from": [
+            -1.56,
+            3.18,
+            -16.0
+          ],
+          "to": [
+            1.56,
+            3.83,
+            -14.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#lining"
+            },
+            "east": {
+              "texture": "#lining"
+            },
+            "south": {
+              "texture": "#lining"
+            },
+            "west": {
+              "texture": "#lining"
+            },
+            "up": {
+              "texture": "#lining"
+            },
+            "down": {
+              "texture": "#lining"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "pattern": "gearbox",
+  "stage": 1,
+  "turns": 6.5,
+  "extension": "retain"
+}

@@ -12,6 +12,12 @@ public sealed class BlockFluidPipe : Block
     private static readonly AssetLocation PipePlaceSound =
         new("game:sounds/block/plate");
 
+    public override void OnLoaded(ICoreAPI api)
+    {
+        base.OnLoaded(api);
+        PlacedPriorityInteract = true;
+    }
+
     public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel)
     {
         if (world.BlockAccessor.GetBlockEntity(blockSel.Position) is not BlockEntityFluidPipe pipe)
@@ -43,13 +49,14 @@ public sealed class BlockFluidPipe : Block
 
         if (!togglingPort && !removing && !installingSupport && addon == HydraulicFaceAddon.None) return false;
         if (world.Side == EnumAppSide.Client) return true;
+        if (togglingPort && !Pneumatics.PneumaticPlacement.InReach(byPlayer, blockSel.Position)) return true;
         if (!world.Claims.TryAccess(byPlayer, blockSel.Position, EnumBlockAccessFlags.BuildOrBreak)) return true;
 
         bool selectingSupport = pipe.HasWoodSupport && blockSel.SelectionBoxIndex >= GetPipeBoxes(world.BlockAccessor, blockSel.Position).Length;
         bool changed = installingSupport
             ? (pipe.HasWoodSupport ? pipe.TryInstallWoodInsulation(held!) : pipe.TryInstallWoodSupport(held!))
             : togglingPort
-            ? pipe.TryTogglePort(blockSel.Face, byPlayer)
+            ? pipe.TryTogglePort(WrenchFace(pipe, blockSel, byPlayer.Entity.Controls.ShiftKey), byPlayer)
             : removing
                 ? (pipe.HasWoodInsulation ? pipe.TryRemoveWoodInsulation(byPlayer) :
                     selectingSupport || pipe.GetAddon(blockSel.Face) == HydraulicFaceAddon.None
@@ -191,22 +198,14 @@ public sealed class BlockFluidPipe : Block
         }
     }
 
-    public override bool TryPlaceBlock(
-        IWorldAccessor world,
-        IPlayer byPlayer,
-        ItemStack itemstack,
-        BlockSelection blockSel,
-        ref string failureCode)
+    internal static PipePlacement Placement(IWorldAccessor world, IPlayer player, BlockSelection target) =>
+        PipePlacement.Plan(world.BlockAccessor, target.Position, InitialPortFace(player, target), player.Entity.Controls.ShiftKey);
+
+    public override bool TryPlaceBlock(IWorldAccessor world, IPlayer byPlayer, ItemStack itemstack,
+        BlockSelection blockSel, ref string failureCode)
     {
-        if (world.Side == EnumAppSide.Server &&
-            world.Api.ModLoader.GetModSystem<HydraulicNetworkSystem>()
-                .WouldPlacementJoinDifferentContents(
-                    blockSel.Position, InitialPortFace(byPlayer, blockSel)))
-        {
-            failureCode = "gearwright-pipe-content-conflict";
-            return false;
-        }
-        return base.TryPlaceBlock(world, byPlayer, itemstack, blockSel, ref failureCode);
+        return CanPlaceBlock(world, byPlayer, blockSel, ref failureCode) &&
+            Place(world, byPlayer, blockSel, itemstack, ref failureCode);
     }
 
     public override bool DoPlaceBlock(
@@ -215,13 +214,21 @@ public sealed class BlockFluidPipe : Block
         BlockSelection blockSel,
         ItemStack byItemStack)
     {
-        BlockFacing initialFace = InitialPortFace(byPlayer, blockSel);
+        string failure = "";
+        return Place(world, byPlayer, blockSel, byItemStack, ref failure);
+    }
+
+    private bool Place(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel,
+        ItemStack byItemStack, ref string failure)
+    {
+        var plan = Placement(world, byPlayer, blockSel);
+        if (!plan.Validate(world, byPlayer, blockSel.Position, ref failure)) return false;
         if (!base.DoPlaceBlock(world, byPlayer, blockSel, byItemStack)) return false;
         if (world.Side == EnumAppSide.Server)
         {
             if (world.BlockAccessor.GetBlockEntity(blockSel.Position) is BlockEntityFluidPipe pipe)
             {
-                pipe.ConfigurePlacedPort(initialFace);
+                pipe.ConfigurePlacedPorts(plan);
             }
             world.PlaySoundAt(
                 PipePlaceSound, blockSel.Position, 0, null,
@@ -233,9 +240,30 @@ public sealed class BlockFluidPipe : Block
     private static BlockFacing InitialPortFace(IPlayer byPlayer, BlockSelection blockSel) =>
         byPlayer.Entity.Controls.ShiftKey ? blockSel.Face : blockSel.Face.Opposite;
 
-    private static bool IsWrench(ItemStack? stack) =>
-        stack?.Collectible.Code.Domain == "game" &&
+    internal static bool IsWrench(ItemStack? stack) =>
+        stack?.Collectible.Tool == EnumTool.Wrench || stack?.Collectible.Code.Domain == "game" &&
         stack.Collectible.Code.Path.StartsWith("wrench-", System.StringComparison.Ordinal);
+
+    // Match GetPipeBoxes: hub, two boxes per arm/collar, one per nozzle,
+    // sprinkler, then the wooden casing. Hitting a sleeve sideways selects
+    // its pipe axis, not the outward normal of that little cuboid.
+    internal static BlockFacing WrenchFace(BlockEntityFluidPipe pipe, BlockSelection hit, bool reverse)
+    {
+        var target = hit.Face;
+        int index = hit.SelectionBoxIndex - 1;
+        if (index >= 0)
+        {
+            foreach (var face in BlockFacing.ALLFACES)
+            {
+                var addon = pipe.GetAddon(face);
+                index -= pipe.IsPortEnabled(face) || addon == HydraulicFaceAddon.CopperFlange ? 2 :
+                    addon == HydraulicFaceAddon.PipeNozzle ? 1 : 0;
+                if (index < 0) { target = face; break; }
+            }
+            if (index == 0 && pipe.HasSprinkler) target = BlockFacing.DOWN;
+        }
+        return reverse ? target.Opposite : target;
+    }
 
     private static void AddIntakeBox(List<Cuboidf> boxes, BlockFacing face)
     {

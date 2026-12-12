@@ -1,0 +1,5 @@
+[
+  { "file": "game:blocktypes/metal/hopper.json", "op": "add", "path": "/behaviors/1", "value": { "name": "GearwrightMoldSeat" } },
+  { "file": "game:blocktypes/metal/hopper.json", "op": "addmerge", "path": "/entityBehaviors", "value": [{ "name": "GearwrightMoldHopper" }] },
+  { "file": "game:blocktypes/metal/hopper.json", "op": "add", "path": "/textures/gearwrightMoldRail", "value": { "base": "game:block/metal/sheet-plain/iron2" } }
+]

@@ -1,0 +1,48 @@
+{
+  "code": "shaking-table",
+  "class": "GearwrightShakingTable",
+  "entityClass": "GearwrightShakingTable",
+  "drawtype": "json",
+  "variantgroups": [{ "code": "facing", "states": ["north", "east", "south", "west"] }],
+  "behaviors": [{
+    "name": "GearwrightWashFootprint",
+    "propertiesByType": {
+      "*-north": { "sizex": 2, "sizey": 1, "sizez": 1, "cposition": { "x": 0, "y": 0, "z": 0 } },
+      "*-east": { "sizex": 1, "sizey": 1, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 0 } },
+      "*-south": { "sizex": 2, "sizey": 1, "sizez": 1, "cposition": { "x": 1, "y": 0, "z": 0 } },
+      "*-west": { "sizex": 1, "sizey": 1, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 1 } }
+    }
+  }],
+  "shapeByType": {
+    "*-north": { "base": "gearwright:block/shaking-table-dry" },
+    "*-east": { "base": "gearwright:block/shaking-table-dry", "rotateY": -90 },
+    "*-south": { "base": "gearwright:block/shaking-table-dry", "rotateY": -180 },
+    "*-west": { "base": "gearwright:block/shaking-table-dry", "rotateY": -270 }
+  },
+  "shapeInventory": { "base": "gearwright:block/shaking-table-wet" },
+  "textures": {
+    "timber": { "base": "game:block/wood/debarked/oak" },
+    "boards": { "base": "game:block/wood/planks/oak1" },
+    "wetwood": { "base": "game:block/wood/planks/aged1" },
+    "iron": { "base": "game:block/metal/sheet/iron4" },
+    "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
+    "copper": { "base": "game:block/metal/sheet/copper1" },
+    "heavy": { "base": "game:block/stone/gravel/slate" },
+    "sand": { "base": "game:block/stone/gravel/granite" },
+    "water": { "base": "game:block/liquid/waterportion" }
+  },
+  "attributes": { "tablePlacementShape": "gearwright:block/shaking-table-dry", "handbook": { "include": true, "groupBy": ["shaking-table-*"], "extraSections": [
+    { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-shaking-table" }
+  ] } },
+  "creativeinventory": { "general": ["*-north"], "gearwright": ["*-north"] },
+  "blockmaterial": "Wood",
+  "resistance": 5,
+  "lightAbsorption": 0,
+  "sideopaque": { "all": false },
+  "sidesolid": { "all": false },
+  "collisionSelectionBox": { "x1": 0, "y1": 0, "z1": 0.02, "x2": 1, "y2": 0.98, "z2": 0.98 },
+  "sounds": { "hit": "game:block/planks", "place": "game:block/planks", "break": "game:block/planks" },
+  "maxstacksize": 1,
+  "drops": [{ "type": "block", "code": "gearwright:shaking-table-north" }],
+  "guiTransform": { "translation": { "x": -0.3, "y": 0, "z": 0 }, "scale": 0.65 }
+}

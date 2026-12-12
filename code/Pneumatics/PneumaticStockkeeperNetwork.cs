@@ -53,7 +53,8 @@ public sealed partial class PneumaticNetworkSystem
             }
             if (row.Target == 0) continue;
             row.Status = uncertain ? "waiting-route" : row.Needed == 0 ? (row.Reserved + row.Incoming > 0 ? "ordered" : "stocked") :
-                receiver.Air <= 0 ? "no-air" : target.Capacity(api!.World, row.Sample) == 0 ? "destination-full" : "no-offer";
+                receiver.Status == "no-rift" ? "no-rift" : receiver.Air <= 0 ? "no-air" :
+                target.Capacity(api!.World, row.Sample) == 0 ? "destination-full" : "no-offer";
         }
         receiver.MarkDirty(false);
     }

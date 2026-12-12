@@ -73,7 +73,34 @@ public sealed partial class HydraulicNetworkSystem : ModSystem
             if (onlyFace != null && face != onlyFace) continue;
             if (!loadedNodes.TryGetValue(position.AddCopy(face), out IHydraulicNetworkNode? adjacent) ||
                 !adjacent.CanConnect(face.Opposite) || !visited.Add(adjacent)) continue;
-            CollectFilledContentCodes(adjacent, visited, codes);
+            CollectFilledContentCodes(adjacent, visited, codes, RegisteredNode);
+            if (codes.Count > 1) return true;
+        }
+        return false;
+    }
+
+    private IHydraulicNetworkNode? RegisteredNode(BlockPos pos) => loadedNodes.GetValueOrDefault(pos);
+
+    // Include every intended connection, even a closed socket the placement
+    // will open. Limit speculative client work. The server checks the full graph.
+    internal static bool ConflictingContents(IWorldAccessor world, BlockPos pos, int connected,
+        BlockEntityFluidPipe? existing = null)
+    {
+        if (connected == 0 || existing == null && (connected & (connected - 1)) == 0) return false;
+        int limit = world.Side == EnumAppSide.Client ? 256 : int.MaxValue;
+        IHydraulicNetworkNode? At(BlockPos p) => world.BlockAccessor.GetBlockEntity(p) as IHydraulicNetworkNode;
+        HashSet<string> codes = new(StringComparer.Ordinal);
+        HashSet<IHydraulicNetworkNode> visited = new();
+        if (existing != null)
+        {
+            visited.Add(existing);
+            CollectFilledContentCodes(existing, visited, codes, At, limit);
+        }
+        foreach (var face in BlockFacing.ALLFACES)
+        {
+            if ((connected & PipePlacement.Bit(face)) == 0 || At(pos.AddCopy(face)) is not { } adjacent ||
+                !visited.Add(adjacent)) continue;
+            CollectFilledContentCodes(adjacent, visited, codes, At, limit);
             if (codes.Count > 1) return true;
         }
         return false;
@@ -86,26 +113,28 @@ public sealed partial class HydraulicNetworkSystem : ModSystem
 
         HashSet<string> codes = new(StringComparer.Ordinal);
         HashSet<IHydraulicNetworkNode> visited = new() { pipe };
-        CollectFilledContentCodes(pipe, visited, codes);
-        if (visited.Add(adjacent)) CollectFilledContentCodes(adjacent, visited, codes);
+        CollectFilledContentCodes(pipe, visited, codes, RegisteredNode);
+        if (visited.Add(adjacent)) CollectFilledContentCodes(adjacent, visited, codes, RegisteredNode);
         return codes.Count > 1;
     }
 
     internal bool AcceptsSteam(BlockEntityFluidPipe pipe)
     {
         HashSet<string> codes = new(StringComparer.Ordinal);
-        CollectFilledContentCodes(pipe, new HashSet<IHydraulicNetworkNode> { pipe }, codes);
+        CollectFilledContentCodes(pipe, new HashSet<IHydraulicNetworkNode> { pipe }, codes, RegisteredNode);
         return codes.All(code => code == HydraulicCodes.Steam);
     }
 
-    private void CollectFilledContentCodes(
+    private static void CollectFilledContentCodes(
         IHydraulicNetworkNode seed,
         HashSet<IHydraulicNetworkNode> visited,
-        HashSet<string> codes)
+        HashSet<string> codes,
+        System.Func<BlockPos, IHydraulicNetworkNode?> at,
+        int limit = int.MaxValue)
     {
         Queue<IHydraulicNetworkNode> pending = new();
         pending.Enqueue(seed);
-        while (pending.Count > 0)
+        while (pending.Count > 0 && codes.Count < 2)
         {
             IHydraulicNetworkNode node = pending.Dequeue();
             if (node is BlockEntityFluidPipe { HasContent: true } pipe && pipe.CurrentContentCode != null)
@@ -114,8 +143,8 @@ public sealed partial class HydraulicNetworkSystem : ModSystem
             }
             foreach (BlockFacing face in BlockFacing.ALLFACES)
             {
-                if (!node.CanConnect(face) ||
-                    !loadedNodes.TryGetValue(node.Position.AddCopy(face), out IHydraulicNetworkNode? next) ||
+                if (visited.Count >= limit || !node.CanConnect(face) ||
+                    at(node.Position.AddCopy(face)) is not { } next ||
                     !next.CanConnect(face.Opposite) || !visited.Add(next)) continue;
                 pending.Enqueue(next);
             }

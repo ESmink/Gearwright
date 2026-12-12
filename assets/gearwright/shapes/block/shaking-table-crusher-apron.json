@@ -1,0 +1,97 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1"
+  },
+  "elements": [
+    {
+      "name": "apron-seat",
+      "from": [
+        -0.78,
+        16.0,
+        2.15
+      ],
+      "to": [
+        0.02,
+        16.1,
+        13.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "apron-fold",
+      "from": [
+        0,
+        16.09,
+        2.15
+      ],
+      "to": [
+        0,
+        16.09,
+        2.15
+      ],
+      "rotationOrigin": [
+        0,
+        16.09,
+        2.15
+      ],
+      "rotationZ": -16.0,
+      "children": [
+        {
+          "name": "apron-fold-liner",
+          "from": [
+            0,
+            -0.1,
+            0
+          ],
+          "to": [
+            1.75,
+            0,
+            11.7
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

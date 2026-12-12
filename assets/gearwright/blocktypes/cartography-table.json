@@ -34,6 +34,7 @@
     "leather": { "base": "game:block/leather/plain" }
   },
   "attributes": {
+    "tablePlacementShape": "gearwright:block/cartography-table-inventory",
     "handbook": {
       "include": true,
       "groupBy": ["cartography-table-*"],

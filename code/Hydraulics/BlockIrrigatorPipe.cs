@@ -18,26 +18,8 @@ public sealed class BlockIrrigatorPipe : Block
         BlockSelection blockSel,
         ref string failureCode)
     {
-        bool alongX = PlacementAlongX(byPlayer);
-        BlockFacing negative = alongX ? BlockFacing.WEST : BlockFacing.NORTH;
-        BlockFacing positive = alongX ? BlockFacing.EAST : BlockFacing.SOUTH;
-        if (!HasValidSupportPlan(world.BlockAccessor, blockSel.Position, alongX))
-        {
-            failureCode = "gearwright-irrigator-unsupported";
-            return false;
-        }
-        if (world.Side == EnumAppSide.Server)
-        {
-            HydraulicNetworkSystem system =
-                world.Api.ModLoader.GetModSystem<HydraulicNetworkSystem>();
-            if (system.WouldPlacementJoinDifferentContents(blockSel.Position, negative) ||
-                system.WouldPlacementJoinDifferentContents(blockSel.Position, positive))
-            {
-                failureCode = "gearwright-pipe-content-conflict";
-                return false;
-            }
-        }
-        return base.TryPlaceBlock(world, byPlayer, itemstack, blockSel, ref failureCode);
+        return CanPlaceBlock(world, byPlayer, blockSel, ref failureCode) &&
+            Place(world, byPlayer, blockSel, itemstack, ref failureCode);
     }
 
     public override bool DoPlaceBlock(
@@ -46,10 +28,24 @@ public sealed class BlockIrrigatorPipe : Block
         BlockSelection blockSel,
         ItemStack byItemStack)
     {
+        string failure = "";
+        return Place(world, byPlayer, blockSel, byItemStack, ref failure);
+    }
+
+    private bool Place(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel,
+        ItemStack byItemStack, ref string failure)
+    {
         bool alongX = PlacementAlongX(byPlayer);
+        if (!HasValidSupportPlan(world.BlockAccessor, blockSel.Position, alongX, out int supports))
+        { failure = "gearwright-irrigator-unsupported"; return false; }
+        var plan = Placement(world.BlockAccessor, blockSel.Position, alongX);
+        if (!plan.Validate(world, byPlayer, blockSel.Position, ref failure)) return false;
         if (!base.DoPlaceBlock(world, byPlayer, blockSel, byItemStack)) return false;
         if (world.BlockAccessor.GetBlockEntity(blockSel.Position) is BlockEntityIrrigatorPipe pipe)
-            pipe.ConfigureAxis(alongX);
+        {
+            pipe.ConfigureAxis(alongX, plan);
+            pipe.SetSupportMask(supports);
+        }
         if (world.Side == EnumAppSide.Server)
         {
             world.PlaySoundAt(
@@ -85,13 +81,16 @@ public sealed class BlockIrrigatorPipe : Block
             });
     }
 
-    private static bool PlacementAlongX(IPlayer byPlayer)
+    internal static PipePlacement Placement(IBlockAccessor blocks, BlockPos pos, bool alongX) =>
+        PipePlacement.Plan(blocks, pos, alongX ? BlockFacing.WEST : BlockFacing.NORTH, single: false, irrigator: true);
+
+    internal static bool PlacementAlongX(IPlayer byPlayer)
         => BlockFacing.HorizontalFromYaw(byPlayer.Entity.Pos.Yaw).Axis == EnumAxis.X;
 
-    private static bool HasValidSupportPlan(
+    internal static bool HasValidSupportPlan(
         IBlockAccessor blockAccessor,
         BlockPos position,
-        bool alongX)
+        bool alongX, out int supports)
     {
         BlockFacing negative = alongX ? BlockFacing.WEST : BlockFacing.NORTH;
         BlockFacing positive = alongX ? BlockFacing.EAST : BlockFacing.SOUTH;
@@ -105,8 +104,9 @@ public sealed class BlockIrrigatorPipe : Block
         eligible.AddRange(before.ConvertAll(pipe => HasCeiling(blockAccessor, pipe.Pos)));
         eligible.Add(HasCeiling(blockAccessor, position));
         eligible.AddRange(after.ConvertAll(pipe => HasCeiling(blockAccessor, pipe.Pos)));
-        return IrrigatorSupportPlanner.TryPlan(
-            eligible.Count, eligible, out _, out _);
+        bool valid = IrrigatorSupportPlanner.TryPlan(eligible.Count, eligible, out var masks, out _);
+        supports = valid ? masks[before.Count] : 0;
+        return valid;
     }
 
     private static List<BlockEntityIrrigatorPipe> CollectRun(

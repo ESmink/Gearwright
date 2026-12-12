@@ -1,0 +1,195 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "mash": "game:block/soil/fertcompost"
+  },
+  "elements": [
+    {
+      "name": "batch-surface",
+      "from": [
+        8.0,
+        13.95,
+        8.0
+      ],
+      "to": [
+        8.0,
+        13.95,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        13.95,
+        8.0
+      ],
+      "rotationX": -90.0,
+      "children": [
+        {
+          "name": "batch-surface-0-0-0",
+          "from": [
+            -2.63,
+            -5.26,
+            -0.32
+          ],
+          "to": [
+            2.63,
+            -3.682,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#mash"
+            },
+            "east": {
+              "texture": "#mash"
+            },
+            "south": {
+              "texture": "#mash"
+            },
+            "west": {
+              "texture": "#mash"
+            },
+            "up": {
+              "texture": "#mash"
+            },
+            "down": {
+              "texture": "#mash"
+            }
+          }
+        },
+        {
+          "name": "batch-surface-1-0-0",
+          "from": [
+            -4.3132,
+            -3.682,
+            -0.32
+          ],
+          "to": [
+            4.3132,
+            -2.104,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#mash"
+            },
+            "east": {
+              "texture": "#mash"
+            },
+            "south": {
+              "texture": "#mash"
+            },
+            "west": {
+              "texture": "#mash"
+            },
+            "up": {
+              "texture": "#mash"
+            },
+            "down": {
+              "texture": "#mash"
+            }
+          }
+        },
+        {
+          "name": "batch-surface-2-0-0",
+          "from": [
+            -5.26,
+            -2.104,
+            -0.32
+          ],
+          "to": [
+            5.26,
+            2.104,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#mash"
+            },
+            "east": {
+              "texture": "#mash"
+            },
+            "south": {
+              "texture": "#mash"
+            },
+            "west": {
+              "texture": "#mash"
+            },
+            "up": {
+              "texture": "#mash"
+            },
+            "down": {
+              "texture": "#mash"
+            }
+          }
+        },
+        {
+          "name": "batch-surface-3-0-0",
+          "from": [
+            -4.3132,
+            2.104,
+            -0.32
+          ],
+          "to": [
+            4.3132,
+            3.682,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#mash"
+            },
+            "east": {
+              "texture": "#mash"
+            },
+            "south": {
+              "texture": "#mash"
+            },
+            "west": {
+              "texture": "#mash"
+            },
+            "up": {
+              "texture": "#mash"
+            },
+            "down": {
+              "texture": "#mash"
+            }
+          }
+        },
+        {
+          "name": "batch-surface-4-0-0",
+          "from": [
+            -2.63,
+            3.682,
+            -0.32
+          ],
+          "to": [
+            2.63,
+            5.26,
+            0.32
+          ],
+          "faces": {
+            "north": {
+              "texture": "#mash"
+            },
+            "east": {
+              "texture": "#mash"
+            },
+            "south": {
+              "texture": "#mash"
+            },
+            "west": {
+              "texture": "#mash"
+            },
+            "up": {
+              "texture": "#mash"
+            },
+            "down": {
+              "texture": "#mash"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

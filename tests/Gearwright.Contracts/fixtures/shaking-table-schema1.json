@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "work": 1.5,
+  "foreign": "keep",
+  "inventory": { "qslots": 3, "feed": 9, "nuggets": 17, "tailings": 128 }
+}

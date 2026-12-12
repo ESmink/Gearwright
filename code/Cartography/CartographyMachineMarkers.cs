@@ -45,6 +45,7 @@ public sealed partial class MapPrototypeSystem
     {
         if (server == null || tableOwner == null || !TableCurrent || !MapAllowed(actor) || !TableUseAllowed(actor)) return "unavailable";
         if (markerStore?.CanWrite != true || !tableOwner.Document.CanWrite) return "read-only";
+        if (!ArmPowered) return "no-rift";
         return markerStore.All.Length >= MapMarkerStore.Capacity ? "marker-limit" : "applied";
     }
 
@@ -55,6 +56,7 @@ public sealed partial class MapPrototypeSystem
         if (!marker.Valid || marker.X >= server.WorldManager.MapSizeX || marker.Z >= server.WorldManager.MapSizeZ ||
             marker.Y >= server.World.BlockAccessor.MapSizeY) return "invalid-marker";
         if (markerStore.Link(producer, marker.Id) != "") return "unchanged";
+        if (!ArmPowered) return "no-rift";
         var spacing = new WorldspikeMarkerSpacing(SurveyorMarkersFor(actor));
         if (spacing.Excludes(marker.X,marker.Z,WorldspikePins.SpacingGroup(marker))) return "already-marked";
         var next = markerStore.Clone();

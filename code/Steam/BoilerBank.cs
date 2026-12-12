@@ -4,6 +4,7 @@ using System.Linq;
 using Gearwright.Hydraulics;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
+using Vintagestory.GameContent;
 
 namespace Gearwright.Steam;
 
@@ -11,6 +12,7 @@ internal sealed class BoilerBank
 {
     private sealed record Column(SteamMachine Fire, SteamMachine[] Tanks, BoilerRating Rating);
     private readonly SteamMachine[] hearth;
+    private readonly LiquidFuelBurner[] burners;
     private readonly List<Column> columns = new();
     private readonly SteamMachine[] tanks;
     private readonly Dictionary<SteamMachine,Vec3d> exhausts = new();
@@ -24,6 +26,7 @@ internal sealed class BoilerBank
     {
         lastHours = now;
         hearth = floor.Cells().Select(p => map[p]).ToArray();
+        burners = hearth.OfType<LiquidFuelBurner>().ToArray();
         int WallMask((int X,int Z) p) => (p.Z == floor.Z ? 1 : 0) | (p.X == floor.X+floor.Width-1 ? 2 : 0) |
             (p.Z == floor.Z+floor.Depth-1 ? 4 : 0) | (p.X == floor.X ? 8 : 0);
         var stacks = new Dictionary<(int X, int Z), SteamMachine[]>();
@@ -84,31 +87,80 @@ internal sealed class BoilerBank
         var service = (from f in hearth
                        from face in BlockFacing.HORIZONTALS
                        where (f.Walls & (1 << face.Index)) != 0
-                       orderby f.FeedAt(face), Math.Abs(f.Pos.X-owner.Pos.X)+Math.Abs(f.Pos.Z-owner.Pos.Z),
+                       orderby burners.Length == 0 && f.FeedAt(face), burners.Length > 0 && face != owner.State.HatchFace,
+                           Math.Abs(f.Pos.X-owner.Pos.X)+Math.Abs(f.Pos.Z-owner.Pos.Z),
                            face != owner.State.HatchFace
                        select (Fire:f, Face:face)).First();
         hatch = service.Fire;
         foreach (var f in hearth)
         {
             int fittings = (f.Fittings & ~1) | (f == service.Fire ? 1 : 0);
-            if (f.Fittings == fittings && (f != service.Fire || f.ServiceFace == service.Face)) continue;
+            bool aligned = f == service.Fire || f is LiquidFuelBurner;
+            if (f.Fittings == fittings && (!aligned || f.ServiceFace == service.Face)) continue;
+            var oldFace = f.ServiceFace;
             f.Fittings = fittings;
-            if (f == service.Fire) f.ServiceFace = service.Face;
+            if (aligned) f.ServiceFace = service.Face;
             f.State.HatchOpen = false;
             f.MarkDirty(true);
+            if (f is LiquidFuelBurner)
+            {
+                f.Api.World.BlockAccessor.GetBlockEntity(f.Pos.AddCopy(oldFace))?.MarkDirty(true);
+                f.Api.World.BlockAccessor.GetBlockEntity(f.Pos.AddCopy(service.Face))?.MarkDirty(true);
+            }
         }
         UpdateFuelReading();
     }
-    private void UpdateFuelReading() => hatch?.ShowBankFuel(hearth.Count(f => f.State.Lit),
-        (int)Math.Min(int.MaxValue,hearth.Sum(f => (long)f.Inventory[0].StackSize)),(int)Math.Round(100*hearth.Sum(f => f.State.Fuel)));
+    private void UpdateFuelReading()
+    {
+        hatch?.ShowBankFuel(hearth.Count(f => f.State.Lit), (int)Math.Min(int.MaxValue,hearth.Sum(f => (long)f.Inventory[0].StackSize)),
+            (int)Math.Round(100*hearth.Sum(f => f.State.Fuel)));
+        if (hatch is LiquidFuelBurner inlet) inlet.ShowReserve(burners.Sum(b => b.Portions));
+    }
 
-    internal bool CanLight => !hearth.Any(f => f.State.Lit) && hearth.Any(f => f.State.Fuel > 0 ||
-        FireboxInventory.FuelSlot.Accepts(f.Inventory[0].Itemstack));
+    private BlockEntityFluidPipe? FuelPipe() => hatch is LiquidFuelBurner inlet ? inlet.Pipe(inlet.ServiceFace) : null;
+    private bool MembersAvailable(SteamMachine origin) => hearth.All(f => f.Operational && f.Bank == this &&
+        f.Api.World.BlockAccessor.GetChunkAtBlockPos(f.Pos) != null && f.Api.World.BlockAccessor.GetBlockEntity(f.Pos) == f &&
+        SteamWorkshopSystem.SameClaim(f.Api.World,origin.Pos,f.Pos));
+
+    internal int TransferFuel(LiquidFuelBurner inlet, BlockLiquidContainerBase vessel, ItemStack held, bool draw)
+    {
+        if (inlet != hatch || inlet.Api.Side != EnumAppSide.Server || !MembersAvailable(inlet)) return 0;
+        var content = vessel.GetContent(held);
+        if (content != null && content.Collectible.Code.ToString() != LiquidFuelBurner.Biofuel) return 0;
+        int stored = burners.Sum(b => b.Portions);
+        bool withdraw = draw || content == null;
+        int moved;
+        if (withdraw)
+        {
+            if (stored == 0) return 0;
+            var product = new ItemStack(inlet.Api.World.GetItem(new AssetLocation(LiquidFuelBurner.Biofuel)), stored);
+            moved = vessel.TryPutLiquid(held, product, stored / 100f);
+        }
+        else
+        {
+            int room = burners.Length * LiquidFuelBurner.Capacity - stored;
+            if (room == 0) return 0;
+            moved = vessel.TryTakeContent(held, room)?.StackSize ?? 0;
+        }
+        int remaining = moved;
+        foreach (var b in burners)
+        {
+            if (remaining <= 0) break;
+            int share = Math.Min(remaining, withdraw ? b.Portions : LiquidFuelBurner.Capacity - b.Portions);
+            if (share == 0) continue;
+            b.ChangeReserve(withdraw ? -share : share);
+            remaining -= share;
+        }
+        if (moved > 0) UpdateFuelReading();
+        return moved;
+    }
+
+    internal bool CanLight => !hearth.Any(f => f.State.Lit) && (hearth.Any(f => f.State.Fuel > 0) ||
+        (burners.Length == 0 ? hearth.Any(f => FireboxInventory.FuelSlot.Accepts(f.Inventory[0].Itemstack)) :
+        burners.Any(b => b.Portions > 0) || FuelPipe() is { HasContent: true } pipe && pipe.CurrentContentCode?.ToString() == LiquidFuelBurner.Biofuel));
     internal bool Light(SteamMachine fire)
     {
-        if (!CanLight || !fire.State.HatchOpen || !hearth.Contains(fire) || hearth.Any(f => !f.State.Writable ||
-            f.Api.World.BlockAccessor.GetBlockEntity(f.Pos) != f ||
-            !SteamWorkshopSystem.SameClaim(f.Api.World,fire.Pos,f.Pos))) return false;
+        if (!CanLight || (burners.Length == 0 && !fire.State.HatchOpen) || !hearth.Contains(fire) || !MembersAvailable(fire)) return false;
         var start = hearth.FirstOrDefault(f => f.State.Fuel > 0) ?? fire;
         if (start.State.Fuel <= 0 && !LoadCharge(start)) return false;
         start.State.Lit = true;
@@ -123,6 +175,7 @@ internal sealed class BoilerBank
         lastHours = now;
         if (hours <= 0) return;
         var access = hearth[0].Api.World.BlockAccessor;
+        if (burners.Length != 0 && !MembersAvailable(hearth[0])) return;
         // Pause at an unloaded boundary. A missing column must never become a second reservoir.
         foreach (var fire in hearth)
             if (access.GetChunkAtBlockPos(fire.Pos.UpCopy(2)) == null ||
@@ -155,9 +208,13 @@ internal sealed class BoilerBank
         }
         if (hearth.Any(f => f.State.Lit))
         {
+            // An ignited liquid manifold feeds the exposed extensions too.
+            foreach (var b in burners)
+                if (!b.State.Lit && (b.State.Fuel > 0 || LoadCharge(b)))
+                { b.State.Lit = true; b.MarkDirty(true); }
             foreach (var c in columns)
             {
-                if (!c.Fire.State.Lit && c.Tanks.Any(t => t.State.Water > 0) &&
+                if (!c.Fire.State.Lit && burners.Length == 0 && c.Tanks.Any(t => t.State.Water > 0) &&
                     c.Tanks.Sum(t => t.State.Steam) < c.Rating.Reserve &&
                     (c.Fire.State.Fuel > 0 || LoadCharge(c.Fire)))
                 { c.Fire.State.Lit = true; c.Fire.MarkDirty(true); }
@@ -207,6 +264,23 @@ internal sealed class BoilerBank
 
     private bool LoadCharge(SteamMachine fire)
     {
+        if (burners.Length > 0)
+        {
+            const int meteredPortions = 25;
+            var source = burners.FirstOrDefault(b => b.Portions > 0);
+            double litres;
+            if (source != null)
+            {
+                int moved = Math.Min(source.Portions, meteredPortions);
+                source.ChangeReserve(-moved);
+                litres = moved / 100d;
+            }
+            else litres = SteamMachine.Take(FuelPipe(), LiquidFuelBurner.Biofuel, meteredPortions / 100d, hatch!.ServiceFace.Opposite);
+            if (litres <= 0) return false;
+            fire.State.Fuel = litres / LiquidFuelBurner.LitresPerCharge;
+            fire.MarkDirty(true);
+            return true;
+        }
         for (int i = 0; i < hearth.Length; i++)
         {
             var source = hearth[fuelCursor];

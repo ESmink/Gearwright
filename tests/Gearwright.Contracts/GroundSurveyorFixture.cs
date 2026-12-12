@@ -853,6 +853,12 @@ internal static class GroundSurveyorFixture
         };
         string Deliver() => !BlockGroundSurveyor.CanUse(world, source, actor) ? "unavailable" :
             service.SurveyorTable(source, actor)?.TableMachineMarker(actor, "gearwright:machine:worldspike", report) ?? "no-table";
+        var destination = service.SurveyorTable(source, actor)!;
+        destination.Rifts = new Rifts.RiftWorkshopSystem();
+        check(destination.SurveyorCanDeliver(actor) == "no-rift" && Deliver() == "no-rift" &&
+            near.Document.Markers.All.Length == 0 && saves == 0,
+            "A dark table refuses a strike and preserves an undelivered report without committing a pin");
+        destination.Rifts = null;
         var personal=report.PersonalCopy(actor.PlayerUID,Guid.NewGuid().ToString("N"));
         personal.Position.X+=10;
         waypoints.Waypoints.Add(personal);

@@ -1,5 +1,7 @@
 # Save and identifier compatibility
 
+The steel-tier furnace and casting channels introduce `gearwrightCrucibleFurnace` and `gearwrightCastingChannel` schema 1. The furnace stores charge items by asset code, their attributes, heat, remaining fuel, tap position and unpoured metal. Channel gates use directions relative to the block facing. Both records travel with the dropped block. Unknown fields survive a round trip and unrecognized records remain read-only. The mold and hopper integration uses their native inventories and mold state. The compatibility fixtures are `crucible-furnace-schema1.json` and `casting-channel-schema1.json`.
+
 Gearwright maintains save compatibility across releases, including pre-1.0 releases, unless the maintainer explicitly authorizes a breaking change and names its scope.
 
 An authorized break applies only to the named subsystem, schemas, or identifiers. It must be recorded in the changelog with the affected data, retain unrelated saved state, and add contracts that prevent the exception from spreading accidentally. A large refactor or pre-1.0 version does not imply permission to break compatibility.
@@ -13,7 +15,15 @@ An authorized break applies only to the named subsystem, schemas, or identifiers
 
 New names may be added. Existing names must not be repurposed for different meanings.
 
+The Shaking Table migrates `gearwrightShakingTable` from schema 1 to 2. Shaft travel keeps its original unit of turns. Schema 2 adds the current supply side and a recovery count per mineral. Feed and nuggets retain slots 0 and 1. The old slot 2 remains in the saved inventory as an inactive record. A native item remap converts existing `gearwright:wash-tailings` stacks to loose slate stones. The shaking table fixtures cover migration, reload, partial recovery, unknown fields and read-only handling of damaged and newer records.
+
+The `gearwright:retire-wash-charges` remap restores all 32 retired `gearwright:washcharge-{grade}-{ore}` variants to vanilla chunks of the original mineral and grade. Charges did not record host rock, so each remap uses a valid host for that grade. Existing `gearwright:washfeed-*` stacks retain their item IDs and the schema 2 recovery counters until processed. Ordinary pulverized ore pays one nugget per piece and leaves those counters untouched.
+
 ## Storage strategy
+
+The liquid-fuel burner stores its reserve in `gearwrightLiquidBurner` schema 1. Each block holds up to 800 hundredths of a litre in `portions`. The inlet also records a display total in `bankPortions`. The existing `gearwrightSteam` schema 3 holds the active firing charge, lit state and firebox layout. Moving a burner carries its local reserve and firing charge in one drop and extinguishes it on placement. The burner fixture round-trips the schema 1 fixture and preserves newer or damaged data byte for byte.
+
+The process vat uses the new `gearwrightProcessVat` schema 1. It saves the ingredient asset code and stack attributes, water in hundredths of a litre, completed shaft turns, the calendar hour when the batch finishes resting, and the remaining product. A filled vat carries the same document when moved. Unknown fields survive rewriting. Unrecognized or damaged documents stay read-only.
 
 Overrunning Transmission block-entity packet `2110` adds transient server presentation only. Version 1 is 19 bytes: version `1`, flags (bit 0 available, bit 1 engaged), handedness (`0` reverse, `1` forward), then input and output network IDs as little-endian 64-bit integers. Unknown versions and malformed frames are ignored; snapshots must match both live networks and expire after three seconds. The server sends changes at most ten times per second and a one-second heartbeat for new observers. No saved attributes, existing packet layouts or mechanical solver rules change.
 

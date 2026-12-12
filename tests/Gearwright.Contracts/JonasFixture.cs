@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Gearwright.Jonas;
+using Gearwright.Rendering;
+using Gearwright.Rifts;
+using Gearwright.Steam;
+using Newtonsoft.Json;
+using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
+using Vintagestory.API.MathTools;
+using Vintagestory.GameContent;
+using Vintagestory.GameContent.Mechanics;
+using static Gearwright.Contracts.PumpRuntimeFixture;
+
+namespace Gearwright.Contracts;
+
+internal static class JonasFixture
+{
+    private sealed class ShaftHost : BlockEntity { }
+
+    internal static void Run(Action<bool,string> check)
+    {
+        var logger = Stub.Create<ILogger>((_,_) => null);
+        var items = new Dictionary<string,Item>();
+        var anchor = new BlockPos(10,10,10);
+        var chunk = Stub.Create<IWorldChunk>((_,_) => null);
+        var blocks = new Dictionary<BlockPos,Block>();
+        var entities = new Dictionary<BlockPos,BlockEntity>();
+        long clock = 0;
+        var accessor = Stub.Create<IBlockAccessor>((m,a) => m.Name switch {
+            "GetBlock" => blocks.GetValueOrDefault((BlockPos)a![0]!),
+            "GetBlockEntity" => entities.GetValueOrDefault((BlockPos)a![0]!),
+            "GetChunkAtBlockPos" => chunk, _ => null });
+        var world = Stub.Create<IWorldAccessor>((m,a) => m.Name switch {
+            "get_BlockAccessor" => accessor, "get_Side" => EnumAppSide.Server,
+            "get_Logger" => logger, "get_ElapsedMilliseconds" => clock,
+            "GetItem" => items.GetValueOrDefault(a![0]!.ToString()!), _ => null });
+        var api = Stub.Create<ICoreAPI>((m,_) => m.Name switch {
+            "get_World" => world, "get_Side" => EnumAppSide.Server, "get_Logger" => logger, _ => null });
+        var bench = new JonasComparator { Api=api, Pos=anchor };
+        foreach (var face in BlockFacing.HORIZONTALS)
+        {
+            var name = TablePlacementPreview.Facing(face.Normali.X, face.Normali.Z);
+            var block = new BlockJonasComparator { Code=new("gearwright:jonas-comparator-"+name),
+                Variant=new(new Dictionary<string,string> { ["facing"]=name }) };
+            Set(bench, "Block", block);
+            check(bench.Front == face && block.Cells.Length == 4 &&
+                anchor.AddCopy(block.Cells[3]).Equals(anchor.AddCopy(face.GetCW()).UpCopy()),
+                "Comparator ghost and occupied upper corner agree for "+name);
+            blocks.Clear();
+            foreach (var cell in block.Cells)
+                blocks[anchor.AddCopy(cell)] = new BlockMultiblock { OffsetInv=new Vec3i(-cell.X,-cell.Y,-cell.Z) };
+        }
+        var fixture = FoundryFixture.Fixture("jonas-comparator-schema1.json");
+        check(bench.Load(fixture,world) && bench.Load(bench.Pack(),world) &&
+            bench.Pack().GetString("extension")=="retain" && bench.Turns==6.5,
+            "Comparator schema 1 preserves partial work and unknown fields");
+        bench.Tick(.125f);
+        check(bench.Turns==6.5 && bench.Stage==1, "A missing rift holds the blank without advancing");
+        var present = new TreeAttribute();
+        bench.ToTreeAttributes(present);
+        foreach (var kind in new[] { "newer", "bad-progress", "bad-pattern" })
+        {
+            var raw = (TreeAttribute)present.Clone();
+            var doc = raw.GetTreeAttribute(bench.Key);
+            if (kind=="newer") doc.SetInt("schemaVersion",2);
+            if (kind=="bad-progress") doc.SetDouble("turns",double.NaN);
+            if (kind=="bad-pattern") doc.SetString("pattern","alien");
+            bench.FromTreeAttributes(raw,world);
+            var saved = new TreeAttribute();
+            bench.ToTreeAttributes(saved);
+            check(!bench.Writable && saved.ToBytes().SequenceEqual(raw.ToBytes()),"Preserve read-only comparator "+kind);
+            bench.FromTreeAttributes(present,world);
+        }
+        var system = new RiftWorkshopSystem();
+        var ring = new RiftMachine { Api=api, Pos=anchor.AddCopy(5,0,0) };
+        Set(ring,"Block",new BlockRiftMachine { Code=new("gearwright:rift-generator-north"),
+            Variant=new(new Dictionary<string,string> { ["facing"]="north" }) });
+        for (int i=0;i<100;i++) ring.State.Advance(60,4,.25);
+        Set(ring,"Rpm",60f);
+        Set(ring,"Forks",4);
+        system.Add(ring);
+        Set(bench,"rifts",system);
+        clock += 500;
+        bench.Tick(.125f);
+        check(bench.Turns==6.5 && system.Source(anchor)==ring, "A stable ring alone cannot turn the vise");
+        var side = bench.Front.GetCCW();
+        var shaft = new ShaftHost { Api=api, Pos=anchor.AddCopy(side) };
+        var axle = new BlockAxle { Code=new(side.Axis==EnumAxis.X ? "game:woodenaxle-ew" : "game:woodenaxle-ns") };
+        Set(shaft,"Block",axle);
+        entities[shaft.Pos]=shaft;
+        blocks[shaft.Pos]=axle;
+        var drive = new BEBehaviorMPAxle(shaft);
+        var net = new MechanicalNetwork { Valid=true, fullyLoaded=true, Speed=-1 };
+        Set(drive,"network",net);
+        Set(drive,"gearedRatio",2f);
+        shaft.Behaviors.Add(drive);
+        net.Join(drive);
+        clock += 500;
+        bench.Tick(.125f);
+        double progress = bench.Turns;
+        check(Math.Abs(progress-6.5-1.25/Math.Tau)<.00001 && net.nodes.ContainsKey(anchor),
+            "Reversing the side axle advances by geared turns and loads the network");
+        Set(ring,"Forks",3);
+        bench.Tick(.125f);
+        check(!net.nodes.ContainsKey(anchor) && bench.Turns==progress,"Loss of stabilization releases the drive immediately");
+        Set(ring,"Forks",4);
+        clock += 500;
+        for (int i=0;i<80;i++) bench.Tick(.125f);
+        check(bench.Stage==2 && !net.nodes.ContainsKey(anchor),"Restoring the field finishes the held work and releases the shaft");
+        foreach (var kind in new[] { "oscillator", "gearbox" })
+        {
+            Item Add(string code)
+            {
+                var item = new Item { Code=new(code), ItemId=items.Count+1, MaxStackSize=16 };
+                Set(item,"api",api);
+                items[code]=item;
+                return item;
+            }
+            var pattern = Add("gearwright:jonas-pattern-"+kind);
+            var blank = Add("gearwright:jonas-blank-"+kind);
+            var output = Add("game:jonasframes-"+kind+"01");
+            bench = new JonasComparator { Api=api, Pos=anchor };
+            var hand = new DummySlot(new ItemStack(pattern));
+            hand.Itemstack!.Attributes.SetString("owner","retained");
+            check(bench.Transfer(hand,false,false) && bench.Pattern=="" && bench.Transfer(hand,false,true) &&
+                hand.Empty && bench.Pattern==kind, "Client predicts, server fits "+kind+" pattern once");
+            hand.Itemstack = new ItemStack(output);
+            check(!bench.Transfer(hand,false,true), "Wrong workpiece stays in hand");
+            hand.Itemstack = new ItemStack(blank,2);
+            check(bench.Transfer(hand,false,true) && hand.StackSize==1 && !bench.Transfer(hand,false,true),
+                "The comparator reserves exactly one blank");
+            hand.Itemstack = null;
+            check(bench.Transfer(hand,true,true) && hand.Itemstack!.Item==blank &&
+                bench.Transfer(hand,false,true), "Sneaking returns the unstarted blank");
+            int turns = kind=="gearbox" ? 18 : 12;
+            check(!bench.Advance(double.PositiveInfinity) && bench.Advance(turns-.25) &&
+                !bench.Transfer(hand,true,true) && bench.Load(bench.Pack(),world) && bench.Stage==1,
+                "Partly worked "+kind+" cannot be pulled from the vise");
+            check(bench.Advance(.4) && !bench.Advance(.2) && bench.Turns==turns && bench.Load(bench.Pack(),world) &&
+                bench.Transfer(hand,false,true) && hand.Itemstack!.Item==output && hand.StackSize==1,
+                "Reloaded "+kind+" makes exactly one vanilla Jonas part");
+            hand.Itemstack = null;
+            check(!bench.Transfer(hand,false,true) && bench.Transfer(hand,true,true) &&
+                hand.Itemstack!.Item==pattern && hand.Itemstack!.Attributes.GetString("owner")=="retained",
+                "Installed pattern survives a cycle, reload and removal");
+            TestRig(check,logger,kind);
+        }
+    }
+
+    private static void TestRig(Action<bool,string> check, ILogger logger, string kind)
+    {
+        Shape Read(string file) => JsonConvert.DeserializeObject<Shape>(File.ReadAllText(
+            Path.Combine(AppContext.BaseDirectory,"runtime-shapes","jonas",file+".json")))!;
+        var source = Read("comparator-"+kind);
+        var model = source.Clone();
+        ComparatorRenderer.MountWork(model,Read(kind+"01"),kind=="gearbox");
+        var frames = SteamCrankPose.Prepare(model,"prove");
+        model.InitForAnimations(logger,"jonas-"+kind);
+        int samples = kind=="gearbox" ? 3 : 2;
+        check(frames.Length==97 && source.Animations[0].KeyFrames.Length==97 &&
+            model.JointsById.Values.Count(j => j.Element.Name?.StartsWith("sample-")==true)==samples,
+            "All vanilla "+kind+" spindles mount on a private 97-pose rig");
+        var pose = new SteamCrankPose(model,frames);
+        float[] matrices = new float[(model.JointsById.Keys.Max()+1)*16], defaults = new float[matrices.Length];
+        pose.Apply(0,matrices,defaults);
+        var rest = matrices.ToArray();
+        pose.Apply(.48,matrices,defaults);
+        check(!rest.SequenceEqual(matrices) && matrices.All(float.IsFinite) && matrices.SequenceEqual(defaults),
+            "Native shader matrices follow loaded "+kind+" work");
+    }
+}

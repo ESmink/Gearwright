@@ -1,0 +1,41 @@
+{
+  "code": "rift-generator", "class": "GearwrightRiftMachine", "entityClass": "GearwrightRiftMachine",
+  "variantgroups": [{ "code": "facing", "states": ["north", "east", "south", "west"] }],
+  "behaviors": [
+    {
+      "name": "GearwrightRiftRing",
+      "propertiesByType": {
+        "*-north": { "sizex": 2, "sizey": 2, "sizez": 1, "cposition": { "x": 0, "y": 0, "z": 0 } },
+        "*-east": { "sizex": 1, "sizey": 2, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 0 } },
+        "*-south": { "sizex": 2, "sizey": 2, "sizez": 1, "cposition": { "x": 1, "y": 0, "z": 0 } },
+        "*-west": { "sizex": 1, "sizey": 2, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 1 } }
+      }
+    }
+  ],
+  "drawtype": "json",
+  "shapeByType": {
+    "*-north": { "base": "gearwright:block/rift/generator" },
+    "*-east": { "base": "gearwright:block/rift/generator", "rotateY": -90 },
+    "*-south": { "base": "gearwright:block/rift/generator", "rotateY": -180 },
+    "*-west": { "base": "gearwright:block/rift/generator", "rotateY": -270 }
+  },
+  "textures": {
+    "stone": { "base": "game:block/stone/polishedrock/basalt" },
+    "iron": { "base": "game:block/metal/sheet-plain/iron2" },
+    "copper": { "base": "game:block/metal/sheet/copper1" },
+    "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
+    "clay": { "base": "game:block/clay/flintporcelain/fired" },
+    "oak": { "base": "game:block/wood/debarked/oak" },
+    "dark": { "base": "game:block/coal/charcoal" },
+    "temporal": { "base": "game:item/resource/temporalgear" }
+  },
+  "attributes": { "handbook": { "include": true, "groupBy": ["rift-generator-*"], "extraSections": [
+    { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-rift-generator" }
+  ] } },
+  "creativeinventory": { "general": ["*-north"], "gearwright": ["*-north"] },
+  "blockmaterial": "Metal", "resistance": 6, "lightAbsorption": 0,
+  "sideopaque": { "all": false }, "sidesolid": { "all": false },
+  "sounds": { "hit": "game:block/heavymetal-hit", "place": "game:block/metaldoor-place", "break": "game:block/heavymetal-hit2" },
+  "maxstacksize": 1, "drops": [{ "type": "block", "code": "gearwright:rift-generator-north" }],
+  "guiTransform": { "translation": { "x": -3, "y": -3, "z": 0 }, "scale": 0.48 }
+}

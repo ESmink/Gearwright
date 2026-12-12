@@ -1,0 +1,18 @@
+{
+  "code": "liquid-fuel-burner", "class": "GearwrightLiquidFuelBurner", "entityClass": "GearwrightLiquidFuelBurner",
+  "placedPriorityInteract": true,
+  "shape": { "base": "gearwright:block/steam/burner-inventory" },
+  "textures": {
+    "brick": { "base": "game:block/clay/brick/fire3" },
+    "iron": { "base": "game:block/metal/sheet-plain/iron2" }, "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
+    "copper": { "base": "game:block/metal/sheet/copper1" }, "refractory": { "base": "game:block/clay/refractory/tier1/side" },
+    "fireclay": { "base": "game:block/clay/fireclay" }, "flame": { "base": "game:block/fire-orange" }
+  },
+  "attributes": { "handbook": { "include": true, "extraSections": [
+    { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-liquid-fuel-burner" }
+  ] } },
+  "creativeinventory": { "general": ["*"], "gearwright": ["*"] },
+  "blockmaterial": "Brick", "resistance": 4, "maxStackSize": 16, "lightAbsorption": 0,
+  "sidesolid": { "all": true }, "sideopaque": { "all": false },
+  "sounds": { "place": "game:block/metaldoor-place", "hit": "game:block/heavymetal-hit", "break": "game:block/heavymetal-hit2" }
+}

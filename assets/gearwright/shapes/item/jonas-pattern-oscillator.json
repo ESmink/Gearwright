@@ -1,0 +1,263 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brass": "game:block/metal/sheet/brass1",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "bronze": "game:block/metal/sheet/tinbronze1"
+  },
+  "elements": [
+    {
+      "name": "pattern-holder",
+      "from": [
+        8.0,
+        7.5,
+        6.6
+      ],
+      "to": [
+        8.0,
+        7.5,
+        6.6
+      ],
+      "rotationOrigin": [
+        8.0,
+        7.5,
+        6.6
+      ],
+      "rotationX": -17.0,
+      "children": [
+        {
+          "name": "pattern-holder-blank",
+          "from": [
+            -2.67,
+            0.12,
+            -0.46
+          ],
+          "to": [
+            2.67,
+            0.32,
+            3.55
+          ],
+          "faces": {
+            "north": {
+              "texture": "#brass"
+            },
+            "east": {
+              "texture": "#brass"
+            },
+            "south": {
+              "texture": "#brass"
+            },
+            "west": {
+              "texture": "#brass"
+            },
+            "up": {
+              "texture": "#brass"
+            },
+            "down": {
+              "texture": "#brass"
+            }
+          }
+        },
+        {
+          "name": "pattern-holder-tab",
+          "from": [
+            -0.85,
+            0.13,
+            -1.02
+          ],
+          "to": [
+            0.85,
+            0.35,
+            -0.4
+          ],
+          "faces": {
+            "north": {
+              "texture": "#brass"
+            },
+            "east": {
+              "texture": "#brass"
+            },
+            "south": {
+              "texture": "#brass"
+            },
+            "west": {
+              "texture": "#brass"
+            },
+            "up": {
+              "texture": "#brass"
+            },
+            "down": {
+              "texture": "#brass"
+            }
+          }
+        },
+        {
+          "name": "pattern-holder-register-0",
+          "from": [
+            -1.95,
+            0.321,
+            1.6
+          ],
+          "to": [
+            -1.55,
+            0.35,
+            2.04
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "pattern-holder-register-1",
+          "from": [
+            -1.07,
+            0.321,
+            2.1854340147
+          ],
+          "to": [
+            -0.67,
+            0.35,
+            2.6254340147
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "pattern-holder-register-2",
+          "from": [
+            -0.19,
+            0.321,
+            1.8564279281
+          ],
+          "to": [
+            0.21,
+            0.35,
+            2.2964279281
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "pattern-holder-register-3",
+          "from": [
+            0.69,
+            0.321,
+            1.1268848473
+          ],
+          "to": [
+            1.09,
+            0.35,
+            1.5668848473
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "pattern-holder-register-4",
+          "from": [
+            1.57,
+            0.321,
+            1.1363413075
+          ],
+          "to": [
+            1.97,
+            0.35,
+            1.5763413075
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

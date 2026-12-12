@@ -1,0 +1,12 @@
+{
+  "ingredientPattern": "BAG,CIC,PCP", "width": 3, "height": 3,
+  "ingredients": {
+    "B": { "type": "item", "code": "game:metalplate-tinbronze" },
+    "A": { "type": "block", "code": "game:woodenaxle-ud" },
+    "G": { "type": "block", "code": "game:angledgears-s" },
+    "C": { "type": "item", "code": "game:metalplate-copper" },
+    "I": { "type": "item", "code": "game:ingot-iron" },
+    "P": { "type": "item", "code": "game:plank-oak", "quantity": 2 }
+  },
+  "output": { "type": "block", "code": "gearwright:process-vat-north" }
+}

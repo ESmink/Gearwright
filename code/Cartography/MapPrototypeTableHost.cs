@@ -10,6 +10,8 @@ public sealed partial class MapPrototypeSystem
 {
     private BlockEntityCartographyTable? tableOwner;
     internal Action<int, MapMarkerInfo>? WaypointHandled;
+    internal Rifts.RiftWorkshopSystem? Rifts;
+    private bool ArmPowered => tableOwner == null || Rifts == null || Rifts.Source(tableOwner.Pos) != null;
     internal MapPrototypeSnapshot TableState => state.Copy();
 
     internal static MapPrototypeSystem CreateTable(ICoreServerAPI api, IServerNetworkChannel transport, BlockEntityCartographyTable owner)
@@ -64,6 +66,7 @@ public sealed partial class MapPrototypeSystem
     private void NotifyWaypoint(int operation, MapMarkerInfo? marker)
     {
         if (marker == null || WaypointHandled == null) return;
+        if (tableOwner != null) Rifts?.Source(tableOwner.Pos)?.Draw(tableOwner.Pos);
         try { WaypointHandled(operation, marker); }
         catch (Exception exception) { server?.Logger.Warning("[Gearwright] Cartography work notification failed: {0}", exception.Message); }
     }

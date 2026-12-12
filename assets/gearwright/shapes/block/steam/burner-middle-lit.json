@@ -1,0 +1,2026 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay",
+    "flame": "game:block/fire-orange"
+  },
+  "elements": [
+    {
+      "name": "refractory-deck",
+      "from": [
+        0.1,
+        10.85,
+        0.1
+      ],
+      "to": [
+        15.9,
+        11.84,
+        15.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#refractory"
+        },
+        "east": {
+          "texture": "#refractory"
+        },
+        "south": {
+          "texture": "#refractory"
+        },
+        "west": {
+          "texture": "#refractory"
+        },
+        "up": {
+          "texture": "#refractory"
+        },
+        "down": {
+          "texture": "#refractory"
+        }
+      }
+    },
+    {
+      "name": "rail-5",
+      "from": [
+        4.18,
+        11.84,
+        0
+      ],
+      "to": [
+        5.82,
+        12.66,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "rail-lip-5--1",
+      "from": [
+        4.18,
+        12.66,
+        0
+      ],
+      "to": [
+        4.52,
+        13.03,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fireclay"
+        },
+        "east": {
+          "texture": "#fireclay"
+        },
+        "south": {
+          "texture": "#fireclay"
+        },
+        "west": {
+          "texture": "#fireclay"
+        },
+        "up": {
+          "texture": "#fireclay"
+        },
+        "down": {
+          "texture": "#fireclay"
+        }
+      }
+    },
+    {
+      "name": "rail-lip-5-1",
+      "from": [
+        5.48,
+        12.66,
+        0
+      ],
+      "to": [
+        5.82,
+        13.03,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fireclay"
+        },
+        "east": {
+          "texture": "#fireclay"
+        },
+        "south": {
+          "texture": "#fireclay"
+        },
+        "west": {
+          "texture": "#fireclay"
+        },
+        "up": {
+          "texture": "#fireclay"
+        },
+        "down": {
+          "texture": "#fireclay"
+        }
+      }
+    },
+    {
+      "name": "slot-5-1",
+      "from": [
+        4.64,
+        12.66,
+        0.58
+      ],
+      "to": [
+        5.36,
+        12.83,
+        1.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-5-1",
+      "from": [
+        4.64,
+        12.83,
+        0.55
+      ],
+      "to": [
+        5.36,
+        14.83,
+        1.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-5-1",
+      "from": [
+        4.84,
+        14.83,
+        0.86
+      ],
+      "to": [
+        5.16,
+        15.29,
+        1.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-5-3",
+      "from": [
+        4.64,
+        12.66,
+        2.58
+      ],
+      "to": [
+        5.36,
+        12.83,
+        3.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-5-3",
+      "from": [
+        4.64,
+        12.83,
+        2.55
+      ],
+      "to": [
+        5.36,
+        15.08,
+        3.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-5-3",
+      "from": [
+        4.84,
+        15.08,
+        2.86
+      ],
+      "to": [
+        5.16,
+        15.54,
+        3.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-5-5",
+      "from": [
+        4.64,
+        12.66,
+        4.58
+      ],
+      "to": [
+        5.36,
+        12.83,
+        5.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-5-5",
+      "from": [
+        4.64,
+        12.83,
+        4.55
+      ],
+      "to": [
+        5.36,
+        15.33,
+        5.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-5-5",
+      "from": [
+        4.84,
+        15.33,
+        4.86
+      ],
+      "to": [
+        5.16,
+        15.79,
+        5.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-5-7",
+      "from": [
+        4.64,
+        12.66,
+        6.58
+      ],
+      "to": [
+        5.36,
+        12.83,
+        7.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-5-7",
+      "from": [
+        4.64,
+        12.83,
+        6.55
+      ],
+      "to": [
+        5.36,
+        14.83,
+        7.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-5-7",
+      "from": [
+        4.84,
+        14.83,
+        6.86
+      ],
+      "to": [
+        5.16,
+        15.29,
+        7.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-5-9",
+      "from": [
+        4.64,
+        12.66,
+        8.58
+      ],
+      "to": [
+        5.36,
+        12.83,
+        9.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-5-9",
+      "from": [
+        4.64,
+        12.83,
+        8.55
+      ],
+      "to": [
+        5.36,
+        15.08,
+        9.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-5-9",
+      "from": [
+        4.84,
+        15.08,
+        8.86
+      ],
+      "to": [
+        5.16,
+        15.54,
+        9.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-5-11",
+      "from": [
+        4.64,
+        12.66,
+        10.58
+      ],
+      "to": [
+        5.36,
+        12.83,
+        11.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-5-11",
+      "from": [
+        4.64,
+        12.83,
+        10.55
+      ],
+      "to": [
+        5.36,
+        15.33,
+        11.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-5-11",
+      "from": [
+        4.84,
+        15.33,
+        10.86
+      ],
+      "to": [
+        5.16,
+        15.79,
+        11.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-5-13",
+      "from": [
+        4.64,
+        12.66,
+        12.58
+      ],
+      "to": [
+        5.36,
+        12.83,
+        13.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-5-13",
+      "from": [
+        4.64,
+        12.83,
+        12.55
+      ],
+      "to": [
+        5.36,
+        14.83,
+        13.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-5-13",
+      "from": [
+        4.84,
+        14.83,
+        12.86
+      ],
+      "to": [
+        5.16,
+        15.29,
+        13.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-5-15",
+      "from": [
+        4.64,
+        12.66,
+        14.58
+      ],
+      "to": [
+        5.36,
+        12.83,
+        15.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-5-15",
+      "from": [
+        4.64,
+        12.83,
+        14.55
+      ],
+      "to": [
+        5.36,
+        15.08,
+        15.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-5-15",
+      "from": [
+        4.84,
+        15.08,
+        14.86
+      ],
+      "to": [
+        5.16,
+        15.54,
+        15.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "rail-11",
+      "from": [
+        10.18,
+        11.84,
+        0
+      ],
+      "to": [
+        11.82,
+        12.66,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "rail-lip-11--1",
+      "from": [
+        10.18,
+        12.66,
+        0
+      ],
+      "to": [
+        10.52,
+        13.03,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fireclay"
+        },
+        "east": {
+          "texture": "#fireclay"
+        },
+        "south": {
+          "texture": "#fireclay"
+        },
+        "west": {
+          "texture": "#fireclay"
+        },
+        "up": {
+          "texture": "#fireclay"
+        },
+        "down": {
+          "texture": "#fireclay"
+        }
+      }
+    },
+    {
+      "name": "rail-lip-11-1",
+      "from": [
+        11.48,
+        12.66,
+        0
+      ],
+      "to": [
+        11.82,
+        13.03,
+        16.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fireclay"
+        },
+        "east": {
+          "texture": "#fireclay"
+        },
+        "south": {
+          "texture": "#fireclay"
+        },
+        "west": {
+          "texture": "#fireclay"
+        },
+        "up": {
+          "texture": "#fireclay"
+        },
+        "down": {
+          "texture": "#fireclay"
+        }
+      }
+    },
+    {
+      "name": "slot-11-1",
+      "from": [
+        10.64,
+        12.66,
+        0.58
+      ],
+      "to": [
+        11.36,
+        12.83,
+        1.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-11-1",
+      "from": [
+        10.64,
+        12.83,
+        0.55
+      ],
+      "to": [
+        11.36,
+        14.83,
+        1.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-11-1",
+      "from": [
+        10.84,
+        14.83,
+        0.86
+      ],
+      "to": [
+        11.16,
+        15.29,
+        1.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-11-3",
+      "from": [
+        10.64,
+        12.66,
+        2.58
+      ],
+      "to": [
+        11.36,
+        12.83,
+        3.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-11-3",
+      "from": [
+        10.64,
+        12.83,
+        2.55
+      ],
+      "to": [
+        11.36,
+        15.08,
+        3.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-11-3",
+      "from": [
+        10.84,
+        15.08,
+        2.86
+      ],
+      "to": [
+        11.16,
+        15.54,
+        3.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-11-5",
+      "from": [
+        10.64,
+        12.66,
+        4.58
+      ],
+      "to": [
+        11.36,
+        12.83,
+        5.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-11-5",
+      "from": [
+        10.64,
+        12.83,
+        4.55
+      ],
+      "to": [
+        11.36,
+        15.33,
+        5.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-11-5",
+      "from": [
+        10.84,
+        15.33,
+        4.86
+      ],
+      "to": [
+        11.16,
+        15.79,
+        5.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-11-7",
+      "from": [
+        10.64,
+        12.66,
+        6.58
+      ],
+      "to": [
+        11.36,
+        12.83,
+        7.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-11-7",
+      "from": [
+        10.64,
+        12.83,
+        6.55
+      ],
+      "to": [
+        11.36,
+        14.83,
+        7.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-11-7",
+      "from": [
+        10.84,
+        14.83,
+        6.86
+      ],
+      "to": [
+        11.16,
+        15.29,
+        7.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-11-9",
+      "from": [
+        10.64,
+        12.66,
+        8.58
+      ],
+      "to": [
+        11.36,
+        12.83,
+        9.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-11-9",
+      "from": [
+        10.64,
+        12.83,
+        8.55
+      ],
+      "to": [
+        11.36,
+        15.08,
+        9.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-11-9",
+      "from": [
+        10.84,
+        15.08,
+        8.86
+      ],
+      "to": [
+        11.16,
+        15.54,
+        9.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-11-11",
+      "from": [
+        10.64,
+        12.66,
+        10.58
+      ],
+      "to": [
+        11.36,
+        12.83,
+        11.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-11-11",
+      "from": [
+        10.64,
+        12.83,
+        10.55
+      ],
+      "to": [
+        11.36,
+        15.33,
+        11.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-11-11",
+      "from": [
+        10.84,
+        15.33,
+        10.86
+      ],
+      "to": [
+        11.16,
+        15.79,
+        11.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-11-13",
+      "from": [
+        10.64,
+        12.66,
+        12.58
+      ],
+      "to": [
+        11.36,
+        12.83,
+        13.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-11-13",
+      "from": [
+        10.64,
+        12.83,
+        12.55
+      ],
+      "to": [
+        11.36,
+        14.83,
+        13.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-11-13",
+      "from": [
+        10.84,
+        14.83,
+        12.86
+      ],
+      "to": [
+        11.16,
+        15.29,
+        13.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    },
+    {
+      "name": "slot-11-15",
+      "from": [
+        10.64,
+        12.66,
+        14.58
+      ],
+      "to": [
+        11.36,
+        12.83,
+        15.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "flame-11-15",
+      "from": [
+        10.64,
+        12.83,
+        14.55
+      ],
+      "to": [
+        11.36,
+        15.08,
+        15.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 192
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 192
+        }
+      }
+    },
+    {
+      "name": "tip-11-15",
+      "from": [
+        10.84,
+        15.08,
+        14.86
+      ],
+      "to": [
+        11.16,
+        15.54,
+        15.31
+      ],
+      "faces": {
+        "north": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "east": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "south": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "west": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "up": {
+          "texture": "#flame",
+          "glow": 214
+        },
+        "down": {
+          "texture": "#flame",
+          "glow": 214
+        }
+      }
+    }
+  ]
+}

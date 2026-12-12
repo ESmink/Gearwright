@@ -1,0 +1,145 @@
+{
+  "code": "casting-channel",
+  "class": "GearwrightCastingChannel",
+  "entityClass": "GearwrightCastingChannel",
+  "variantgroups": [
+    {
+      "code": "style",
+      "states": [
+        "gutter",
+        "fork"
+      ]
+    },
+    {
+      "code": "facing",
+      "states": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    }
+  ],
+  "drawtype": "json",
+  "shapeInventoryByType": {
+    "*-gutter-*": { "base": "gearwright:block/foundry/gutter-inventory" },
+    "*-fork-*": { "base": "gearwright:block/foundry/fork-inventory" }
+  },
+  "shapeByType": {
+    "*-gutter-north": {
+      "base": "gearwright:block/foundry/gutter"
+    },
+    "*-gutter-east": {
+      "base": "gearwright:block/foundry/gutter",
+      "rotateY": -90
+    },
+    "*-gutter-south": {
+      "base": "gearwright:block/foundry/gutter",
+      "rotateY": -180
+    },
+    "*-gutter-west": {
+      "base": "gearwright:block/foundry/gutter",
+      "rotateY": -270
+    },
+    "*-fork-north": {
+      "base": "gearwright:block/foundry/fork"
+    },
+    "*-fork-east": {
+      "base": "gearwright:block/foundry/fork",
+      "rotateY": -90
+    },
+    "*-fork-south": {
+      "base": "gearwright:block/foundry/fork",
+      "rotateY": -180
+    },
+    "*-fork-west": {
+      "base": "gearwright:block/foundry/fork",
+      "rotateY": -270
+    }
+  },
+  "textures": {
+    "brick": {
+      "base": "game:block/clay/brick/fire3"
+    },
+    "iron": {
+      "base": "game:block/metal/sheet-plain/iron2"
+    },
+    "bronze": {
+      "base": "game:block/metal/sheet/tinbronze1"
+    },
+    "steel": {
+      "base": "game:block/metal/sheet/steel1"
+    },
+    "refractory": {
+      "base": "game:block/clay/refractory/tier1/side"
+    },
+    "coal": {
+      "base": "game:block/coal/charcoal"
+    },
+    "lining": {
+      "base": "game:block/clay/hardened/fire"
+    },
+    "hot": {
+      "base": "game:block/fire-orange"
+    }
+  },
+  "attributes": {
+    "handbook": {
+      "include": true,
+      "groupBy": [
+        "casting-channel-{style}-*"
+      ],
+      "extraSections": [
+        {
+          "title": "gearwright:handbook-title-how-to-use",
+          "text": "gearwright:handbook-casting-channel"
+        }
+      ]
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-north"
+    ],
+    "gearwright": [
+      "*-north"
+    ]
+  },
+  "blockmaterial": "Ceramic",
+  "resistance": 3,
+  "lightAbsorption": 0,
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "collisionSelectionBox": {
+    "x1": 0.02,
+    "y1": 0,
+    "z1": 0.02,
+    "x2": 0.98,
+    "y2": 0.66,
+    "z2": 0.98
+  },
+  "sounds": {
+    "place": "game:block/ceramicplace",
+    "hit": "game:block/heavymetal-hit",
+    "break": "game:block/heavymetal-hit2"
+  },
+  "maxstacksize": 32,
+  "dropsByType": {
+    "*-gutter-*": [
+      {
+        "type": "block",
+        "code": "gearwright:casting-channel-gutter-north"
+      }
+    ],
+    "*-fork-*": [
+      {
+        "type": "block",
+        "code": "gearwright:casting-channel-fork-north"
+      }
+    ]
+  }
+}

@@ -17,6 +17,7 @@ internal sealed class MechanicalLoadTerminal : IMechanicalPowerNode
     }
 
     public MechanicalNetwork? Network { get; private set; }
+    public float WorkResistance { get; set; }
     public float GearedRatio { get; set; } = 1;
     public float OverheatValue { get; set; }
 
@@ -24,7 +25,7 @@ internal sealed class MechanicalLoadTerminal : IMechanicalPowerNode
 
     public float GetTorque(long tick, float speed, out float resistance)
     {
-        resistance = shaftResistance;
+        resistance = shaftResistance + WorkResistance;
         return 0;
     }
 

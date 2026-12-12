@@ -1,0 +1,8192 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "timber": "game:block/wood/debarked/oak",
+    "boards": "game:block/wood/planks/oak1",
+    "iron": "game:block/metal/sheet/iron4",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "copper": "game:block/metal/sheet/copper1",
+    "masonry": "game:block/stone/cobblestone/granite1",
+    "wetwood": "game:block/wood/planks/aged1",
+    "sand": "game:block/stone/gravel/granite",
+    "heavy": "game:block/stone/gravel/slate",
+    "water": "game:block/liquid/waterportion"
+  },
+  "elements": [
+    {
+      "name": "trestle-0-near",
+      "from": [
+        2.15,
+        0,
+        13.8
+      ],
+      "to": [
+        2.15,
+        0,
+        13.8
+      ],
+      "rotationOrigin": [
+        2.15,
+        0,
+        13.8
+      ],
+      "children": [
+        {
+          "name": "trestle-0-near-foot",
+          "from": [
+            -1.4,
+            0,
+            -1.22
+          ],
+          "to": [
+            1.4,
+            0.6,
+            1.22
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-0-near-leg",
+          "from": [
+            -0.99,
+            0.6,
+            -0.93
+          ],
+          "to": [
+            0.99,
+            5.0,
+            0.93
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-0-near-shoe",
+          "from": [
+            -1.05,
+            0.65,
+            -0.99
+          ],
+          "to": [
+            1.05,
+            1.16,
+            0.99
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "trestle-0-far",
+      "from": [
+        2.15,
+        0,
+        2.2
+      ],
+      "to": [
+        2.15,
+        0,
+        2.2
+      ],
+      "rotationOrigin": [
+        2.15,
+        0,
+        2.2
+      ],
+      "children": [
+        {
+          "name": "trestle-0-far-foot",
+          "from": [
+            -1.4,
+            0,
+            -1.22
+          ],
+          "to": [
+            1.4,
+            0.6,
+            1.22
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-0-far-leg",
+          "from": [
+            -0.99,
+            0.6,
+            -0.93
+          ],
+          "to": [
+            0.99,
+            5.0,
+            0.93
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-0-far-shoe",
+          "from": [
+            -1.05,
+            0.65,
+            -0.99
+          ],
+          "to": [
+            1.05,
+            1.16,
+            0.99
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tie-0",
+      "from": [
+        1.15,
+        4.9,
+        1.02
+      ],
+      "to": [
+        3.15,
+        5.65,
+        14.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boards"
+        },
+        "east": {
+          "texture": "#boards"
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "west": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "down": {
+          "texture": "#boards"
+        }
+      }
+    },
+    {
+      "name": "trestle-1-near",
+      "from": [
+        16.0,
+        0,
+        13.8
+      ],
+      "to": [
+        16.0,
+        0,
+        13.8
+      ],
+      "rotationOrigin": [
+        16.0,
+        0,
+        13.8
+      ],
+      "children": [
+        {
+          "name": "trestle-1-near-foot",
+          "from": [
+            -1.4,
+            0,
+            -1.22
+          ],
+          "to": [
+            1.4,
+            0.6,
+            1.22
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-1-near-leg",
+          "from": [
+            -0.99,
+            0.6,
+            -0.93
+          ],
+          "to": [
+            0.99,
+            5.0,
+            0.93
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-1-near-shoe",
+          "from": [
+            -1.05,
+            0.65,
+            -0.99
+          ],
+          "to": [
+            1.05,
+            1.16,
+            0.99
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "trestle-1-far",
+      "from": [
+        16.0,
+        0,
+        2.2
+      ],
+      "to": [
+        16.0,
+        0,
+        2.2
+      ],
+      "rotationOrigin": [
+        16.0,
+        0,
+        2.2
+      ],
+      "children": [
+        {
+          "name": "trestle-1-far-foot",
+          "from": [
+            -1.4,
+            0,
+            -1.22
+          ],
+          "to": [
+            1.4,
+            0.6,
+            1.22
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-1-far-leg",
+          "from": [
+            -0.99,
+            0.6,
+            -0.93
+          ],
+          "to": [
+            0.99,
+            5.0,
+            0.93
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-1-far-shoe",
+          "from": [
+            -1.05,
+            0.65,
+            -0.99
+          ],
+          "to": [
+            1.05,
+            1.16,
+            0.99
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tie-1",
+      "from": [
+        15.0,
+        4.9,
+        1.02
+      ],
+      "to": [
+        17.0,
+        5.65,
+        14.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boards"
+        },
+        "east": {
+          "texture": "#boards"
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "west": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "down": {
+          "texture": "#boards"
+        }
+      }
+    },
+    {
+      "name": "trestle-2-near",
+      "from": [
+        29.85,
+        0,
+        13.8
+      ],
+      "to": [
+        29.85,
+        0,
+        13.8
+      ],
+      "rotationOrigin": [
+        29.85,
+        0,
+        13.8
+      ],
+      "children": [
+        {
+          "name": "trestle-2-near-foot",
+          "from": [
+            -1.4,
+            0,
+            -1.22
+          ],
+          "to": [
+            1.4,
+            0.6,
+            1.22
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-2-near-leg",
+          "from": [
+            -0.99,
+            0.6,
+            -0.93
+          ],
+          "to": [
+            0.99,
+            5.0,
+            0.93
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-2-near-shoe",
+          "from": [
+            -1.05,
+            0.65,
+            -0.99
+          ],
+          "to": [
+            1.05,
+            1.16,
+            0.99
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "trestle-2-far",
+      "from": [
+        29.85,
+        0,
+        2.2
+      ],
+      "to": [
+        29.85,
+        0,
+        2.2
+      ],
+      "rotationOrigin": [
+        29.85,
+        0,
+        2.2
+      ],
+      "children": [
+        {
+          "name": "trestle-2-far-foot",
+          "from": [
+            -1.4,
+            0,
+            -1.22
+          ],
+          "to": [
+            1.4,
+            0.6,
+            1.22
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-2-far-leg",
+          "from": [
+            -0.99,
+            0.6,
+            -0.93
+          ],
+          "to": [
+            0.99,
+            5.0,
+            0.93
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "trestle-2-far-shoe",
+          "from": [
+            -1.05,
+            0.65,
+            -0.99
+          ],
+          "to": [
+            1.05,
+            1.16,
+            0.99
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tie-2",
+      "from": [
+        28.85,
+        4.9,
+        1.02
+      ],
+      "to": [
+        30.85,
+        5.65,
+        14.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boards"
+        },
+        "east": {
+          "texture": "#boards"
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "west": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "down": {
+          "texture": "#boards"
+        }
+      }
+    },
+    {
+      "name": "bench-rail-0",
+      "from": [
+        0.7,
+        3.1,
+        13.18
+      ],
+      "to": [
+        31.3,
+        4.9,
+        14.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "inlet-knee-0",
+      "from": [
+        2.3,
+        1.3,
+        13.8
+      ],
+      "to": [
+        2.3,
+        1.3,
+        13.8
+      ],
+      "rotationOrigin": [
+        2.3,
+        1.3,
+        13.8
+      ],
+      "rotationX": 29.8989018386,
+      "rotationY": -90.0,
+      "children": [
+        {
+          "name": "inlet-knee-0-bar",
+          "from": [
+            -0.375,
+            -0.425,
+            -4.614108798
+          ],
+          "to": [
+            0.375,
+            0.425,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "outlet-knee-0",
+      "from": [
+        29.7,
+        1.3,
+        13.8
+      ],
+      "to": [
+        29.7,
+        1.3,
+        13.8
+      ],
+      "rotationOrigin": [
+        29.7,
+        1.3,
+        13.8
+      ],
+      "rotationX": 29.8989018386,
+      "rotationY": 90.0,
+      "children": [
+        {
+          "name": "outlet-knee-0-bar",
+          "from": [
+            -0.375,
+            -0.425,
+            -4.614108798
+          ],
+          "to": [
+            0.375,
+            0.425,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "peg-0-2.15",
+      "from": [
+        1.97,
+        3.8,
+        12.8
+      ],
+      "to": [
+        2.33,
+        4.17,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "peg-0-16.0",
+      "from": [
+        15.82,
+        3.8,
+        12.8
+      ],
+      "to": [
+        16.18,
+        4.17,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "peg-0-29.85",
+      "from": [
+        29.67,
+        3.8,
+        12.8
+      ],
+      "to": [
+        30.03,
+        4.17,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "bench-rail-1",
+      "from": [
+        0.7,
+        3.1,
+        1.58
+      ],
+      "to": [
+        31.3,
+        4.9,
+        2.82
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "inlet-knee-1",
+      "from": [
+        2.3,
+        1.3,
+        2.2
+      ],
+      "to": [
+        2.3,
+        1.3,
+        2.2
+      ],
+      "rotationOrigin": [
+        2.3,
+        1.3,
+        2.2
+      ],
+      "rotationX": 29.8989018386,
+      "rotationY": -90.0,
+      "children": [
+        {
+          "name": "inlet-knee-1-bar",
+          "from": [
+            -0.375,
+            -0.425,
+            -4.614108798
+          ],
+          "to": [
+            0.375,
+            0.425,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "outlet-knee-1",
+      "from": [
+        29.7,
+        1.3,
+        2.2
+      ],
+      "to": [
+        29.7,
+        1.3,
+        2.2
+      ],
+      "rotationOrigin": [
+        29.7,
+        1.3,
+        2.2
+      ],
+      "rotationX": 29.8989018386,
+      "rotationY": 90.0,
+      "children": [
+        {
+          "name": "outlet-knee-1-bar",
+          "from": [
+            -0.375,
+            -0.425,
+            -4.614108798
+          ],
+          "to": [
+            0.375,
+            0.425,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "peg-1-2.15",
+      "from": [
+        1.97,
+        3.8,
+        1.2
+      ],
+      "to": [
+        2.33,
+        4.17,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "peg-1-16.0",
+      "from": [
+        15.82,
+        3.8,
+        1.2
+      ],
+      "to": [
+        16.18,
+        4.17,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "peg-1-29.85",
+      "from": [
+        29.67,
+        3.8,
+        1.2
+      ],
+      "to": [
+        30.03,
+        4.17,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "slide-bed-0",
+      "from": [
+        2.0,
+        5.65,
+        11.64
+      ],
+      "to": [
+        22.97,
+        6.12,
+        12.86
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "wear-strip-0",
+      "from": [
+        2.0,
+        6.12,
+        11.73
+      ],
+      "to": [
+        22.97,
+        6.32,
+        12.77
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "name": "slide-bed-1",
+      "from": [
+        2.0,
+        5.65,
+        3.29
+      ],
+      "to": [
+        22.97,
+        6.12,
+        4.51
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "wear-strip-1",
+      "from": [
+        2.0,
+        6.12,
+        3.38
+      ],
+      "to": [
+        22.97,
+        6.32,
+        4.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "name": "carriage",
+      "from": [
+        0,
+        0,
+        16.0
+      ],
+      "to": [
+        0,
+        0,
+        16.0
+      ],
+      "rotationOrigin": [
+        0,
+        0,
+        16.0
+      ],
+      "children": [
+        {
+          "name": "carriage-pin-shoe",
+          "from": [
+            8.0,
+            8.0,
+            0
+          ],
+          "to": [
+            8.0,
+            8.0,
+            0
+          ],
+          "rotationOrigin": [
+            8.0,
+            8.0,
+            0
+          ],
+          "children": [
+            {
+              "name": "carriage-pin-shoe-slider",
+              "from": [
+                -0.34,
+                -0.34,
+                -1.41
+              ],
+              "to": [
+                0.34,
+                0.34,
+                -0.68
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "carriage-yoke-left",
+          "from": [
+            7.22,
+            6.54,
+            -1.46
+          ],
+          "to": [
+            7.65,
+            9.46,
+            -0.63
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "carriage-yoke-right",
+          "from": [
+            8.35,
+            6.54,
+            -1.46
+          ],
+          "to": [
+            8.78,
+            9.46,
+            -0.63
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "carriage-slot-end-0",
+          "from": [
+            7.22,
+            6.17,
+            -1.46
+          ],
+          "to": [
+            8.78,
+            6.54,
+            -0.63
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "carriage-slot-end-1",
+          "from": [
+            7.22,
+            9.46,
+            -1.46
+          ],
+          "to": [
+            8.78,
+            9.83,
+            -0.63
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "carriage-drawbar",
+          "from": [
+            8.78,
+            7.64,
+            -1.41
+          ],
+          "to": [
+            13.5,
+            8.36,
+            -0.68
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "carriage-drawbar-heel",
+          "from": [
+            12.55,
+            6.77,
+            -4.03
+          ],
+          "to": [
+            13.5,
+            8.36,
+            -0.68
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "carriage-upper-tray-cross-tie",
+          "from": [
+            15.25,
+            6.77,
+            -15.1
+          ],
+          "to": [
+            16.45,
+            7.24,
+            -0.92
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "carriage-runner-0",
+          "from": [
+            3.8,
+            6.32,
+            -4.21
+          ],
+          "to": [
+            21.4,
+            6.78,
+            -3.29
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "carriage-seat-0-0-0",
+          "from": [
+            4.22,
+            6.78,
+            -4.19
+          ],
+          "to": [
+            5.18,
+            12.2643662531,
+            -3.31
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "carriage-upper-upright-0",
+          "from": [
+            15.35,
+            7.24,
+            -1.73
+          ],
+          "to": [
+            16.25,
+            11.4331786405,
+            -1.01
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "carriage-upper-cap-0",
+          "from": [
+            15.33,
+            10.9731786405,
+            -4.11
+          ],
+          "to": [
+            16.27,
+            11.4881786405,
+            -1.01
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "carriage-seat-0-1-0",
+          "from": [
+            13.82,
+            6.78,
+            -4.19
+          ],
+          "to": [
+            14.78,
+            9.3119943322,
+            -3.31
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "carriage-seat-0-1-1",
+          "from": [
+            20.22,
+            6.78,
+            -4.19
+          ],
+          "to": [
+            21.18,
+            8.8644627357,
+            -3.31
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "carriage-runner-1",
+          "from": [
+            3.8,
+            6.32,
+            -12.56
+          ],
+          "to": [
+            21.4,
+            6.78,
+            -11.64
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "carriage-seat-1-0-0",
+          "from": [
+            4.22,
+            6.78,
+            -12.54
+          ],
+          "to": [
+            5.18,
+            12.2643662531,
+            -11.66
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "carriage-upper-upright-1",
+          "from": [
+            15.35,
+            7.24,
+            -15.01
+          ],
+          "to": [
+            16.25,
+            11.4331786405,
+            -14.29
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "carriage-upper-cap-1",
+          "from": [
+            15.33,
+            10.9731786405,
+            -15.01
+          ],
+          "to": [
+            16.27,
+            11.4881786405,
+            -11.74
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "carriage-seat-1-1-0",
+          "from": [
+            13.82,
+            6.78,
+            -12.54
+          ],
+          "to": [
+            14.78,
+            8.7281054524,
+            -11.66
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "carriage-seat-1-1-1",
+          "from": [
+            20.22,
+            6.78,
+            -12.54
+          ],
+          "to": [
+            21.18,
+            8.280573856,
+            -11.66
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "carriage-deck-1",
+          "from": [
+            3.0,
+            13.05,
+            -2.0
+          ],
+          "to": [
+            3.0,
+            13.05,
+            -2.0
+          ],
+          "rotationOrigin": [
+            3.0,
+            13.05,
+            -2.0
+          ],
+          "rotationZ": -4.0,
+          "children": [
+            {
+              "name": "carriage-deck-1-lining-0",
+              "from": [
+                0,
+                -0.72,
+                -12.0
+              ],
+              "to": [
+                7.55,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#wetwood"
+                },
+                "east": {
+                  "texture": "#wetwood"
+                },
+                "south": {
+                  "texture": "#wetwood"
+                },
+                "west": {
+                  "texture": "#wetwood"
+                },
+                "up": {
+                  "texture": "#wetwood"
+                },
+                "down": {
+                  "texture": "#wetwood"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-lining-1",
+              "from": [
+                7.55,
+                -0.72,
+                -12.0
+              ],
+              "to": [
+                15.1,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#wetwood"
+                },
+                "east": {
+                  "texture": "#wetwood"
+                },
+                "south": {
+                  "texture": "#wetwood"
+                },
+                "west": {
+                  "texture": "#wetwood"
+                },
+                "up": {
+                  "texture": "#wetwood"
+                },
+                "down": {
+                  "texture": "#wetwood"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-near-rail",
+              "from": [
+                0,
+                -0.98,
+                -0.33
+              ],
+              "to": [
+                15.1,
+                0.68,
+                0.13
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#timber"
+                },
+                "east": {
+                  "texture": "#timber"
+                },
+                "south": {
+                  "texture": "#timber"
+                },
+                "west": {
+                  "texture": "#timber"
+                },
+                "up": {
+                  "texture": "#timber"
+                },
+                "down": {
+                  "texture": "#timber"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-near-strap-0",
+              "from": [
+                1.5,
+                -0.99,
+                -0.38
+              ],
+              "to": [
+                1.94,
+                0.73,
+                0.19
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-near-strap-1",
+              "from": [
+                7.852,
+                -0.99,
+                -0.38
+              ],
+              "to": [
+                8.292,
+                0.73,
+                0.19
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-near-strap-2",
+              "from": [
+                13.6,
+                -0.99,
+                -0.38
+              ],
+              "to": [
+                14.04,
+                0.73,
+                0.19
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-far-rail",
+              "from": [
+                0,
+                -0.98,
+                -12.14
+              ],
+              "to": [
+                15.1,
+                0.68,
+                -11.68
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#timber"
+                },
+                "east": {
+                  "texture": "#timber"
+                },
+                "south": {
+                  "texture": "#timber"
+                },
+                "west": {
+                  "texture": "#timber"
+                },
+                "up": {
+                  "texture": "#timber"
+                },
+                "down": {
+                  "texture": "#timber"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-far-strap-0",
+              "from": [
+                1.5,
+                -0.99,
+                -12.19
+              ],
+              "to": [
+                1.94,
+                0.73,
+                -11.62
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-far-strap-1",
+              "from": [
+                7.852,
+                -0.99,
+                -12.19
+              ],
+              "to": [
+                8.292,
+                0.73,
+                -11.62
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-far-strap-2",
+              "from": [
+                13.6,
+                -0.99,
+                -12.19
+              ],
+              "to": [
+                14.04,
+                0.73,
+                -11.62
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-riffle-0",
+              "from": [
+                0.35,
+                0,
+                -0.97
+              ],
+              "to": [
+                14.3,
+                0.43,
+                -0.64
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-riffle-1",
+              "from": [
+                0.35,
+                0,
+                -3.08
+              ],
+              "to": [
+                13.4242,
+                0.43,
+                -2.75
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-riffle-2",
+              "from": [
+                0.35,
+                0,
+                -5.19
+              ],
+              "to": [
+                12.5484,
+                0.43,
+                -4.86
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-riffle-3",
+              "from": [
+                0.35,
+                0,
+                -7.3
+              ],
+              "to": [
+                11.6726,
+                0.43,
+                -6.97
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-riffle-4",
+              "from": [
+                0.35,
+                0,
+                -9.41
+              ],
+              "to": [
+                10.7968,
+                0.43,
+                -9.08
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-1-overflow-lip",
+              "from": [
+                14.45,
+                -0.78,
+                -11.63
+              ],
+              "to": [
+                15.6,
+                -0.58,
+                -0.34
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "carriage-deck-2",
+          "from": [
+            12.6,
+            10.22,
+            -2.0
+          ],
+          "to": [
+            12.6,
+            10.22,
+            -2.0
+          ],
+          "rotationOrigin": [
+            12.6,
+            10.22,
+            -2.0
+          ],
+          "rotationX": -4.0,
+          "rotationZ": -4.0,
+          "children": [
+            {
+              "name": "carriage-deck-2-lining-0",
+              "from": [
+                0,
+                -0.72,
+                -10.48
+              ],
+              "to": [
+                6.45,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#wetwood"
+                },
+                "east": {
+                  "texture": "#wetwood"
+                },
+                "south": {
+                  "texture": "#wetwood"
+                },
+                "west": {
+                  "texture": "#wetwood"
+                },
+                "up": {
+                  "texture": "#wetwood"
+                },
+                "down": {
+                  "texture": "#wetwood"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-lining-1",
+              "from": [
+                6.45,
+                -0.72,
+                -10.48
+              ],
+              "to": [
+                12.9,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#wetwood"
+                },
+                "east": {
+                  "texture": "#wetwood"
+                },
+                "south": {
+                  "texture": "#wetwood"
+                },
+                "west": {
+                  "texture": "#wetwood"
+                },
+                "up": {
+                  "texture": "#wetwood"
+                },
+                "down": {
+                  "texture": "#wetwood"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-near-rail",
+              "from": [
+                0,
+                -0.98,
+                -0.33
+              ],
+              "to": [
+                12.9,
+                0.68,
+                0.13
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#timber"
+                },
+                "east": {
+                  "texture": "#timber"
+                },
+                "south": {
+                  "texture": "#timber"
+                },
+                "west": {
+                  "texture": "#timber"
+                },
+                "up": {
+                  "texture": "#timber"
+                },
+                "down": {
+                  "texture": "#timber"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-near-strap-0",
+              "from": [
+                1.5,
+                -0.99,
+                -0.38
+              ],
+              "to": [
+                1.94,
+                0.73,
+                0.19
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-near-strap-1",
+              "from": [
+                6.708,
+                -0.99,
+                -0.38
+              ],
+              "to": [
+                7.148,
+                0.73,
+                0.19
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-near-strap-2",
+              "from": [
+                11.4,
+                -0.99,
+                -0.38
+              ],
+              "to": [
+                11.84,
+                0.73,
+                0.19
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-waste-weir",
+              "from": [
+                0,
+                -0.96,
+                -10.81
+              ],
+              "to": [
+                12.9,
+                0.04,
+                -10.48
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#timber"
+                },
+                "east": {
+                  "texture": "#timber"
+                },
+                "south": {
+                  "texture": "#timber"
+                },
+                "west": {
+                  "texture": "#timber"
+                },
+                "up": {
+                  "texture": "#timber"
+                },
+                "down": {
+                  "texture": "#timber"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-launder-invert",
+              "from": [
+                0.1,
+                -0.85,
+                -12.03
+              ],
+              "to": [
+                13.6,
+                -0.6,
+                -10.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-launder-curb",
+              "from": [
+                0.1,
+                -0.6,
+                -12.03
+              ],
+              "to": [
+                13.6,
+                0.16,
+                -11.79
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-riffle-0",
+              "from": [
+                0.35,
+                0,
+                -0.97
+              ],
+              "to": [
+                12.1,
+                0.43,
+                -0.64
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-riffle-1",
+              "from": [
+                0.35,
+                0,
+                -2.15875
+              ],
+              "to": [
+                11.3518,
+                0.43,
+                -1.82875
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-riffle-2",
+              "from": [
+                0.35,
+                0,
+                -3.3475
+              ],
+              "to": [
+                10.6036,
+                0.43,
+                -3.0175
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-riffle-3",
+              "from": [
+                0.35,
+                0,
+                -4.53625
+              ],
+              "to": [
+                9.8554,
+                0.43,
+                -4.20625
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-riffle-4",
+              "from": [
+                0.35,
+                0,
+                -5.725
+              ],
+              "to": [
+                9.1072,
+                0.43,
+                -5.395
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-riffle-5",
+              "from": [
+                0.35,
+                0,
+                -6.91375
+              ],
+              "to": [
+                8.359,
+                0.43,
+                -6.58375
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-riffle-6",
+              "from": [
+                0.35,
+                0,
+                -8.1025
+              ],
+              "to": [
+                7.6108,
+                0.43,
+                -7.7725
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-riffle-7",
+              "from": [
+                0.35,
+                0,
+                -9.29125
+              ],
+              "to": [
+                6.8626,
+                0.43,
+                -8.96125
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "carriage-deck-2-outlet-divider",
+              "from": [
+                8.3,
+                0,
+                -6.04
+              ],
+              "to": [
+                13.22,
+                0.72,
+                -5.68
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#copper"
+                },
+                "east": {
+                  "texture": "#copper"
+                },
+                "south": {
+                  "texture": "#copper"
+                },
+                "west": {
+                  "texture": "#copper"
+                },
+                "up": {
+                  "texture": "#copper"
+                },
+                "down": {
+                  "texture": "#copper"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bearing-cross-tie",
+      "from": [
+        6.85,
+        4.9,
+        1.7
+      ],
+      "to": [
+        9.15,
+        5.65,
+        12.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "bearing-tie-seat",
+      "from": [
+        6.85,
+        4.45,
+        12.05
+      ],
+      "to": [
+        9.15,
+        4.9,
+        13.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boards"
+        },
+        "east": {
+          "texture": "#boards"
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "west": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "down": {
+          "texture": "#boards"
+        }
+      }
+    },
+    {
+      "name": "near-bearing-stool",
+      "from": [
+        6.95,
+        5.65,
+        9.45
+      ],
+      "to": [
+        9.05,
+        6.93,
+        11.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boards"
+        },
+        "east": {
+          "texture": "#boards"
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "west": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "down": {
+          "texture": "#boards"
+        }
+      }
+    },
+    {
+      "name": "near-shaft-bush",
+      "from": [
+        8.0,
+        8.0,
+        10.25
+      ],
+      "to": [
+        8.0,
+        8.0,
+        10.25
+      ],
+      "rotationOrigin": [
+        8.0,
+        8.0,
+        10.25
+      ],
+      "children": [
+        {
+          "name": "near-shaft-bush-0",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "near-shaft-bush-1",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "near-shaft-bush-2",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "near-shaft-bush-3",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "near-shaft-bush-4",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "near-shaft-bush-5",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "near-shaft-bush-6",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "near-shaft-bush-7",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "far-bearing-stool",
+      "from": [
+        6.95,
+        5.65,
+        5.0
+      ],
+      "to": [
+        9.05,
+        6.93,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boards"
+        },
+        "east": {
+          "texture": "#boards"
+        },
+        "south": {
+          "texture": "#boards"
+        },
+        "west": {
+          "texture": "#boards"
+        },
+        "up": {
+          "texture": "#boards"
+        },
+        "down": {
+          "texture": "#boards"
+        }
+      }
+    },
+    {
+      "name": "far-shaft-bush",
+      "from": [
+        8.0,
+        8.0,
+        5.8
+      ],
+      "to": [
+        8.0,
+        8.0,
+        5.8
+      ],
+      "rotationOrigin": [
+        8.0,
+        8.0,
+        5.8
+      ],
+      "children": [
+        {
+          "name": "far-shaft-bush-0",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "far-shaft-bush-1",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "far-shaft-bush-2",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "far-shaft-bush-3",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "far-shaft-bush-4",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "far-shaft-bush-5",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "far-shaft-bush-6",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "far-shaft-bush-7",
+          "from": [
+            -0.4556349186,
+            0.77,
+            -0.775
+          ],
+          "to": [
+            0.4556349186,
+            1.1,
+            0.775
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "crank",
+      "from": [
+        8.0,
+        8.0,
+        16.0
+      ],
+      "to": [
+        8.0,
+        8.0,
+        16.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        8.0,
+        16.0
+      ],
+      "children": [
+        {
+          "name": "crank-axle",
+          "from": [
+            -0.54,
+            -0.54,
+            -16.0
+          ],
+          "to": [
+            0.54,
+            0.54,
+            -2.45
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "crank-keeper-0",
+          "from": [
+            0,
+            0,
+            -4.8
+          ],
+          "to": [
+            0,
+            0,
+            -4.8
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            -4.8
+          ],
+          "children": [
+            {
+              "name": "crank-keeper-0-0",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-0-1",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 45.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-0-2",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 90.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-0-3",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 135.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-0-4",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 180.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-0-5",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 225.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-0-6",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 270.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-0-7",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 315.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "crank-keeper-1",
+          "from": [
+            0,
+            0,
+            -11.15
+          ],
+          "to": [
+            0,
+            0,
+            -11.15
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            -11.15
+          ],
+          "children": [
+            {
+              "name": "crank-keeper-1-0",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-1-1",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 45.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-1-2",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 90.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-1-3",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 135.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-1-4",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 180.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-1-5",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 225.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-1-6",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 270.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-keeper-1-7",
+              "from": [
+                -0.4142135624,
+                0.55,
+                -0.15
+              ],
+              "to": [
+                0.4142135624,
+                1.0,
+                0.15
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 315.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "crank-drive-tenon",
+          "from": [
+            -0.76,
+            -0.76,
+            -16.0
+          ],
+          "to": [
+            0.76,
+            0.76,
+            -14.3
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "crank-wheel-band",
+          "from": [
+            0,
+            0,
+            -2.25
+          ],
+          "to": [
+            0,
+            0,
+            -2.25
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            -2.25
+          ],
+          "children": [
+            {
+              "name": "crank-wheel-band-0",
+              "from": [
+                -1.1680822459,
+                2.5,
+                -0.36
+              ],
+              "to": [
+                1.1680822459,
+                2.82,
+                0.36
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-band-1",
+              "from": [
+                -1.1680822459,
+                2.5,
+                -0.36
+              ],
+              "to": [
+                1.1680822459,
+                2.82,
+                0.36
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 45.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-band-2",
+              "from": [
+                -1.1680822459,
+                2.5,
+                -0.36
+              ],
+              "to": [
+                1.1680822459,
+                2.82,
+                0.36
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 90.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-band-3",
+              "from": [
+                -1.1680822459,
+                2.5,
+                -0.36
+              ],
+              "to": [
+                1.1680822459,
+                2.82,
+                0.36
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 135.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-band-4",
+              "from": [
+                -1.1680822459,
+                2.5,
+                -0.36
+              ],
+              "to": [
+                1.1680822459,
+                2.82,
+                0.36
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 180.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-band-5",
+              "from": [
+                -1.1680822459,
+                2.5,
+                -0.36
+              ],
+              "to": [
+                1.1680822459,
+                2.82,
+                0.36
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 225.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-band-6",
+              "from": [
+                -1.1680822459,
+                2.5,
+                -0.36
+              ],
+              "to": [
+                1.1680822459,
+                2.82,
+                0.36
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 270.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-band-7",
+              "from": [
+                -1.1680822459,
+                2.5,
+                -0.36
+              ],
+              "to": [
+                1.1680822459,
+                2.82,
+                0.36
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 315.0,
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "crank-wheel-felloe",
+          "from": [
+            0,
+            0,
+            -2.25
+          ],
+          "to": [
+            0,
+            0,
+            -2.25
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            -2.25
+          ],
+          "children": [
+            {
+              "name": "crank-wheel-felloe-0",
+              "from": [
+                -1.0479603128,
+                2.11,
+                -0.345
+              ],
+              "to": [
+                1.0479603128,
+                2.53,
+                0.345
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-felloe-1",
+              "from": [
+                -1.0479603128,
+                2.11,
+                -0.345
+              ],
+              "to": [
+                1.0479603128,
+                2.53,
+                0.345
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 45.0,
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-felloe-2",
+              "from": [
+                -1.0479603128,
+                2.11,
+                -0.345
+              ],
+              "to": [
+                1.0479603128,
+                2.53,
+                0.345
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 90.0,
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-felloe-3",
+              "from": [
+                -1.0479603128,
+                2.11,
+                -0.345
+              ],
+              "to": [
+                1.0479603128,
+                2.53,
+                0.345
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 135.0,
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-felloe-4",
+              "from": [
+                -1.0479603128,
+                2.11,
+                -0.345
+              ],
+              "to": [
+                1.0479603128,
+                2.53,
+                0.345
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 180.0,
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-felloe-5",
+              "from": [
+                -1.0479603128,
+                2.11,
+                -0.345
+              ],
+              "to": [
+                1.0479603128,
+                2.53,
+                0.345
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 225.0,
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-felloe-6",
+              "from": [
+                -1.0479603128,
+                2.11,
+                -0.345
+              ],
+              "to": [
+                1.0479603128,
+                2.53,
+                0.345
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 270.0,
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            },
+            {
+              "name": "crank-wheel-felloe-7",
+              "from": [
+                -1.0479603128,
+                2.11,
+                -0.345
+              ],
+              "to": [
+                1.0479603128,
+                2.53,
+                0.345
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 315.0,
+              "faces": {
+                "north": {
+                  "texture": "#boards"
+                },
+                "east": {
+                  "texture": "#boards"
+                },
+                "south": {
+                  "texture": "#boards"
+                },
+                "west": {
+                  "texture": "#boards"
+                },
+                "up": {
+                  "texture": "#boards"
+                },
+                "down": {
+                  "texture": "#boards"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "crank-spoke-0",
+          "from": [
+            -0.27,
+            -2.26,
+            -2.53
+          ],
+          "to": [
+            0.27,
+            2.26,
+            -1.96
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            -2.25
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "crank-spoke-1",
+          "from": [
+            -0.27,
+            -2.26,
+            -2.53
+          ],
+          "to": [
+            0.27,
+            2.26,
+            -1.96
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            -2.25
+          ],
+          "rotationZ": 60.0,
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "crank-spoke-2",
+          "from": [
+            -0.27,
+            -2.26,
+            -2.53
+          ],
+          "to": [
+            0.27,
+            2.26,
+            -1.96
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            -2.25
+          ],
+          "rotationZ": 120.0,
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "crank-keyed-hub",
+          "from": [
+            -0.8,
+            -0.83,
+            -2.7
+          ],
+          "to": [
+            0.8,
+            1.16,
+            -1.69
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "crank-pin",
+          "from": [
+            -0.21,
+            0.51,
+            -1.69
+          ],
+          "to": [
+            0.21,
+            0.93,
+            -0.44
+          ],
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "feed-shoe",
+      "from": [
+        0.05,
+        15.8,
+        14.0
+      ],
+      "to": [
+        0.05,
+        15.8,
+        14.0
+      ],
+      "rotationOrigin": [
+        0.05,
+        15.8,
+        14.0
+      ],
+      "rotationZ": -6.5,
+      "children": [
+        {
+          "name": "feed-shoe-sole",
+          "from": [
+            0,
+            -0.44,
+            -12.0
+          ],
+          "to": [
+            12.45,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "feed-shoe-cheek-0",
+          "from": [
+            0,
+            0,
+            -0.48
+          ],
+          "to": [
+            12.45,
+            1.13,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "feed-shoe-lip-0",
+          "from": [
+            0,
+            1.13,
+            -0.53
+          ],
+          "to": [
+            12.45,
+            1.36,
+            0.05
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "feed-shoe-cheek-1",
+          "from": [
+            0,
+            0,
+            -12.0
+          ],
+          "to": [
+            12.45,
+            1.13,
+            -11.52
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "feed-shoe-lip-1",
+          "from": [
+            0,
+            1.13,
+            -12.05
+          ],
+          "to": [
+            12.45,
+            1.36,
+            -11.47
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "feed-shoe-wear-apron",
+          "from": [
+            10.6,
+            0.014,
+            -11.52
+          ],
+          "to": [
+            12.5,
+            0.19,
+            -0.48
+          ],
+          "faces": {
+            "north": {
+              "texture": "#copper"
+            },
+            "east": {
+              "texture": "#copper"
+            },
+            "south": {
+              "texture": "#copper"
+            },
+            "west": {
+              "texture": "#copper"
+            },
+            "up": {
+              "texture": "#copper"
+            },
+            "down": {
+              "texture": "#copper"
+            }
+          }
+        },
+        {
+          "name": "feed-shoe-edge-bearer-0",
+          "from": [
+            0.44,
+            -0.85,
+            0.17
+          ],
+          "to": [
+            10.65,
+            -0.42,
+            1.31
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        },
+        {
+          "name": "feed-shoe-edge-bearer-1",
+          "from": [
+            0.44,
+            -0.85,
+            -12.72
+          ],
+          "to": [
+            10.65,
+            -0.42,
+            -11.58
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "inlet-upright-0",
+      "from": [
+        0.95,
+        5.65,
+        14.06
+      ],
+      "to": [
+        1.95,
+        15.47,
+        14.84
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "inlet-cleat-0",
+      "from": [
+        1.1,
+        14.8,
+        13.72
+      ],
+      "to": [
+        4.6,
+        15.14,
+        15.19
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "inlet-kneebrace-0",
+      "from": [
+        1.57,
+        10.0,
+        14.68
+      ],
+      "to": [
+        1.57,
+        10.0,
+        14.68
+      ],
+      "rotationOrigin": [
+        1.57,
+        10.0,
+        14.68
+      ],
+      "rotationX": 31.0336293993,
+      "rotationY": -90.0,
+      "children": [
+        {
+          "name": "inlet-kneebrace-0-bar",
+          "from": [
+            -0.31,
+            -0.38,
+            -8.4377366633
+          ],
+          "to": [
+            0.31,
+            0.38,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "inlet-upright-1",
+      "from": [
+        0.95,
+        5.65,
+        1.17
+      ],
+      "to": [
+        1.95,
+        15.47,
+        1.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "inlet-cleat-1",
+      "from": [
+        1.1,
+        14.8,
+        0.83
+      ],
+      "to": [
+        4.6,
+        15.14,
+        2.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "inlet-kneebrace-1",
+      "from": [
+        1.57,
+        10.0,
+        1.26
+      ],
+      "to": [
+        1.57,
+        10.0,
+        1.26
+      ],
+      "rotationOrigin": [
+        1.57,
+        10.0,
+        1.26
+      ],
+      "rotationX": 31.0336293993,
+      "rotationY": -90.0,
+      "children": [
+        {
+          "name": "inlet-kneebrace-1-bar",
+          "from": [
+            -0.31,
+            -0.38,
+            -8.4377366633
+          ],
+          "to": [
+            0.31,
+            0.38,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#timber"
+            },
+            "east": {
+              "texture": "#timber"
+            },
+            "south": {
+              "texture": "#timber"
+            },
+            "west": {
+              "texture": "#timber"
+            },
+            "up": {
+              "texture": "#timber"
+            },
+            "down": {
+              "texture": "#timber"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "water-union",
+      "from": [
+        24.0,
+        8.0,
+        0.58
+      ],
+      "to": [
+        24.0,
+        8.0,
+        0.58
+      ],
+      "rotationOrigin": [
+        24.0,
+        8.0,
+        0.58
+      ],
+      "children": [
+        {
+          "name": "water-union-0",
+          "from": [
+            -0.6130360723,
+            1.04,
+            -0.58
+          ],
+          "to": [
+            0.6130360723,
+            1.48,
+            0.58
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "water-union-1",
+          "from": [
+            -0.6130360723,
+            1.04,
+            -0.58
+          ],
+          "to": [
+            0.6130360723,
+            1.48,
+            0.58
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "water-union-2",
+          "from": [
+            -0.6130360723,
+            1.04,
+            -0.58
+          ],
+          "to": [
+            0.6130360723,
+            1.48,
+            0.58
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "water-union-3",
+          "from": [
+            -0.6130360723,
+            1.04,
+            -0.58
+          ],
+          "to": [
+            0.6130360723,
+            1.48,
+            0.58
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "water-union-4",
+          "from": [
+            -0.6130360723,
+            1.04,
+            -0.58
+          ],
+          "to": [
+            0.6130360723,
+            1.48,
+            0.58
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "water-union-5",
+          "from": [
+            -0.6130360723,
+            1.04,
+            -0.58
+          ],
+          "to": [
+            0.6130360723,
+            1.48,
+            0.58
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "water-union-6",
+          "from": [
+            -0.6130360723,
+            1.04,
+            -0.58
+          ],
+          "to": [
+            0.6130360723,
+            1.48,
+            0.58
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "water-union-7",
+          "from": [
+            -0.6130360723,
+            1.04,
+            -0.58
+          ],
+          "to": [
+            0.6130360723,
+            1.48,
+            0.58
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "water-inlet",
+      "from": [
+        23.45,
+        7.45,
+        0.26
+      ],
+      "to": [
+        24.55,
+        8.55,
+        1.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "water-riser",
+      "from": [
+        23.53,
+        8.53,
+        0.61
+      ],
+      "to": [
+        24.47,
+        16.04,
+        1.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "header",
+      "from": [
+        12.65,
+        15.28,
+        0.64
+      ],
+      "to": [
+        24.0,
+        16.02,
+        1.52
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "pour-lip-0",
+      "from": [
+        12.56,
+        15.38,
+        1.51
+      ],
+      "to": [
+        13.64,
+        15.89,
+        3.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "pour-lip-1",
+      "from": [
+        15.61,
+        15.38,
+        1.51
+      ],
+      "to": [
+        16.69,
+        15.89,
+        3.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "pipe-foot",
+      "from": [
+        22.85,
+        4.88,
+        0.64
+      ],
+      "to": [
+        25.12,
+        7.47,
+        1.72
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "pipe-saddle",
+      "from": [
+        23.1,
+        7.42,
+        0.48
+      ],
+      "to": [
+        24.9,
+        7.84,
+        1.71
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "catch-shelf-0",
+      "from": [
+        23.0,
+        4.92,
+        13.2
+      ],
+      "to": [
+        31.5,
+        5.65,
+        14.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "catch-shelf-1",
+      "from": [
+        23.0,
+        4.92,
+        7.45
+      ],
+      "to": [
+        31.5,
+        5.65,
+        8.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "catch-shelf-2",
+      "from": [
+        23.0,
+        4.92,
+        1.7
+      ],
+      "to": [
+        31.5,
+        5.65,
+        2.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#timber"
+        },
+        "east": {
+          "texture": "#timber"
+        },
+        "south": {
+          "texture": "#timber"
+        },
+        "west": {
+          "texture": "#timber"
+        },
+        "up": {
+          "texture": "#timber"
+        },
+        "down": {
+          "texture": "#timber"
+        }
+      }
+    },
+    {
+      "name": "concentrate",
+      "from": [
+        23.0,
+        5.65,
+        15.35
+      ],
+      "to": [
+        23.0,
+        5.65,
+        15.35
+      ],
+      "rotationOrigin": [
+        23.0,
+        5.65,
+        15.35
+      ],
+      "children": [
+        {
+          "name": "concentrate-bottom",
+          "from": [
+            0,
+            0,
+            -7.16
+          ],
+          "to": [
+            8.58,
+            0.36,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "concentrate-front",
+          "from": [
+            0,
+            0.36,
+            -0.43
+          ],
+          "to": [
+            8.58,
+            2.0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "concentrate-back",
+          "from": [
+            0,
+            0.36,
+            -7.16
+          ],
+          "to": [
+            8.58,
+            2.0,
+            -6.73
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "concentrate-left",
+          "from": [
+            0,
+            0.36,
+            -6.73
+          ],
+          "to": [
+            0.4,
+            2.0,
+            -0.43
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "concentrate-right",
+          "from": [
+            8.18,
+            0.36,
+            -6.73
+          ],
+          "to": [
+            8.58,
+            2.0,
+            -0.43
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "concentrate-corner-strap-0",
+          "from": [
+            0.5,
+            0.08,
+            -0.09
+          ],
+          "to": [
+            0.9,
+            2.04,
+            0.07
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "concentrate-corner-strap-1",
+          "from": [
+            7.58,
+            0.08,
+            -0.09
+          ],
+          "to": [
+            7.98,
+            2.04,
+            0.07
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "concentrate-pull-stud-0",
+          "from": [
+            3.302,
+            0.98,
+            0
+          ],
+          "to": [
+            3.562,
+            1.28,
+            0.53
+          ],
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "concentrate-pull-stud-1",
+          "from": [
+            5.2754,
+            0.98,
+            0
+          ],
+          "to": [
+            5.5354,
+            1.28,
+            0.53
+          ],
+          "faces": {
+            "north": {
+              "texture": "#bronze"
+            },
+            "east": {
+              "texture": "#bronze"
+            },
+            "south": {
+              "texture": "#bronze"
+            },
+            "west": {
+              "texture": "#bronze"
+            },
+            "up": {
+              "texture": "#bronze"
+            },
+            "down": {
+              "texture": "#bronze"
+            }
+          }
+        },
+        {
+          "name": "concentrate-pull",
+          "from": [
+            3.302,
+            0.96,
+            0.49
+          ],
+          "to": [
+            5.5354,
+            1.31,
+            0.66
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "settling",
+      "from": [
+        23.0,
+        5.65,
+        8.1
+      ],
+      "to": [
+        23.0,
+        5.65,
+        8.1
+      ],
+      "rotationOrigin": [
+        23.0,
+        5.65,
+        8.1
+      ],
+      "children": [
+        {
+          "name": "settling-bottom",
+          "from": [
+            0,
+            0,
+            -7.45
+          ],
+          "to": [
+            8.58,
+            0.36,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "settling-front",
+          "from": [
+            0,
+            0.36,
+            -0.43
+          ],
+          "to": [
+            8.58,
+            2.0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "settling-back",
+          "from": [
+            0,
+            0.36,
+            -7.45
+          ],
+          "to": [
+            8.58,
+            2.0,
+            -7.02
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "settling-left",
+          "from": [
+            0,
+            0.36,
+            -7.02
+          ],
+          "to": [
+            0.4,
+            2.0,
+            -0.43
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "settling-right",
+          "from": [
+            8.18,
+            0.36,
+            -7.02
+          ],
+          "to": [
+            8.58,
+            2.0,
+            -0.43
+          ],
+          "faces": {
+            "north": {
+              "texture": "#boards"
+            },
+            "east": {
+              "texture": "#boards"
+            },
+            "south": {
+              "texture": "#boards"
+            },
+            "west": {
+              "texture": "#boards"
+            },
+            "up": {
+              "texture": "#boards"
+            },
+            "down": {
+              "texture": "#boards"
+            }
+          }
+        },
+        {
+          "name": "settling-corner-strap-0",
+          "from": [
+            0.5,
+            0.08,
+            -0.09
+          ],
+          "to": [
+            0.9,
+            2.04,
+            0.07
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        },
+        {
+          "name": "settling-corner-strap-1",
+          "from": [
+            7.58,
+            0.08,
+            -0.09
+          ],
+          "to": [
+            7.98,
+            2.04,
+            0.07
+          ],
+          "faces": {
+            "north": {
+              "texture": "#iron"
+            },
+            "east": {
+              "texture": "#iron"
+            },
+            "south": {
+              "texture": "#iron"
+            },
+            "west": {
+              "texture": "#iron"
+            },
+            "up": {
+              "texture": "#iron"
+            },
+            "down": {
+              "texture": "#iron"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "name": "B   Stepped double deck wash stroke",
+      "code": "wash",
+      "quantityframes": 33,
+      "version": 1,
+      "onActivityStopped": "Stop",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "crank": {
+              "rotationZ": 0,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.72,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 1,
+          "elements": {
+            "crank": {
+              "rotationZ": 11.25,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.1404650319,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.7061654019,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 2,
+          "elements": {
+            "crank": {
+              "rotationZ": 22.5,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.2755320713,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.6651932634,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 3,
+          "elements": {
+            "crank": {
+              "rotationZ": 33.75,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.4000105678,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.5986581209,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 4,
+          "elements": {
+            "crank": {
+              "rotationZ": 45.0,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.5091168825,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.5091168825,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 5,
+          "elements": {
+            "crank": {
+              "rotationZ": 56.25,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.5986581209,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.4000105678,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 6,
+          "elements": {
+            "crank": {
+              "rotationZ": 67.5,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.6651932634,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.2755320713,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 7,
+          "elements": {
+            "crank": {
+              "rotationZ": 78.75,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.7061654019,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.1404650319,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 8,
+          "elements": {
+            "crank": {
+              "rotationZ": 90.0,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.72,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 9,
+          "elements": {
+            "crank": {
+              "rotationZ": 101.25,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.7061654019,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.1404650319,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 10,
+          "elements": {
+            "crank": {
+              "rotationZ": 112.5,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.6651932634,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.2755320713,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 11,
+          "elements": {
+            "crank": {
+              "rotationZ": 123.75,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.5986581209,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.4000105678,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "crank": {
+              "rotationZ": 135.0,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.5091168825,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.5091168825,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 13,
+          "elements": {
+            "crank": {
+              "rotationZ": 146.25,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.4000105678,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.5986581209,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 14,
+          "elements": {
+            "crank": {
+              "rotationZ": 157.5,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.2755320713,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.6651932634,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "crank": {
+              "rotationZ": 168.75,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": -0.1404650319,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.7061654019,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 16,
+          "elements": {
+            "crank": {
+              "rotationZ": 180.0,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.72,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 17,
+          "elements": {
+            "crank": {
+              "rotationZ": 191.25,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.1404650319,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.7061654019,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 18,
+          "elements": {
+            "crank": {
+              "rotationZ": 202.5,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.2755320713,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.6651932634,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 19,
+          "elements": {
+            "crank": {
+              "rotationZ": 213.75,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.4000105678,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.5986581209,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 20,
+          "elements": {
+            "crank": {
+              "rotationZ": 225.0,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.5091168825,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.5091168825,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 21,
+          "elements": {
+            "crank": {
+              "rotationZ": 236.25,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.5986581209,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.4000105678,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 22,
+          "elements": {
+            "crank": {
+              "rotationZ": 247.5,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.6651932634,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.2755320713,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 23,
+          "elements": {
+            "crank": {
+              "rotationZ": 258.75,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.7061654019,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": -0.1404650319,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 24,
+          "elements": {
+            "crank": {
+              "rotationZ": 270.0,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.72,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 25,
+          "elements": {
+            "crank": {
+              "rotationZ": 281.25,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.7061654019,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.1404650319,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 26,
+          "elements": {
+            "crank": {
+              "rotationZ": 292.5,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.6651932634,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.2755320713,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 27,
+          "elements": {
+            "crank": {
+              "rotationZ": 303.75,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.5986581209,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.4000105678,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 28,
+          "elements": {
+            "crank": {
+              "rotationZ": 315.0,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.5091168825,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.5091168825,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 29,
+          "elements": {
+            "crank": {
+              "rotationZ": 326.25,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.4000105678,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.5986581209,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 30,
+          "elements": {
+            "crank": {
+              "rotationZ": 337.5,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.2755320713,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.6651932634,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 31,
+          "elements": {
+            "crank": {
+              "rotationZ": 348.75,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0.1404650319,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.7061654019,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        },
+        {
+          "frame": 32,
+          "elements": {
+            "crank": {
+              "rotationZ": 360.0,
+              "rotShortestDistanceZ": true,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "carriage": {
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            "carriage-pin-shoe": {
+              "offsetY": 0.72,
+              "offsetX": 0,
+              "offsetZ": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

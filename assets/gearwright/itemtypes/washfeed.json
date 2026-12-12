@@ -1,0 +1,10 @@
+{
+  "code": "washfeed", "class": "GearwrightWashFeed",
+  "variantgroups": [{ "code": "ore", "states": ["nativecopper", "malachite", "cassiterite", "bismuthinite", "sphalerite", "galena", "magnetite", "limonite", "hematite", "nativegold", "nativesilver", "pentlandite", "chromite", "ilmenite"] }],
+  "shape": { "base": "game:item/resource/crushed/normal" },
+  "texture": { "base": "game:item/resource/nugget/{ore}" },
+  "guiTransform": { "translation": { "x": 0, "y": 0, "z": -25 }, "rotation": { "x": 171, "y": 57, "z": -20 }, "origin": { "x": 0.46, "y": 0.11, "z": 0.39 }, "scale": 2.64 },
+  "groundTransform": { "translation": { "x": 0, "y": 0.46, "z": 0 }, "scale": 4.5 },
+  "attributes": { "handbook": { "exclude": true } },
+  "maxstacksize": 128
+}

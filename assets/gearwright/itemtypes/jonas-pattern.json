@@ -1,0 +1,53 @@
+{
+  "code": "jonas-pattern",
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "oscillator",
+        "gearbox"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "*-oscillator": {
+      "base": "gearwright:item/jonas-pattern-oscillator"
+    },
+    "*-gearbox": {
+      "base": "gearwright:item/jonas-pattern-gearbox"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "gearwright": [
+      "*"
+    ]
+  },
+  "maxstacksize": 1,
+  "attributes": {
+    "handbook": {
+      "include": true,
+      "extraSections": [
+        {
+          "title": "gearwright:handbook-title-how-to-use",
+          "text": "gearwright:handbook-jonas-pattern"
+        }
+      ]
+    }
+  },
+  "guiTransform": {
+    "origin": {
+      "x": 0.5,
+      "y": 0.47,
+      "z": 0.5
+    },
+    "rotation": {
+      "x": -48,
+      "y": -15,
+      "z": 0
+    },
+    "scale": 2
+  }
+}

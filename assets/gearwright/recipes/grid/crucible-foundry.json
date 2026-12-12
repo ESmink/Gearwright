@@ -1,0 +1,74 @@
+[
+  {
+    "ingredientPattern": "BCB,SBS,IBI",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "brick"
+      },
+      "C": {
+        "type": "block",
+        "code": "game:crucible-*-fired",
+        "name": "clay"
+      },
+      "S": {
+        "type": "item",
+        "code": "game:metalplate-steel"
+      },
+      "I": {
+        "type": "item",
+        "code": "game:ingot-iron"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:crucible-furnace-north",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "BIB,_B_",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "brick"
+      },
+      "I": {
+        "type": "item",
+        "code": "game:ingot-iron"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:casting-channel-gutter-north",
+      "quantity": 2
+    }
+  },
+  {
+    "ingredientPattern": "IBI,BIB",
+    "width": 3,
+    "height": 2,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:refractorybrick-fired-*",
+        "name": "brick"
+      },
+      "I": {
+        "type": "item",
+        "code": "game:ingot-iron"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:casting-channel-fork-north",
+      "quantity": 2
+    }
+  }
+]

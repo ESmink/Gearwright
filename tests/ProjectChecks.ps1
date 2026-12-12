@@ -339,6 +339,10 @@ Assert-Project (
 ) "The Small Flywheel keeps a singleton network and rejoins connected Vanilla drivetrains"
 
 $handbookAssets = @(
+    "assets\gearwright\blocktypes\process-vat.json",
+    "assets\gearwright\itemtypes\fertilizer-mash.json",
+    "assets\gearwright\blocktypes\liquid-fuel-burner.json",
+    "assets\gearwright\itemtypes\biofuelportion.json",
     "assets\gearwright\itemtypes\pottery-profile-tool.json",
     "assets\gearwright\itemtypes\sprinkler-brass.json",
     "assets\gearwright\itemtypes\fluid-pipe-intake-copper.json",
@@ -549,9 +553,20 @@ Assert-Project ($null -eq $gravityDrain.PSObject.Properties["creativeinventory"]
 $creativeAssets = @(
     Get-ChildItem (Join-Path $root "assets\gearwright\blocktypes") -Filter "*.json"
     Get-ChildItem (Join-Path $root "assets\gearwright\itemtypes") -Filter "*.json"
-) | Where-Object { $_.Name -notin @("passive-fluid-pump.json", "ground-surveyor-oriented.json") }
+) | Where-Object { $_.Name -notin @("passive-fluid-pump.json", "ground-surveyor-oriented.json", "washfeed.json") }
+$legacyFeed = Get-Content -Raw (Join-Path $root 'assets/gearwright/itemtypes/washfeed.json') | ConvertFrom-Json
+Assert-Project ($null -eq $legacyFeed.PSObject.Properties['creativeinventory'] -and $legacyFeed.attributes.handbook.exclude) "Retired wash feed stays available only to existing stacks"
 foreach ($creativeAsset in $creativeAssets) {
     $definition = Get-Content -Raw $creativeAsset.FullName | ConvertFrom-Json
+    if ($definition.code -ceq 'biofuelportion') {
+        $bucket = $definition.creativeInventoryStacks[0]
+        Assert-Project ($bucket.tabs -contains 'general' -and $bucket.tabs -contains 'gearwright' -and
+            $bucket.stacks[0].code -ceq 'game:woodbucket' -and
+            $bucket.stacks[0].attributes.ucontents[0].code -ceq 'gearwright:biofuelportion' -and
+            $bucket.stacks[0].attributes.ucontents[0].makefull -and $definition.attributes.waterTightContainerProps.itemsPerLitre -eq 100
+        ) 'Sunflower biofuel appears as a filled bucket on both creative tabs'
+        continue
+    }
     Assert-Project (
         $null -ne $definition.creativeinventory.general -and
         @($definition.creativeinventory.general).Count -gt 0 -and
@@ -563,6 +578,17 @@ $gameLanguage = Get-Content -Raw (Join-Path $root "assets\game\lang\en.json") | 
 Assert-Project ($gameLanguage.'tabname-gearwright' -ceq "Gearwright") "The game-domain Gearwright creative tab has its player-facing name"
 $cartographyTable = Get-Content -Raw (Join-Path $root 'assets/gearwright/blocktypes/cartography-table.json') | ConvertFrom-Json
 $cartographyLanguage = Get-Content -Raw (Join-Path $root 'assets/gearwright/lang/en.json') | ConvertFrom-Json
+foreach ($tableCode in @('cartography-table','shaking-table','jonas-comparator')) {
+    $tableAsset = Get-Content -Raw (Join-Path $root "assets/gearwright/blocktypes/$tableCode.json") | ConvertFrom-Json
+    $preview = $tableAsset.attributes.tablePlacementShape -replace '^gearwright:', ''
+    Assert-Project ($preview -and (Test-Path -LiteralPath (Join-Path $root "assets/gearwright/shapes/$preview.json")) -and
+        $tableAsset.variantgroups[0].code -eq 'facing' -and @($tableAsset.variantgroups[0].states).Count -eq 4
+    ) "$tableCode has a real placement mesh and four orientations"
+}
+$jonasRecipes = Get-Content -Raw (Join-Path $root 'assets/gearwright/recipes/grid/jonas-manufacture.json') | ConvertFrom-Json
+foreach ($part in @('comparator-north','blank-oscillator','pattern-oscillator','blank-gearbox','pattern-gearbox')) {
+    Assert-Project (@($jonasRecipes.output.code) -contains "gearwright:jonas-$part") "Jonas manufacture can craft $part"
+}
 Assert-Project (
     $cartographyTable.creativeinventory.general -contains '*-north' -and
     $cartographyTable.creativeinventory.gearwright -contains '*-north' -and

@@ -25,6 +25,8 @@ public sealed class GearwrightModSystem : ModSystem
     {
         api.RegisterBlockClass("GearwrightSteamMachine", typeof(BlockSteamMachine));
         api.RegisterBlockClass("GearwrightBoilerFirebox", typeof(BlockBoilerFirebox));
+        api.RegisterBlockClass("GearwrightLiquidFuelBurner", typeof(BlockLiquidFuelBurner));
+        api.RegisterBlockEntityClass("GearwrightLiquidFuelBurner", typeof(LiquidFuelBurner));
         api.RegisterBlockClass("GearwrightSteamEngine", typeof(BlockSteamEngine));
         api.RegisterBlockClass("GearwrightCylinderFitting", typeof(BlockCylinderFitting));
         api.RegisterBlockEntityClass("GearwrightSteamCylinder", typeof(SteamCylinder));

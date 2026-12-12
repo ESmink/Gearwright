@@ -220,6 +220,12 @@ public sealed class BlockEntityWorldspike : BlockEntity
         if (check != "applied") return check;
         var target = available.FirstOrDefault(value => value.Stop == SelectedStop);
         if (target == null) return "no-targets";
+        if (table.Rifts != null)
+        {
+            var source = table.Rifts.Source(Pos);
+            if (source == null) return "no-rift";
+            source.Draw(Pos);
+        }
         state.Report = new(table.SurveyorDestination, target, Guid.NewGuid().ToString("N"));
         state.Fitted = false;
         state.Work = 0;
@@ -253,6 +259,7 @@ public sealed class BlockEntityWorldspike : BlockEntity
         {
             var api = (ICoreServerAPI)Api;
             long age = Now - strikeStart;
+            if (age < ImpactMs) lastTable?.Rifts?.Source(Pos)?.Draw(Pos);
             if (!impact && age >= ImpactMs)
             {
                 impact = true;

@@ -1,0 +1,24 @@
+[
+  {
+    "ingredientPattern": "CCC,CTC,GAI", "width": 3, "height": 3,
+    "ingredients": {
+      "C": { "type": "item", "code": "game:metalplate-copper" },
+      "T": { "type": "item", "code": "game:gear-temporal" },
+      "G": { "type": "block", "code": "game:angledgears-s" },
+      "A": { "type": "block", "code": "game:woodenaxle-ud" },
+      "I": { "type": "item", "code": "game:metalplate-iron", "quantity": 2 }
+    },
+    "output": { "type": "block", "code": "gearwright:rift-generator-north" }
+  },
+  {
+    "ingredientPattern": "P P,ITI,BCB", "width": 3, "height": 3,
+    "ingredients": {
+      "P": { "type": "block", "code": "gearwright:fluid-pipe-copper" },
+      "I": { "type": "item", "code": "game:ingot-iron" },
+      "T": { "type": "item", "code": "game:gear-temporal" },
+      "B": { "type": "item", "code": "game:metalplate-tinbronze" },
+      "C": { "type": "item", "code": "game:metalplate-copper" }
+    },
+    "output": { "type": "block", "code": "gearwright:rift-stabilizer-north" }
+  }
+]

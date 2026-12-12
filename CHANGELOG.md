@@ -4,6 +4,25 @@ All notable changes are documented here. Each entry that changes persisted data 
 
 ## 0.1.0 - unreleased
 
+- Added the Clockmaker’s Comparator, reusable patterns and blanks for vanilla Jonas oscillators and gearboxes. A wooden axle and a nearby stable rift drive the vise, gears, dial and weighted brake. The new `gearwrightJonasComparator` schema 1 preserves the pattern, workpiece and completed shaft turns when the bench is moved. `JonasFixture` checks reload, unknown data, read-only recovery, single delivery and both animated rigs.
+
+- Added placement ghosts for the comparator, Shaking Table, Cartography Table, Copper Pipe and Bronze Irrigator Pipe. Copper pipes pick up open ports around a gap. Sneak to place a single reversed port or wrench the far side of a pipe. Both pipe types check the full proposed connection for mixed contents before opening adjoining sockets. Existing pipe saves keep their port settings.
+
+- Added the reusable tier 3 opening bloomery. It takes iron nuggets and charcoal from hoppers and chutes, opens onto a vanilla anvil and rakes the finished ingot off the far side. A nearby rift drives the doors and rake. The new `gearwrightOpeningBloomery` schema 1 saves input stacks, heat, cycle progress, cargo and the job identifier matched to the `gearwrightBloomJobV1` tag on the anvil workpiece. `BloomeryFixture` checks reload, blocked transfers and single delivery.
+
+- Added the standing-ring Rift Generator and steam-driven Rift Stabilizer. Pneumatic endpoints, routers, Cartography Table marker work and Worldspike strikes now require a stable field. Work adds shaft resistance. A breach releases vanilla rifts and leaves a recoverable wreck. The new `gearwrightRift` schema 1 stores shaft turns, shortage time and damage. `RiftFixture` checks reload, unknown data preservation, failure timing and recovery.
+
+- Added the steel-tier tower crucible furnace, straight casting gutter and forked casting bed. Fired vanilla molds can stand over a vanilla hopper and release hardened castings into it. Furnace charges and channel gates introduce independent schema 1 records. `FoundryFixture` checks both round trips and read-only handling.
+
+- The process vat makes biofuel from 12 sunflower grain, 8 flax grain for temperate farms, or 12 parsnips for colder farms. Each batch uses 4 L of fresh water and 16 heated paddle turns to produce 2 L of the same burner fuel.
+- Added the standalone liquid-fuel burner with two raised flame rails per block of width. The rails extend through rectangular fireboxes up to 8 × 8. A single front inlet accepts bucket or piped biofuel. Two litres supply one coal charge of boiler heat. The new `gearwrightLiquidBurner` schema 1 stores the fuel reserve. The burner fixture checks transfers, firing, moving a charged burner and read-only recovery.
+
+- Added the upright steam-jacketed process vat with a rear axle drive. It makes wet fertilizer mash from rot or pomace, ale or sake from grain, cider or wine from fruit, and linen pulp from flax. The new `gearwrightProcessVat` schema 1 stores mixing, fermentation and partial draw-off. The process vat fixture covers save/reload and read-only recovery.
+
+- The two-block Shaking Table washes pulverized ore from the vanilla pulverizer or an overhead hopper and chute. Graded chunks, including crystallized ore, give the hammer yield plus 25%, rounded up per chunk. Each powder washes into one nugget. Added nine crushed ore variants. The axle and water inlet mirror together.
+- Retired `gearwright:washcharge-*`. Saved charges return to ore chunks of the same mineral and grade. Existing `gearwright:washfeed-*` stacks still wash at their original rate.
+- Removed the `gearwright:wash-tailings` item. Existing loose stacks remap to slate stones. The shaking table fixtures cover the `gearwrightShakingTable` schema 1 → 2 migration, including saved work, feed, nuggets, the retired third slot and per-mineral recovery.
+
 - The Cartography Table shows a colored circle when a waypoint icon is missing. Release checks exercise this fallback with the dedicated server SDK and verify the installed icon with the full game.
 
 - Boiler banks now have one side-hinged service hatch, a permanent grate, a flush kettle seat, a working outlet gauge and smoke at the flue. Light the coal through the open hatch with a torch. A lit bank consumes its remaining fuel even with the hatch closed. Hopper fittings follow the feeding hopper or chute. Firebox documents migrate from steam schema 1 through 2 to 3. The steam workshop fixture checks active and banked charges, hatch state, unknown fields and read-only recovery.

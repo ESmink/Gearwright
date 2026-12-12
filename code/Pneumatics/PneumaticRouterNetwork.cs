@@ -117,7 +117,11 @@ public sealed partial class PneumaticNetworkSystem
             if (router.Router.ReadyInput != input)
             { router.Router.RestAngle = PneumaticRouterMotion.Pose(router).Angle; router.Router.Preparation = 0; }
             router.Router.ReadyInput = input; router.Router.ReadyOutput = output; router.Router.ExpectedParcel = incoming.State.Parcel;
-            if (router.Air > 0) router.Router.Preparation = Math.Min(1, router.Router.Preparation + seconds / PneumaticRouterState.PrepareSeconds);
+            if (router.Air > 0 && router.Router.Preparation < 1)
+            {
+                router.Router.Preparation = Math.Min(1, router.Router.Preparation + seconds / PneumaticRouterState.PrepareSeconds);
+                rifts?.Source(router.Pos)?.Draw(router.Pos);
+            }
         }
     }
 

@@ -84,55 +84,60 @@ public partial class BlockEntityFluidPipe : BlockEntityHydraulicNode
         BlockPos otherPos = Pos.AddCopy(face);
         if (Api.World.BlockAccessor.GetBlockEntity(otherPos) is IHydraulicNetworkNode other)
             return other.CanConnect(face.Opposite);
-        // The engine's inlet sits in the far block of its native two-block footprint.
-        return Api.World.BlockAccessor.GetBlock(otherPos) is Vintagestory.GameContent.BlockMultiblock part &&
-            Api.World.BlockAccessor.GetBlockEntity(part.GetControlBlockPos(otherPos)) is Gearwright.Steam.SteamMachine { IsEngine: true } engine &&
-            engine.Pos.Equals(otherPos.AddCopy(face)) && engine.CylinderSide == face.Opposite;
+        if (Api.World.BlockAccessor.GetBlock(otherPos) is not Vintagestory.GameContent.BlockMultiblock part) return false;
+        return Api.World.BlockAccessor.GetBlockEntity(part.GetControlBlockPos(otherPos)) switch
+        {
+            Gearwright.OreWashing.ShakingTable table => table.Writable && table.Tail.Equals(otherPos) &&
+                table.SupplySide.Opposite == face && table.Accessible(Pos),
+            Gearwright.Steam.SteamMachine { IsEngine: true } engine => engine.Pos.Equals(otherPos.AddCopy(face)) &&
+                engine.CylinderSide == face.Opposite,
+            _ => false
+        };
     }
 
-    public void ConfigurePlacedPort(BlockFacing initialFace)
+    public void ConfigurePlacedPort(BlockFacing initialFace) =>
+        ConfigurePlacedPorts(new(PipePlacement.Bit(initialFace), PipePlacement.Bit(initialFace), 0));
+
+    internal void ConfigurePlacedPorts(PipePlacement plan)
     {
         if (!CanWriteState) return;
-        Array.Clear(ports, 0, ports.Length);
-        if (addons[initialFace.Index] == HydraulicFaceAddon.None)
+        foreach (var face in BlockFacing.ALLFACES)
+            ports[face.Index] = (plan.Ports & PipePlacement.Bit(face)) != 0 && GetAddon(face) == HydraulicFaceAddon.None;
+        foreach (var face in BlockFacing.ALLFACES)
         {
-            ports[initialFace.Index] = true;
-        }
-
-        if (Api?.World.BlockAccessor.GetBlockEntity(Pos.AddCopy(initialFace)) is BlockEntityFluidPipe neighbor)
-        {
-            neighbor.EnableReciprocalPort(initialFace.Opposite);
-        }
-        MarkPortStateDirty(initialFace);
-    }
-
-    protected void ConfigureStraightPorts(BlockFacing negativeFace, BlockFacing positiveFace)
-    {
-        if (!CanWriteState) return;
-        Array.Clear(ports, 0, ports.Length);
-        ports[negativeFace.Index] = true;
-        ports[positiveFace.Index] = true;
-
-        foreach (BlockFacing face in new[] { negativeFace, positiveFace })
-        {
-            if (Api?.World.BlockAccessor.GetBlockEntity(Pos.AddCopy(face)) is BlockEntityFluidPipe neighbor)
-            {
+            if (!ports[face.Index]) continue;
+            if ((plan.Mates & PipePlacement.Bit(face)) != 0 && Api?.Side == EnumAppSide.Server &&
+                Api.World.BlockAccessor.GetBlockEntity(Pos.AddCopy(face)) is BlockEntityFluidPipe neighbor)
                 neighbor.EnableReciprocalPort(face.Opposite);
-            }
             Api?.World.BlockAccessor.MarkBlockDirty(Pos.AddCopy(face));
         }
         MarkHydraulicsDirty(true);
         Api?.World.BlockAccessor.TriggerNeighbourBlockUpdate(Pos);
     }
 
+    protected void ConfigureStraightPorts(BlockFacing negativeFace, BlockFacing positiveFace)
+    {
+        int mask = PipePlacement.Bit(negativeFace) | PipePlacement.Bit(positiveFace);
+        ConfigurePlacedPorts(new(mask, mask, 0));
+    }
+
+    internal bool CanTogglePort(BlockFacing face, out bool conflict)
+    {
+        conflict = false;
+        if (this is BlockEntityIrrigatorPipe || !CanWriteState || GetAddon(face) != HydraulicFaceAddon.None) return false;
+        if (ports[face.Index]) return true;
+        var world = Api.World;
+        conflict = world.BlockAccessor.GetBlockEntity(Pos.AddCopy(face)) is IHydraulicNetworkNode neighbor &&
+            neighbor.CanConnect(face.Opposite) &&
+            HydraulicNetworkSystem.ConflictingContents(world, Pos, PipePlacement.Bit(face), this);
+        return !conflict;
+    }
+
     public bool TryTogglePort(BlockFacing face, IPlayer byPlayer)
     {
-        if (!CanWriteState || addons[face.Index] != HydraulicFaceAddon.None) return false;
-        bool enabling = !ports[face.Index];
-        if (enabling && Api?.Side == EnumAppSide.Server &&
-            Api.ModLoader.GetModSystem<HydraulicNetworkSystem>().WouldJoinDifferentContents(this, face))
+        if (!CanTogglePort(face, out bool conflict))
         {
-            if (byPlayer is Vintagestory.API.Server.IServerPlayer serverPlayer)
+            if (conflict && byPlayer is Vintagestory.API.Server.IServerPlayer serverPlayer)
             {
                 serverPlayer.SendIngameError(
                     "gearwright-pipe-content-conflict",
@@ -141,7 +146,7 @@ public partial class BlockEntityFluidPipe : BlockEntityHydraulicNode
             return false;
         }
 
-        ports[face.Index] = enabling;
+        ports[face.Index] = !ports[face.Index];
         MarkPortStateDirty(face);
         if (Api?.Side == EnumAppSide.Server)
         {
@@ -396,7 +401,7 @@ public partial class BlockEntityFluidPipe : BlockEntityHydraulicNode
 
     internal void EnableReciprocalPort(BlockFacing face)
     {
-        if (!CanWriteState || addons[face.Index] != HydraulicFaceAddon.None || ports[face.Index]) return;
+        if (this is BlockEntityIrrigatorPipe || !CanWriteState || addons[face.Index] != HydraulicFaceAddon.None || ports[face.Index]) return;
         ports[face.Index] = true;
         MarkPortStateDirty(face);
     }

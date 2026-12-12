@@ -47,7 +47,7 @@ public sealed class SteamWorkshopSystem : ModSystem
         foreach (var bank in banks) bank.Tick(now,day);
         foreach (var m in machines.Values)
         {
-            if (!m.State.Writable) continue;
+            if (!m.Operational) continue;
             if (m.IsKettle || m.IsFirebox)
             {
                 if (api.Side == EnumAppSide.Client) m.RefreshBoilerMesh();
@@ -69,7 +69,7 @@ public sealed class SteamWorkshopSystem : ModSystem
     private void Rebuild(double now)
     {
         banks.Clear();
-        var fires = machines.Values.Where(n => n.IsFirebox && n.State.Writable).ToHashSet();
+        var fires = machines.Values.Where(n => n.IsFirebox && n.Operational).ToHashSet();
         var covered = new HashSet<BlockPos>();
         while (fires.Count != 0)
         {
@@ -89,6 +89,7 @@ public sealed class SteamWorkshopSystem : ModSystem
                 }
                 foreach (var face in BlockFacing.HORIZONTALS)
                     if (machines.TryGetValue(fire.Pos.AddCopy(face),out var neighbor) && fires.Contains(neighbor) &&
+                        (fire is LiquidFuelBurner) == (neighbor is LiquidFuelBurner) &&
                         SameClaim(fire.Api.World,fire.Pos,neighbor.Pos)) { fires.Remove(neighbor); pending.Enqueue(neighbor); }
             }
             int x0 = map.Keys.Min(p => p.X), z0 = map.Keys.Min(p => p.Z);

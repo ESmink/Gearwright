@@ -48,10 +48,13 @@ internal static class CartographyTableGeometry
             Direction(facing, new Vec3d(0, Math.Sin(Tilt), -Math.Cos(Tilt))));
     }
 
-    internal static Cuboidf[] ForPart(int facing, Vec3i controllerOffset)
+    internal static Cuboidf[] ForPart(int facing, Vec3i controllerOffset) =>
+        ForPart(facing, controllerOffset, Bounds);
+
+    internal static Cuboidf[] ForPart(int facing, Vec3i controllerOffset, Cuboidf[] bounds)
     {
         var result = new List<Cuboidf>();
-        foreach (var source in Bounds)
+        foreach (var source in bounds)
         {
             var a = Transform(facing, new Vec3d(source.X1, source.Y1, source.Z1));
             var b = Transform(facing, new Vec3d(source.X2, source.Y2, source.Z2));

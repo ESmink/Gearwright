@@ -21,7 +21,20 @@ internal static class Program
 
     public static int Main(string[] args)
     {
+        if (args.Contains("--placement"))
+        {
+            JonasFixture.Run(Check);
+            PipePlacementFixture.Run(Check);
+            PlacementPreviewFixture.Run(Check);
+            return failures == 0 ? 0 : 1;
+        }
+        if (args.Contains("--foundry")) { FoundryFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--bloomery")) { BloomeryFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--rift")) { RiftFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--vat")) { ProcessVatFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--wash")) { ShakingTableFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Contains("--steam")) { SteamWorkshopFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--burner")) { LiquidFuelBurnerFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Length == 2 && args[0] == "--model-pose-probe") return ModelPoseFixture.VerifyFile(args[1]);
         if (args.Length == 2 && args[0] == "--cartography-rig-probe") return ModelPoseFixture.VerifyFile(args[1], runtimeRig: true);
         if (args.Contains("--cartography-renderer")) { CartographyRendererFixture.Run(Check); return failures == 0 ? 0 : 1; }
@@ -47,6 +60,15 @@ internal static class Program
             return failures == 0 ? 0 : 1;
         }
         NewDocumentsUseCurrentSchema();
+        ShakingTableFixture.Run(Check);
+        ProcessVatFixture.Run(Check);
+        FoundryFixture.Run(Check);
+        JonasFixture.Run(Check);
+        PipePlacementFixture.Run(Check);
+        PlacementPreviewFixture.Run(Check);
+        BloomeryFixture.Run(Check);
+        RiftFixture.Run(Check);
+        LiquidFuelBurnerFixture.Run(Check);
         SteamWorkshopFixture.Run(Check);
         ModelPoseFixture.Run(Check);
         CartographyMapFixture.Run(Check);

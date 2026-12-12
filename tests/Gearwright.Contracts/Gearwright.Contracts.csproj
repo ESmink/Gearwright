@@ -21,6 +21,15 @@
     <Reference Include="cairo-sharp"><HintPath>$(VintageStoryPath)\Lib\cairo-sharp.dll</HintPath><Private>true</Private></Reference>
     <Compile Include="Program.cs" />
     <Compile Include="SteamWorkshopFixture.cs" />
+    <Compile Include="ShakingTableFixture.cs" />
+    <Compile Include="ProcessVatFixture.cs" />
+    <Compile Include="FoundryFixture.cs" />
+    <Compile Include="JonasFixture.cs" />
+    <Compile Include="PipePlacementFixture.cs" />
+    <Compile Include="PlacementPreviewFixture.cs" />
+    <Compile Include="BloomeryFixture.cs" />
+    <Compile Include="RiftFixture.cs" />
+    <Compile Include="LiquidFuelBurnerFixture.cs" />
     <Compile Include="ModelPoseFixture.cs" />
     <Compile Include="CartographyMapFixture.cs" />
     <Compile Include="CartographyInputFixture.cs" />
@@ -103,6 +112,11 @@
 
   <ItemGroup>
     <None Include="fixtures\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\shapes\block\jonas\comparator-*.json;$(VintageStoryPath)\assets\survival\shapes\item\jonas\frames\oscillator01.json;$(VintageStoryPath)\assets\survival\shapes\item\jonas\frames\gearbox01.json"
+          Link="runtime-shapes\jonas\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\config\remaps.json" Link="wash-remaps.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\itemtypes\crushed.json" Link="wash-assets\added-powders.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(VintageStoryPath)\assets\survival\itemtypes\resource\ore-graded.json;$(VintageStoryPath)\assets\survival\itemtypes\resource\crystalizedore-graded.json;$(VintageStoryPath)\assets\survival\itemtypes\resource\crushed\crushed.json;$(VintageStoryPath)\assets\survival\worldproperties\block\ore-nugget.json" Link="wash-assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\blocktypes\cartography-table.json"
           Link="runtime-blocktypes\cartography-table.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\blocktypes\ground-surveyor.json"

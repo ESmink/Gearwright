@@ -1,0 +1,60 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "game:block/clay/brick/fire3",
+    "oak": "game:block/wood/debarked/oak",
+    "iron": "game:block/metal/sheet-plain/iron2",
+    "copper": "game:block/metal/sheet/copper1",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay",
+    "steel": "game:block/metal/sheet/steel1",
+    "lining": "game:block/clay/hardened/fire",
+    "hot": "game:block/fire-orange"
+  },
+  "elements": [
+    {
+      "name": "fireback",
+      "from": [
+        3.85,
+        3.8,
+        5.18
+      ],
+      "to": [
+        11.45,
+        7.48,
+        5.24
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hot",
+          "glow": 160
+        },
+        "east": {
+          "texture": "#hot",
+          "glow": 160
+        },
+        "south": {
+          "texture": "#hot",
+          "glow": 160
+        },
+        "west": {
+          "texture": "#hot",
+          "glow": 160
+        },
+        "up": {
+          "texture": "#hot",
+          "glow": 160
+        },
+        "down": {
+          "texture": "#hot",
+          "glow": 160
+        }
+      }
+    }
+  ]
+}

@@ -20,6 +20,8 @@ public sealed partial class CartographyTableSystem : ModSystem
     private readonly Dictionary<(int X, int Y, int Z), ServerTable> servers = new();
     private readonly Dictionary<(int X, int Y, int Z), ClientTable> clients = new();
     private long serverTick, clientTick;
+    private Rifts.RiftWorkshopSystem? rifts;
+    private long workTick;
 
     private sealed class ServerTable
     {
@@ -47,6 +49,8 @@ public sealed partial class CartographyTableSystem : ModSystem
     public override void StartServerSide(ICoreServerAPI api)
     {
         server = api;
+        rifts = api.ModLoader.GetModSystem<Rifts.RiftWorkshopSystem>();
+        workTick = api.Event.RegisterGameTickListener(DrawPower, 200);
         serverChannel = api.Network.RegisterChannel(Channel).RegisterMessageType<CartographyTablePacket>()
             .SetMessageHandler<CartographyTablePacket>(ReceiveServer);
         api.Event.PlayerNowPlaying += Join;
@@ -71,6 +75,7 @@ public sealed partial class CartographyTableSystem : ModSystem
             if (servers.Remove(key, out var old)) old.Surface.TableClose();
             var transport = new CartographyTableServerTransport(serverChannel, key.X, key.Y, key.Z);
             var surface = MapPrototypeSystem.CreateTable(server, transport, owner);
+            surface.Rifts = rifts;
             var table = new ServerTable(owner, surface, transport);
             servers[key] = table;
             surface.WaypointHandled = (operation, marker) => WorkCommitted(table, operation, marker);
@@ -229,6 +234,16 @@ public sealed partial class CartographyTableSystem : ModSystem
         BroadcastWork(table);
     }
 
+    private void DrawPower(float dt)
+    {
+        foreach (var table in servers.Values)
+        {
+            if (table.Work == null) continue;
+            AdvanceWork(table);
+            if (table.Work != null) rifts?.Source(table.Owner.Pos)?.Draw(table.Owner.Pos);
+        }
+    }
+
     private void AdvanceWork(ServerTable table)
     {
         if (server == null || table.Work == null || server.World.ElapsedMilliseconds - table.WorkStarted < table.Work.DurationMs) return;
@@ -280,6 +295,7 @@ public sealed partial class CartographyTableSystem : ModSystem
         {
             server.Event.PlayerNowPlaying -= Join;
             server.Event.UnregisterGameTickListener(serverTick);
+            server.Event.UnregisterGameTickListener(workTick);
             foreach (var table in servers.Values) table.Surface.TableClose();
         }
         servers.Clear(); server = null; client = null; serverChannel = null; clientChannel = null;

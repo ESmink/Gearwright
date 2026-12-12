@@ -1,0 +1,125 @@
+[
+  {
+    "ingredientPattern": "BTE,IGI,PWP",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "B": {
+        "type": "item",
+        "code": "game:metalplate-brass"
+      },
+      "T": {
+        "type": "item",
+        "code": "game:gear-temporal"
+      },
+      "E": {
+        "type": "item",
+        "code": "game:metalplate-copper"
+      },
+      "I": {
+        "type": "item",
+        "code": "game:ingot-iron"
+      },
+      "G": {
+        "type": "block",
+        "code": "game:angledgears-s"
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-oak"
+      },
+      "W": {
+        "type": "block",
+        "code": "game:woodenaxle-ud"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "gearwright:jonas-comparator-north"
+    }
+  },
+  {
+    "ingredientPattern": "P,B",
+    "width": 1,
+    "height": 2,
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:paper-parchment"
+      },
+      "B": {
+        "type": "item",
+        "code": "game:metalplate-brass"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "gearwright:jonas-pattern-oscillator"
+    }
+  },
+  {
+    "ingredientPattern": "PB",
+    "width": 2,
+    "height": 1,
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:paper-parchment"
+      },
+      "B": {
+        "type": "item",
+        "code": "game:metalplate-brass"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "gearwright:jonas-pattern-gearbox"
+    }
+  },
+  {
+    "ingredientPattern": " S,BC",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "S": {
+        "type": "item",
+        "code": "game:metalplate-steel"
+      },
+      "B": {
+        "type": "item",
+        "code": "game:metalplate-brass"
+      },
+      "C": {
+        "type": "item",
+        "code": "game:metalplate-cupronickel"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "gearwright:jonas-blank-oscillator"
+    }
+  },
+  {
+    "ingredientPattern": "IG, C",
+    "width": 2,
+    "height": 2,
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "game:ingot-iron"
+      },
+      "G": {
+        "type": "block",
+        "code": "game:angledgears-s"
+      },
+      "C": {
+        "type": "item",
+        "code": "game:metalplate-cupronickel"
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "gearwright:jonas-blank-gearbox"
+    }
+  }
+]

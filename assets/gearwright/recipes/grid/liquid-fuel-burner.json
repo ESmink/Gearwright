@@ -1,0 +1,10 @@
+{
+  "ingredientPattern": "R_R,PFP",
+  "width": 3, "height": 2,
+  "ingredients": {
+    "R": { "type": "item", "code": "game:metalplate-iron" },
+    "P": { "type": "block", "code": "gearwright:fluid-pipe-copper" },
+    "F": { "type": "block", "code": "gearwright:steamfirebox" }
+  },
+  "output": { "type": "block", "code": "gearwright:liquid-fuel-burner" }
+}
