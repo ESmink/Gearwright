@@ -34,11 +34,16 @@ The release workflow runs for pushes to `main` and for `v<version>` tags. An unt
 
 The `indev` tag and release are replaced in place, so they always point to the newest verified development build. Tagged releases remain permanent, and their tag must match the version in `modinfo.json`.
 
-Before releasing, update the version in `modinfo.json`, `Gearwright.csproj`, and `GearwrightModSystem.ModVersion`, update `CHANGELOG.md`, then run the full checks and commit the result. Create and push the tag:
+For a **test release**, run the full checks, commit and push to `main` without creating a version tag. Verify the [indev download and checksum](https://github.com/ESmink/Gearwright/releases/tag/indev) and work through the [in-game checklist](https://github.com/ESmink/Gearwright/wiki/Release-Checklist).
+
+For a **permanent release**, confirm the version in `modinfo.json`, `Gearwright.csproj` and `GearwrightModSystem.ModVersion`, update `CHANGELOG.md`, run the full checks and commit the result. Only create a version tag when the build is ready for permanent publication.
 
 ```powershell
-git tag -a v0.2.0 -m "Gearwright 0.2.0"
-git push origin v0.2.0
+$version = (Get-Content -LiteralPath 'modinfo.json' -Raw | ConvertFrom-Json).version
+git tag -a "v$version" -m "Gearwright $version"
+if ($LASTEXITCODE -ne 0) { throw 'Version tag creation failed.' }
+git push origin "v$version"
+if ($LASTEXITCODE -ne 0) { throw 'Version tag push failed.' }
 ```
 
 GitHub Actions runs on Windows and downloads the matching official Windows Vintage Story server ZIP. It verifies that the SDK includes native SQLite, runs the project checks and compatibility contracts, builds the mod with the committed runtime graphics, verifies the zip contents, writes a SHA-256 checksum, and attaches both files to a GitHub Release. Local completion checks still rebuild graphics from the full game installation.

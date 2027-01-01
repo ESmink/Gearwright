@@ -10,6 +10,7 @@ using Newtonsoft.Json.Linq;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
+using Vintagestory.GameContent.Mechanics;
 using Vintagestory.ServerMods.NoObf;
 using static Gearwright.Contracts.PumpRuntimeFixture;
 
@@ -38,11 +39,25 @@ internal static class AnimatedMeshFixture
             Shaft? shaft = null;
             Verify(owner,api=>shaft=new Shaft(owner,api,model),()=>shaft!.Turns=.25,model,check);
         }
-        var bench = new JonasComparator { Pos=new BlockPos(1,2,3) };
-        Set(bench,"Block",new BlockJonasComparator { Variant=new(new Dictionary<string,string>{{"facing","north"}}) });
-        Set(bench,"Pattern","oscillator");
-        // Frame 34 is in the turning phase, after the opening stationary dwell.
-        Verify(bench,api=>new ComparatorRenderer(bench,api),()=>Set(bench,"Turns",4.25),"Jonas comparator",check);
+        foreach (var pattern in new[]{"","oscillator","gearbox"})
+        {
+            var bench = new JonasComparator { Pos=new BlockPos(1,2,3) };
+            Set(bench,"Block",new BlockJonasComparator { Variant=new(new Dictionary<string,string>{{"facing","north"}}) });
+            Set(bench,"Pattern",pattern);
+            if (pattern.Length>0) { Set(bench,"Stage",1); Set(bench,"Turns",4.25); }
+            var input = new Entity { Pos=bench.Pos.AddCopy(bench.Front.GetCCW()) };
+            Set(input,"Block",new BlockAxle { Code=new("game:woodenaxle-ew") });
+            var drive = new BEBehaviorMPAxle(input);
+            var network = new MechanicalNetwork { Valid=true, fullyLoaded=true };
+            Set(drive,"network",network);
+            Set(drive,"gearedRatio",1f);
+            Set(drive,"AxisSign",new[]{1,0,0});
+            input.Behaviors.Add(drive);
+            network.Join(drive);
+            // Hold the server progress fixed. Only live axle travel can move the input.
+            Verify(bench,api=>{ bench.Api=api; return new ComparatorRenderer(bench,api); },
+                ()=>network.AngleRad=1.7f,"Jonas comparator "+(pattern=="" ? "empty" : pattern),check,input);
+        }
 
         var pump = new BlockEntityPassiveFluidPump { Pos=new BlockPos(6,7,8) };
         Set(pump,"Block",new Block());
@@ -74,12 +89,14 @@ internal static class AnimatedMeshFixture
     }
 
     internal static void Verify(BlockEntity owner,System.Func<ICoreClientAPI,IRenderer> create,Action? advance,
-        string name,Action<bool,string> check)
+        string name,Action<bool,string> check,BlockEntity? input=null)
     {
         var log = Stub.Create<ILogger>((_,_)=>null);
         var chunk = Stub.Create<IWorldChunk>((_,_)=>null);
         var access = Stub.Create<IBlockAccessor>((m,a)=>m.Name switch {
-            "GetChunkAtBlockPos"=>chunk,"GetBlockEntity"=>owner.Pos.Equals(a![0]) ? owner : null,_=>null
+            "GetChunkAtBlockPos"=>chunk,
+            "GetBlockEntity"=>owner.Pos.Equals(a![0]) ? owner : input?.Pos.Equals(a![0])==true ? input : null,
+            "GetBlock"=>input?.Pos.Equals(a![0])==true ? input.Block : null,_=>null
         });
         var world = Stub.Create<IClientWorldAccessor>((m,_)=>m.Name switch {
             "get_BlockAccessor"=>access,"get_Logger"=>log,_=>null
@@ -110,7 +127,10 @@ internal static class AnimatedMeshFixture
             new MultiTextureMeshRef([],[]) : null);
         var assets = Stub.Create<IAssetManager>((m,a)=> {
             if (m.Name!="TryGet") return null;
-            var path=Path.Combine(AppContext.BaseDirectory,"runtime-shapes",((AssetLocation)a![0]!).Path["shapes/block/".Length..]);
+            var location=((AssetLocation)a![0]!).Path;
+            var relative=location.StartsWith("shapes/item/jonas/frames/",StringComparison.Ordinal)
+                ? Path.Combine("jonas",Path.GetFileName(location)) : location["shapes/block/".Length..];
+            var path=Path.Combine(AppContext.BaseDirectory,"runtime-shapes",relative);
             var shape=Newtonsoft.Json.JsonConvert.DeserializeObject<Shape>(File.ReadAllText(path));
             return Stub.Create<IAsset>((method,_)=>method.Name=="ToObject" ? shape : null);
         });

@@ -1,7 +1,6 @@
 """Signed input and sliding face clutch for the Clockmaker's Comparator. Review only."""
 import argparse
 import math
-import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -75,17 +74,17 @@ def document(letter,game):
         pose["selector"]={"offsetX":-1.035*travel}
         pose["brake-shaft-rotor"]={"rotationZ":-work}
         for name in ("input-disc","output-disc","sample-GearLarger1","sample-GearLarger26","sample-GearLarger30"):
-            pose[name]={"rotationY":work*(1 if name=="sample-GearLarger26" else -1)*.9/1.1}
+            pose[name]={"rotationY":work*(1 if name=="sample-GearLarger26" else -1)*bench.DISC_RATIO}
         frames.append({"frame":i,"elements":pose})
     motion.update(quantityframes=COUNT,keyframes=frames)
     return doc
 
 
-def audit(folder):
-    doc=json.loads((folder/"gearbox.shape.json").read_text())
-    owners=("gear-axis-0","gear-axis-1","compound-rotor","output-clutch","selector-","output-quill")
+def audit(letter,game):
+    doc=document(letter,game)
+    owners=("gear-axis-0","gear-axis-1","compound-rotor","output-clutch","selector-","output-quill","brake-shaft-rotor-tyre")
     collisions={}
-    for frame in [0,6,7.5,9,10.5,11.5,12,52.5,54.5,58]+[12+i*.25 for i in range(24)]:
+    for frame in [*range(COUNT),7.5,10.5,11.5,52.5,54.5]+[12+i*.25 for i in range(24)]:
         boxes=posed_boxes(doc,frame)
         group=np.asarray([next((i for i,p in enumerate(owners) if b[0].startswith(p)),99) for b in boxes])
         lo=np.asarray([b[5] for b in boxes])
@@ -100,10 +99,10 @@ def audit(folder):
                 a,b=boxes[i],boxes[j]
                 key=tuple(s.rsplit("-",1)[0] for s in (a[0],b[0]))
                 if key not in collisions and intersects(a,b):
-                    collisions[key]=frame
-    print(folder.name,len(collisions),"contacts",flush=True)
-    for key,frame in collisions.items():
-        print("  ",frame,*key)
+                    collisions[key]=(frame, (round(float(16*b[5][0]),3),round(float(16*b[6][0]),3)))
+    print(letter,len(collisions),"contacts",flush=True)
+    for key,(frame,extent) in collisions.items():
+        print("  ",frame,*key,"X",extent)
 
 
 def shoot(job):
@@ -182,6 +181,6 @@ if __name__=="__main__":
     args=parser.parse_args()
     if args.audit:
         for letter in NAMES:
-            audit(Path.cwd()/REVIEW/".current-build"/letter)
+            audit(letter,args.vintage_story)
     else:
         build(Path.cwd(),args.vintage_story,args.quick)

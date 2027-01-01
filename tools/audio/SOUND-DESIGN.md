@@ -142,7 +142,7 @@ use up to 0.32 gain scaled by 0.9 for wet checks and 0.55 for dry reversals.
 | --- | --- |
 | Shaking Table | The server reports washing and the deck reverses at a quarter or three quarters of an axle turn. Wood and wet grit land together. |
 | Process Vat | A pair of paddle passes per turn while stirring a full batch. A resting or finished batch stays quiet. |
-| Clockmaker’s Comparator | A vise seat at frame 12 and brake release at 86. Gear contacts follow the three spindle revolutions between them, including the speed ramps. |
+| Clockmaker’s Comparator | The vise seats at frame 12 and the brake releases at 86. Six contacts per driven spindle turn follow the live axle in either direction. A stationary or disengaged spindle stays quiet. |
 | Opening bloomery | The door moves during the first 0.6 seconds of heating and feeding. The rake scrapes during the sweep and more softly on return. A bloom hits the anvil only after placement succeeds. |
 | Casting | Taps and gates clack on actual changes. A pour starts once at the receiving mold. The hopper sounds only after taking a hardened casting. |
 | Heating | A quiet fire follows the furnace fuel or active bloomery heat. A firebox or burner bank plays one fire at its service hatch or inlet. Lighting the bank adds a short rush. |

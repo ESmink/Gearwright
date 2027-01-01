@@ -7,7 +7,7 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AssemblyName>Gearwright</AssemblyName>
     <RootNamespace>Gearwright</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
 

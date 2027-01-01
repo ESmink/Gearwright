@@ -39,18 +39,24 @@ internal static class MechanicalAudioFixture
         check(!stroke.Advance(.05f, true, .96, 0) && stroke.Advance(.05f, true, .01, 0) &&
             !stroke.Advance(.05f, false, .56, 0) && !stroke.Advance(.05f, true, double.NaN, 0),
             "The paddle pair crosses the shaft wrap once and stays quiet without active stirring");
-        int seats = 0, gears = 0;
-        for (int i = 1; i <= 960; i++)
+        foreach (int required in new[] {12,18})
         {
-            var cue = ComparatorAudio.Crossings((i - 1) / 960d, i / 960d, .02f);
-            if (cue.Seat) seats++;
-            if (cue.Gear) gears++;
+            int seats=0,gears=0;
+            double Spindle(int i) => required*Math.Clamp(i-120,0,740)/(960d*4);
+            for (int i=1;i<=960;i++)
+            {
+                var cue=ComparatorAudio.Crossings((i-1)/960d,i/960d,Spindle(i-1),Spindle(i),.02f);
+                if (cue.Seat) seats++;
+                if (cue.Gear) gears++;
+            }
+            check(seats==2 && gears==(required==12 ? 13 : 20),
+                $"Comparator gear contacts match the quarter-speed spindle over {required} axle turns");
         }
-        check(seats == 2 && gears == 17 && ComparatorAudio.SpindleTurns(86) == 3 &&
-            ComparatorAudio.Crossings(.12, .12, .05f) == default &&
-            ComparatorAudio.Crossings(.12, .90, .05f) == default &&
-            ComparatorAudio.Crossings(.12, .13, .5f) == default,
-            "Comparator follows three spindle turns, merging the final gear contact with brake release and skipping late work");
+        check(ComparatorAudio.Crossings(.3,.3,.17,.16,.02f).Gear &&
+            ComparatorAudio.Crossings(.3,.3,.17,.17,.02f)==default &&
+            ComparatorAudio.Crossings(.12,.90,0,.2,.05f)==default &&
+            ComparatorAudio.Crossings(.12,.13,0,0,.5f)==default,
+            "The comparator sounds on reverse shaft travel and stays silent at rest and on late frames");
         var rig = new AudioRig();
         using var wash = new LocalMachineContacts(rig.Api, new BlockPos(0, 0, 0), "wash-stroke");
         wash.UpdateAtDistance(.1f, 2.1);

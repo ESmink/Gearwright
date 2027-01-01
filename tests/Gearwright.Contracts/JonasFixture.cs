@@ -23,6 +23,39 @@ internal static class JonasFixture
     internal static void Run(Action<bool,string> check)
     {
         var logger = Stub.Create<ILogger>((_,_) => null);
+        TestRig(check,logger,"empty",false);
+        var motion=new ComparatorMotion();
+        var source=new object();
+        motion.Mount(true,0);
+        motion.Update(source,.98,0,false,.125f);
+        motion.Update(source,.02,0,false,.125f);
+        float Z(string joint)
+        {
+            var pose=new ElementPose();
+            motion.Adjust(joint,pose);
+            return pose.degZ;
+        }
+        check(Math.Abs(motion.Input-1.02)<1e-8 && Math.Abs(Z("gear-axis-0-rotor")-7.2)<.001 &&
+            Math.Abs(Z("compound-rotor")-176.4)<.001 && Math.Abs(Z("gear-axis-1-rotor")-91.8)<.001 &&
+            Z("output-quill")==0,"The idle reduction unwraps the live axle before dividing, with the clutch open");
+        motion.Update(source,.04,.3,true,.125f);
+        motion.Update(source,.14,.3,true,.016f);
+        check(motion.Coupled && Math.Abs(Z("output-quill")-9)<.001 &&
+            Math.Abs(Z("output-clutch")-9)<.001,"A seated clutch follows live travel between server packets");
+        motion.Update(source,.14,.32,true,.016f);
+        check(Math.Abs(Z("output-quill")-9)<.001,"A late progress packet cannot spin a stationary shaft");
+        check(!motion.Update(source,.14,.32,true,.016f),"A stationary comparator reuses its last pose");
+        motion.Update(source,.94,.33,true,.016f);
+        var gearPose=new ElementPose();
+        motion.Adjust("sample-GearLarger1",gearPose);
+        check(Math.Abs(Z("output-quill")+9)<.001 && Math.Abs(gearPose.degY-135d/28)<.001,
+            "Reversing across zero turns the quarter-speed spindle and its mounted gearbox back");
+        motion.Update(source,.74,.33,false,.125f);
+        check(!motion.Coupled && Math.Abs(Z("output-quill")+9)<.001 && Math.Abs(Z("gear-axis-0-rotor")+93.6)<.001,
+            "Losing the field releases the work while the input gears run");
+        motion.Update(null,double.NaN,.33,false,.125f);
+        motion.Update(new object(),.1,.33,true,.125f);
+        check(Math.Abs(Z("output-quill")+9)<.001,"Replacing a disconnected shaft does not jump the workpiece");
         var items = new Dictionary<string,Item>();
         var anchor = new BlockPos(10,10,10);
         var chunk = Stub.Create<IWorldChunk>((_,_) => null);
@@ -42,6 +75,10 @@ internal static class JonasFixture
         var bench = new JonasComparator { Api=api, Pos=anchor };
         foreach (var face in BlockFacing.HORIZONTALS)
         {
+            var axis=face.GetCW().Normali;
+            check(ComparatorMotion.Project(Math.PI,axis.X,axis.Z,face)==.5 &&
+                ComparatorMotion.Project(Math.PI,-axis.X,-axis.Z,face)==-.5,
+                "Both axle orientations agree with the input on a comparator facing "+face.Code);
             var name = TablePlacementPreview.Facing(face.Normali.X, face.Normali.Z);
             var block = new BlockJonasComparator { Code=new("gearwright:jonas-comparator-"+name),
                 Variant=new(new Dictionary<string,string> { ["facing"]=name }) };
@@ -174,5 +211,20 @@ internal static class JonasFixture
         pose.Apply(.48,matrices,defaults);
         check(!rest.SequenceEqual(matrices) && matrices.All(float.IsFinite) && matrices.SequenceEqual(defaults),
             "Native shader matrices follow loaded "+kind+" work");
+        var motion=new ComparatorMotion();
+        motion.Mount(kind=="gearbox",0);
+        motion.Update(model,.1,0,false,.016f);
+        pose.Apply(0,matrices,defaults,adjust:motion.Adjust);
+        var idle=matrices.ToArray();
+        motion.Update(model,.23,0,false,.016f);
+        pose.Apply(0,matrices,defaults,adjust:motion.Adjust);
+        bool Changed(string name)
+        {
+            var id=model.JointsById.Values.Single(j=>j.Element.Name==name).JointId;
+            return !matrices.AsSpan(id*16,16).SequenceEqual(idle.AsSpan(id*16,16));
+        }
+        check(Changed("gear-axis-0-rotor") && Changed("compound-rotor") && Changed("gear-axis-1-rotor") &&
+            !Changed("output-quill") && !Changed("brake-shaft-rotor"),
+            $"SDK matrices turn all three live shafts with the {kind} jaws parked");
     }
 }

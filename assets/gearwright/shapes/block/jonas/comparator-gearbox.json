@@ -20569,7 +20569,7 @@
               "to": [
                 0.29,
                 0.29,
-                13.24
+                13.245
               ],
               "faces": {
                 "north": {
@@ -20918,6 +20918,337 @@
                     },
                     "down": {
                       "texture": "#bronze"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "output-quill-tyre",
+              "from": [
+                0,
+                0,
+                13.37
+              ],
+              "to": [
+                0,
+                0,
+                13.37
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                13.37
+              ],
+              "children": [
+                {
+                  "name": "output-quill-tyre-0",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "output-quill-tyre-1",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "output-quill-tyre-2",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 90.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "output-quill-tyre-3",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 135.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "output-quill-tyre-4",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 180.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "output-quill-tyre-5",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 225.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "output-quill-tyre-6",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 270.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "output-quill-tyre-7",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 315.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
                     }
                   }
                 }
@@ -22304,13 +22635,13 @@
             {
               "name": "input-disc-plate-0-0-0",
               "from": [
-                -0.755,
-                -1.51,
+                -0.91,
+                -1.82,
                 -0.32
               ],
               "to": [
-                0.755,
-                -1.057,
+                0.91,
+                -1.274,
                 0.32
               ],
               "faces": {
@@ -22337,13 +22668,13 @@
             {
               "name": "input-disc-plate-1-0-0",
               "from": [
-                -1.2382,
-                -1.057,
+                -1.4924,
+                -1.274,
                 -0.32
               ],
               "to": [
-                1.2382,
-                -0.604,
+                1.4924,
+                -0.728,
                 0.32
               ],
               "faces": {
@@ -22370,13 +22701,13 @@
             {
               "name": "input-disc-plate-2-0-0",
               "from": [
-                -1.51,
-                -0.604,
+                -1.82,
+                -0.728,
                 -0.32
               ],
               "to": [
-                1.51,
-                0.604,
+                1.82,
+                0.728,
                 0.32
               ],
               "faces": {
@@ -22403,13 +22734,13 @@
             {
               "name": "input-disc-plate-3-0-0",
               "from": [
-                -1.2382,
-                0.604,
+                -1.4924,
+                0.728,
                 -0.32
               ],
               "to": [
-                1.2382,
-                1.057,
+                1.4924,
+                1.274,
                 0.32
               ],
               "faces": {
@@ -22436,13 +22767,13 @@
             {
               "name": "input-disc-plate-4-0-0",
               "from": [
-                -0.755,
-                1.057,
+                -0.91,
+                1.274,
                 -0.32
               ],
               "to": [
-                0.755,
-                1.51,
+                0.91,
+                1.82,
                 0.32
               ],
               "faces": {
@@ -22480,338 +22811,6 @@
             0.95,
             0.17
           ],
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "input-tyre",
-      "from": [
-        13.51,
-        15.2,
-        8.0
-      ],
-      "to": [
-        13.51,
-        15.2,
-        8.0
-      ],
-      "rotationOrigin": [
-        13.51,
-        15.2,
-        8.0
-      ],
-      "rotationY": 90.0,
-      "children": [
-        {
-          "name": "input-tyre-0",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "input-tyre-1",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 45.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "input-tyre-2",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 90.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "input-tyre-3",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 135.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "input-tyre-4",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 180.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "input-tyre-5",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 225.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "input-tyre-6",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 270.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "input-tyre-7",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 315.0,
           "faces": {
             "north": {
               "texture": "#iron"
@@ -22875,13 +22874,13 @@
             {
               "name": "output-disc-plate-0-0-0",
               "from": [
-                -0.755,
-                -1.51,
+                -0.91,
+                -1.82,
                 -0.32
               ],
               "to": [
-                0.755,
-                -1.057,
+                0.91,
+                -1.274,
                 0.32
               ],
               "faces": {
@@ -22908,13 +22907,13 @@
             {
               "name": "output-disc-plate-1-0-0",
               "from": [
-                -1.2382,
-                -1.057,
+                -1.4924,
+                -1.274,
                 -0.32
               ],
               "to": [
-                1.2382,
-                -0.604,
+                1.4924,
+                -0.728,
                 0.32
               ],
               "faces": {
@@ -22941,13 +22940,13 @@
             {
               "name": "output-disc-plate-2-0-0",
               "from": [
-                -1.51,
-                -0.604,
+                -1.82,
+                -0.728,
                 -0.32
               ],
               "to": [
-                1.51,
-                0.604,
+                1.82,
+                0.728,
                 0.32
               ],
               "faces": {
@@ -22974,13 +22973,13 @@
             {
               "name": "output-disc-plate-3-0-0",
               "from": [
-                -1.2382,
-                0.604,
+                -1.4924,
+                0.728,
                 -0.32
               ],
               "to": [
-                1.2382,
-                1.057,
+                1.4924,
+                1.274,
                 0.32
               ],
               "faces": {
@@ -23007,13 +23006,13 @@
             {
               "name": "output-disc-plate-4-0-0",
               "from": [
-                -0.755,
-                1.057,
+                -0.91,
+                1.274,
                 -0.32
               ],
               "to": [
-                0.755,
-                1.51,
+                0.91,
+                1.82,
                 0.32
               ],
               "faces": {
@@ -23069,670 +23068,6 @@
             },
             "down": {
               "texture": "#iron"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "output-tyre",
-      "from": [
-        21.35,
-        15.2,
-        8.0
-      ],
-      "to": [
-        21.35,
-        15.2,
-        8.0
-      ],
-      "rotationOrigin": [
-        21.35,
-        15.2,
-        8.0
-      ],
-      "rotationY": 90.0,
-      "children": [
-        {
-          "name": "output-tyre-0",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "output-tyre-1",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 45.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "output-tyre-2",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 90.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "output-tyre-3",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 135.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "output-tyre-4",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 180.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "output-tyre-5",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 225.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "output-tyre-6",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 270.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        },
-        {
-          "name": "output-tyre-7",
-          "from": [
-            -0.3727922061,
-            0.25,
-            -0.285
-          ],
-          "to": [
-            0.3727922061,
-            0.9,
-            0.285
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 315.0,
-          "faces": {
-            "north": {
-              "texture": "#iron"
-            },
-            "east": {
-              "texture": "#iron"
-            },
-            "south": {
-              "texture": "#iron"
-            },
-            "west": {
-              "texture": "#iron"
-            },
-            "up": {
-              "texture": "#iron"
-            },
-            "down": {
-              "texture": "#iron"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "driving-dog-21.29",
-      "from": [
-        22.645,
-        15.2,
-        8.0
-      ],
-      "to": [
-        22.645,
-        15.2,
-        8.0
-      ],
-      "rotationOrigin": [
-        22.645,
-        15.2,
-        8.0
-      ],
-      "rotationY": 90.0,
-      "children": [
-        {
-          "name": "driving-dog-21.29-0",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-1",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 45.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-2",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 90.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-3",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 135.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-4",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 180.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-5",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 225.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-6",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 270.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-7",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 315.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
             }
           }
         }
@@ -24140,6 +23475,668 @@
             0
           ],
           "children": [
+            {
+              "name": "brake-shaft-rotor-tyre",
+              "from": [
+                0,
+                0,
+                -4.32
+              ],
+              "to": [
+                0,
+                0,
+                -4.32
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                -4.32
+              ],
+              "children": [
+                {
+                  "name": "brake-shaft-rotor-tyre-0",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-tyre-1",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-tyre-2",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 90.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-tyre-3",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 135.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-tyre-4",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 180.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-tyre-5",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 225.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-tyre-6",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 270.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-tyre-7",
+                  "from": [
+                    -0.3437972568,
+                    0.25,
+                    -0.125
+                  ],
+                  "to": [
+                    0.3437972568,
+                    0.83,
+                    0.125
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 315.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#iron"
+                    },
+                    "east": {
+                      "texture": "#iron"
+                    },
+                    "south": {
+                      "texture": "#iron"
+                    },
+                    "west": {
+                      "texture": "#iron"
+                    },
+                    "up": {
+                      "texture": "#iron"
+                    },
+                    "down": {
+                      "texture": "#iron"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "brake-shaft-rotor-driving-dog",
+              "from": [
+                0,
+                0,
+                -3.2225
+              ],
+              "to": [
+                0,
+                0,
+                -3.2225
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                -3.2225
+              ],
+              "children": [
+                {
+                  "name": "brake-shaft-rotor-driving-dog-0",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -0.9725
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    0.9725
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-1",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -0.9725
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    0.9725
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-2",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -0.9725
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    0.9725
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 90.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-3",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -0.9725
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    0.9725
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 135.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-4",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -0.9725
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    0.9725
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 180.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-5",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -0.9725
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    0.9725
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 225.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-6",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -0.9725
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    0.9725
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 270.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-7",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -0.9725
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    0.9725
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 315.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                }
+              ]
+            },
             {
               "name": "brake-shaft-rotor-spindle",
               "from": [
@@ -29214,13 +29211,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -13.8068181818,
+              "rotationY": -9.0401785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -13.8068181818,
+              "rotationY": -9.0401785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -29300,13 +29297,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -27.6136363636,
+              "rotationY": -18.0803571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -27.6136363636,
+              "rotationY": -18.0803571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -29386,13 +29383,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -41.4204545455,
+              "rotationY": -27.1205357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -41.4204545455,
+              "rotationY": -27.1205357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -29472,13 +29469,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -55.2272727273,
+              "rotationY": -36.1607142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -55.2272727273,
+              "rotationY": -36.1607142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -29558,13 +29555,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -69.0340909091,
+              "rotationY": -45.2008928571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -69.0340909091,
+              "rotationY": -45.2008928571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -29644,13 +29641,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -82.8409090909,
+              "rotationY": -54.2410714286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -82.8409090909,
+              "rotationY": -54.2410714286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -29730,13 +29727,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -96.6477272727,
+              "rotationY": -63.28125,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -96.6477272727,
+              "rotationY": -63.28125,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -29816,13 +29813,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -110.4545454545,
+              "rotationY": -72.3214285714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -110.4545454545,
+              "rotationY": -72.3214285714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -29902,13 +29899,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -124.2613636364,
+              "rotationY": -81.3616071429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -124.2613636364,
+              "rotationY": -81.3616071429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -29988,13 +29985,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -138.0681818182,
+              "rotationY": -90.4017857143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -138.0681818182,
+              "rotationY": -90.4017857143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30074,13 +30071,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -151.875,
+              "rotationY": -99.4419642857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -151.875,
+              "rotationY": -99.4419642857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30160,13 +30157,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -165.6818181818,
+              "rotationY": -108.4821428571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -165.6818181818,
+              "rotationY": -108.4821428571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30246,13 +30243,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -179.4886363636,
+              "rotationY": -117.5223214286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -179.4886363636,
+              "rotationY": -117.5223214286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30332,13 +30329,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -193.2954545455,
+              "rotationY": -126.5625,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -193.2954545455,
+              "rotationY": -126.5625,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30418,13 +30415,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -207.1022727273,
+              "rotationY": -135.6026785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -207.1022727273,
+              "rotationY": -135.6026785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30504,13 +30501,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -220.9090909091,
+              "rotationY": -144.6428571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -220.9090909091,
+              "rotationY": -144.6428571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30590,13 +30587,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -234.7159090909,
+              "rotationY": -153.6830357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -234.7159090909,
+              "rotationY": -153.6830357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30676,13 +30673,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -248.5227272727,
+              "rotationY": -162.7232142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -248.5227272727,
+              "rotationY": -162.7232142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30762,13 +30759,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -262.3295454545,
+              "rotationY": -171.7633928571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -262.3295454545,
+              "rotationY": -171.7633928571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30848,13 +30845,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -276.1363636364,
+              "rotationY": -180.8035714286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -276.1363636364,
+              "rotationY": -180.8035714286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -30934,13 +30931,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -289.9431818182,
+              "rotationY": -189.84375,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -289.9431818182,
+              "rotationY": -189.84375,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31020,13 +31017,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -303.75,
+              "rotationY": -198.8839285714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -303.75,
+              "rotationY": -198.8839285714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31106,13 +31103,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -317.5568181818,
+              "rotationY": -207.9241071429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -317.5568181818,
+              "rotationY": -207.9241071429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31192,13 +31189,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -331.3636363636,
+              "rotationY": -216.9642857143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -331.3636363636,
+              "rotationY": -216.9642857143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31278,13 +31275,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -345.1704545455,
+              "rotationY": -226.0044642857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -345.1704545455,
+              "rotationY": -226.0044642857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31364,13 +31361,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -358.9772727273,
+              "rotationY": -235.0446428571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -358.9772727273,
+              "rotationY": -235.0446428571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31450,13 +31447,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -372.7840909091,
+              "rotationY": -244.0848214286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -372.7840909091,
+              "rotationY": -244.0848214286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31536,13 +31533,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -386.5909090909,
+              "rotationY": -253.125,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -386.5909090909,
+              "rotationY": -253.125,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31622,13 +31619,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -400.3977272727,
+              "rotationY": -262.1651785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -400.3977272727,
+              "rotationY": -262.1651785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31708,13 +31705,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -414.2045454545,
+              "rotationY": -271.2053571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -414.2045454545,
+              "rotationY": -271.2053571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31794,13 +31791,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -428.0113636364,
+              "rotationY": -280.2455357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -428.0113636364,
+              "rotationY": -280.2455357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31880,13 +31877,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -441.8181818182,
+              "rotationY": -289.2857142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -441.8181818182,
+              "rotationY": -289.2857142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -31966,13 +31963,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -455.625,
+              "rotationY": -298.3258928571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -455.625,
+              "rotationY": -298.3258928571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32052,13 +32049,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -469.4318181818,
+              "rotationY": -307.3660714286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -469.4318181818,
+              "rotationY": -307.3660714286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32138,13 +32135,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -483.2386363636,
+              "rotationY": -316.40625,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -483.2386363636,
+              "rotationY": -316.40625,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32224,13 +32221,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -497.0454545455,
+              "rotationY": -325.4464285714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -497.0454545455,
+              "rotationY": -325.4464285714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32310,13 +32307,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -510.8522727273,
+              "rotationY": -334.4866071429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -510.8522727273,
+              "rotationY": -334.4866071429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32396,13 +32393,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -524.6590909091,
+              "rotationY": -343.5267857143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -524.6590909091,
+              "rotationY": -343.5267857143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32482,13 +32479,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -538.4659090909,
+              "rotationY": -352.5669642857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -538.4659090909,
+              "rotationY": -352.5669642857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32568,13 +32565,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -552.2727272727,
+              "rotationY": -361.6071428571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -552.2727272727,
+              "rotationY": -361.6071428571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32654,13 +32651,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -566.0795454545,
+              "rotationY": -370.6473214286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -566.0795454545,
+              "rotationY": -370.6473214286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32740,13 +32737,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -579.8863636364,
+              "rotationY": -379.6875,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -579.8863636364,
+              "rotationY": -379.6875,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32826,13 +32823,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -593.6931818182,
+              "rotationY": -388.7276785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -593.6931818182,
+              "rotationY": -388.7276785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32912,13 +32909,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -607.5,
+              "rotationY": -397.7678571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -607.5,
+              "rotationY": -397.7678571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -32998,13 +32995,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -621.3068181818,
+              "rotationY": -406.8080357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -621.3068181818,
+              "rotationY": -406.8080357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33084,13 +33081,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -635.1136363636,
+              "rotationY": -415.8482142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -635.1136363636,
+              "rotationY": -415.8482142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33170,13 +33167,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -648.9204545455,
+              "rotationY": -424.8883928571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -648.9204545455,
+              "rotationY": -424.8883928571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33256,13 +33253,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -662.7272727273,
+              "rotationY": -433.9285714286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -662.7272727273,
+              "rotationY": -433.9285714286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33342,13 +33339,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -676.5340909091,
+              "rotationY": -442.96875,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -676.5340909091,
+              "rotationY": -442.96875,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33428,13 +33425,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -690.3409090909,
+              "rotationY": -452.0089285714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -690.3409090909,
+              "rotationY": -452.0089285714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33514,13 +33511,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -704.1477272727,
+              "rotationY": -461.0491071429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -704.1477272727,
+              "rotationY": -461.0491071429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33600,13 +33597,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -717.9545454545,
+              "rotationY": -470.0892857143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -717.9545454545,
+              "rotationY": -470.0892857143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33686,13 +33683,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -731.7613636364,
+              "rotationY": -479.1294642857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -731.7613636364,
+              "rotationY": -479.1294642857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33772,13 +33769,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -745.5681818182,
+              "rotationY": -488.1696428571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -745.5681818182,
+              "rotationY": -488.1696428571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33858,13 +33855,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -759.375,
+              "rotationY": -497.2098214286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -759.375,
+              "rotationY": -497.2098214286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -33944,13 +33941,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -773.1818181818,
+              "rotationY": -506.25,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -773.1818181818,
+              "rotationY": -506.25,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34030,13 +34027,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -786.9886363636,
+              "rotationY": -515.2901785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -786.9886363636,
+              "rotationY": -515.2901785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34116,13 +34113,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -800.7954545455,
+              "rotationY": -524.3303571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -800.7954545455,
+              "rotationY": -524.3303571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34202,13 +34199,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -814.6022727273,
+              "rotationY": -533.3705357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -814.6022727273,
+              "rotationY": -533.3705357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34288,13 +34285,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -828.4090909091,
+              "rotationY": -542.4107142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -828.4090909091,
+              "rotationY": -542.4107142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34374,13 +34371,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -842.2159090909,
+              "rotationY": -551.4508928571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -842.2159090909,
+              "rotationY": -551.4508928571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34460,13 +34457,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -856.0227272727,
+              "rotationY": -560.4910714286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -856.0227272727,
+              "rotationY": -560.4910714286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34546,13 +34543,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -869.8295454545,
+              "rotationY": -569.53125,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -869.8295454545,
+              "rotationY": -569.53125,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34632,13 +34629,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -883.6363636364,
+              "rotationY": -578.5714285714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -883.6363636364,
+              "rotationY": -578.5714285714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34718,13 +34715,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -897.4431818182,
+              "rotationY": -587.6116071429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -897.4431818182,
+              "rotationY": -587.6116071429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34804,13 +34801,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -911.25,
+              "rotationY": -596.6517857143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -911.25,
+              "rotationY": -596.6517857143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34890,13 +34887,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -925.0568181818,
+              "rotationY": -605.6919642857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -925.0568181818,
+              "rotationY": -605.6919642857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -34976,13 +34973,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -938.8636363636,
+              "rotationY": -614.7321428571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -938.8636363636,
+              "rotationY": -614.7321428571,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35062,13 +35059,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -952.6704545455,
+              "rotationY": -623.7723214286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -952.6704545455,
+              "rotationY": -623.7723214286,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35148,13 +35145,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -966.4772727273,
+              "rotationY": -632.8125,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -966.4772727273,
+              "rotationY": -632.8125,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35234,13 +35231,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -980.2840909091,
+              "rotationY": -641.8526785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -980.2840909091,
+              "rotationY": -641.8526785714,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35320,13 +35317,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -994.0909090909,
+              "rotationY": -650.8928571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -994.0909090909,
+              "rotationY": -650.8928571429,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35406,13 +35403,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1007.8977272727,
+              "rotationY": -659.9330357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1007.8977272727,
+              "rotationY": -659.9330357143,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35492,13 +35489,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35578,13 +35575,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35664,13 +35661,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35750,13 +35747,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35836,13 +35833,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -35922,13 +35919,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -36008,13 +36005,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -36094,13 +36091,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -36180,13 +36177,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -36266,13 +36263,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
@@ -36352,13 +36349,13 @@
               "rotationY": 0
             },
             "input-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0
             },
             "output-disc": {
-              "rotationY": -1021.7045454545,
+              "rotationY": -668.9732142857,
               "rotShortestDistanceY": true,
               "rotationX": 0,
               "rotationZ": 0

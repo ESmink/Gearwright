@@ -22265,338 +22265,6 @@
       }
     },
     {
-      "name": "driving-dog-21.29",
-      "from": [
-        22.645,
-        15.2,
-        8.0
-      ],
-      "to": [
-        22.645,
-        15.2,
-        8.0
-      ],
-      "rotationOrigin": [
-        22.645,
-        15.2,
-        8.0
-      ],
-      "rotationY": 90.0,
-      "children": [
-        {
-          "name": "driving-dog-21.29-0",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-1",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 45.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-2",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 90.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-3",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 135.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-4",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 180.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-5",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 225.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-6",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 270.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        },
-        {
-          "name": "driving-dog-21.29-7",
-          "from": [
-            -0.2692388155,
-            0.05,
-            -1.355
-          ],
-          "to": [
-            0.2692388155,
-            0.65,
-            1.355
-          ],
-          "rotationOrigin": [
-            0,
-            0,
-            0
-          ],
-          "rotationZ": 315.0,
-          "faces": {
-            "north": {
-              "texture": "#bronze"
-            },
-            "east": {
-              "texture": "#bronze"
-            },
-            "south": {
-              "texture": "#bronze"
-            },
-            "west": {
-              "texture": "#bronze"
-            },
-            "up": {
-              "texture": "#bronze"
-            },
-            "down": {
-              "texture": "#bronze"
-            }
-          }
-        }
-      ]
-    },
-    {
       "name": "tailstock",
       "from": [
         24.91,
@@ -22998,6 +22666,337 @@
             0
           ],
           "children": [
+            {
+              "name": "brake-shaft-rotor-driving-dog",
+              "from": [
+                0,
+                0,
+                -3.605
+              ],
+              "to": [
+                0,
+                0,
+                -3.605
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                -3.605
+              ],
+              "children": [
+                {
+                  "name": "brake-shaft-rotor-driving-dog-0",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -1.355
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    1.355
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-1",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -1.355
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    1.355
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 45.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-2",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -1.355
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    1.355
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 90.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-3",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -1.355
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    1.355
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 135.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-4",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -1.355
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    1.355
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 180.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-5",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -1.355
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    1.355
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 225.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-6",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -1.355
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    1.355
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 270.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                },
+                {
+                  "name": "brake-shaft-rotor-driving-dog-7",
+                  "from": [
+                    -0.2692388155,
+                    0.05,
+                    -1.355
+                  ],
+                  "to": [
+                    0.2692388155,
+                    0.65,
+                    1.355
+                  ],
+                  "rotationOrigin": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotationZ": 315.0,
+                  "faces": {
+                    "north": {
+                      "texture": "#bronze"
+                    },
+                    "east": {
+                      "texture": "#bronze"
+                    },
+                    "south": {
+                      "texture": "#bronze"
+                    },
+                    "west": {
+                      "texture": "#bronze"
+                    },
+                    "up": {
+                      "texture": "#bronze"
+                    },
+                    "down": {
+                      "texture": "#bronze"
+                    }
+                  }
+                }
+              ]
+            },
             {
               "name": "brake-shaft-rotor-spindle",
               "from": [

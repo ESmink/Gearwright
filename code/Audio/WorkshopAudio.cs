@@ -55,25 +55,16 @@ internal struct StrokeCrossing
 
 internal static class ComparatorAudio
 {
-    // KNOWN FLAW (0.2.0): this still uses the old ramped 3-turn curve. The
-    // B-drive model in jonas_manufacture.py now uses a linear,
-    // pattern-dependent curve (gearbox 3.47 / oscillator 2.31 turns at
-    // frame 86), so gear and seat cues may land early or late. See the
-    // "Known flaws" section of CHANGELOG.md.
-    internal static double SpindleTurns(double frame)
+    // Jaw contacts follow the work cycle. Gear contacts follow the six spokes
+    // of the driven spindle, including a reversal halfway through a part.
+    internal static (bool Seat, bool Gear) Crossings(double from, double to,
+        double previousSpindle, double spindle, float dt)
     {
-        double up = Math.Clamp(frame - 12, 0, 12);
-        double steady = Math.Clamp(frame - 24, 0, 50);
-        double down = Math.Clamp(frame - 74, 0, 12);
-        return 3 * (up * up / 24 + steady + down - down * down / 24) / 62;
-    }
-
-    internal static (bool Seat, bool Gear) Crossings(double from, double to, float dt)
-    {
-        if (!(dt is > 0 and <= .25f && to > from && to - from <= .1)) return default;
-        double a = from * 96, b = to * 96;
-        bool seat = a < 12 && b >= 12 || a < 86 && b >= 86;
-        bool gear = Math.Floor(SpindleTurns(a) * 6) < Math.Floor(SpindleTurns(b) * 6);
+        if (!(dt is > 0 and <= .25f && to >= from && to-from <= .1)) return default;
+        double a=from*96, b=to*96;
+        bool seat=a<12 && b>=12 || a<86 && b>=86;
+        bool gear=Math.Abs(spindle-previousSpindle)<.125 &&
+            Math.Floor(previousSpindle*6)!=Math.Floor(spindle*6);
         return (seat, gear && !seat);
     }
 }

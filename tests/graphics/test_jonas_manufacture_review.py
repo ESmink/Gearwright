@@ -54,21 +54,45 @@ class JonasManufactureReviewTests(unittest.TestCase):
             self.assertLess(abs(original[2]-wrapped[2]).max(), 1.e-10)
             self.assertLess(abs(original[3]-wrapped[3]).max(), 1.e-10)
 
-    # KNOWN FLAW (0.2.0): this test still expects the pre-B drive angles
-    # (0 or 1080 outside frames 12-86), while the approved compound-reduction
-    # B drive runs continuously. Marked as an expected failure for the 0.2.0
-    # release; see the "Known flaws" section of CHANGELOG.md. The B drive has
-    # not been verified in-game. Remove this decorator when the test is
-    # updated to the B drive semantics.
-    @unittest.expectedFailure
+    def test_empty_vise_is_already_open_and_only_the_reduction_runs(self):
+        doc = compile_shape(runtime.model("empty")[0])
+        keys = doc["animations"][0]["keyframes"]
+        live = {"gear-axis-0-rotor", "compound-rotor", "gear-axis-1-rotor"}
+        for key in keys:
+            for name, pose in key["elements"].items():
+                if name not in live:
+                    self.assertEqual(keys[0]["elements"][name], pose)
+            self.assertEqual(0, key["elements"]["front-jaw"]["offsetZ"])
+            self.assertEqual(0, key["elements"]["back-jaw"]["offsetZ"])
+        for name in live:
+            self.assertNotEqual(keys[0]["elements"][name], keys[1]["elements"][name])
+
+    def test_friction_wheels_and_brake_dog_turn_with_their_shafts(self):
+        doc = compile_shape(runtime.model("gearbox")[0])
+        def find(parts, name):
+            for part in parts:
+                if part["name"] == name:
+                    return part
+                found = find(part.get("children", []), name)
+                if found:
+                    return found
+        for shaft in ("output-quill", "brake-shaft-rotor"):
+            rotor = find(doc["elements"], shaft)
+            self.assertTrue(any(p["name"].startswith(shaft+"-tyre") for p in rotor["children"]))
+        self.assertTrue(any(p["name"].startswith("brake-shaft-rotor-driving-dog") for p in rotor["children"]))
+
     def test_jaws_lock_before_spinning_and_release_after_the_weight_returns(self):
         for state in ("oscillator", "gearbox"):
+            turns = 18 if state == "gearbox" else 12
             doc, _, _ = jonas.mechanism(state)
             frames = doc["animations"][0]["keyframes"]
             self.assertEqual(list(range(97)), [key["frame"] for key in frames])
             for frame in frames:
                 n, pose = frame["frame"], frame["elements"]
                 angle = pose["gear-axis-0-rotor"]["rotationZ"]
+                self.assertAlmostEqual(360*turns*n/96,angle)
+                expected = 360*turns*max(0,min(74,n-12))/(96*4)
+                self.assertAlmostEqual(expected,pose["output-quill"]["rotationZ"])
                 self.assertAlmostEqual(-angle/2, pose["compound-rotor"]["rotationZ"])
                 self.assertAlmostEqual(angle/4, pose["gear-axis-1-rotor"]["rotationZ"])
                 self.assertAlmostEqual(pose["output-clutch"]["offsetZ"],pose["selector"]["offsetX"])
@@ -80,7 +104,7 @@ class JonasManufactureReviewTests(unittest.TestCase):
                     self.assertEqual(0, pose["front-jaw"]["offsetZ"])
                 else:
                     self.assertEqual(0, pose["reaction-frame"]["rotationX"])
-                    self.assertIn(angle, (0, 1080))
+                    self.assertGreater(pose["selector"]["offsetX"],-1.035)
                 if 57 <= n <= 74:
                     self.assertAlmostEqual(pose["phase-scale-reference"]["rotationZ"],
                                            pose["phase-scale-work"]["rotationZ"])

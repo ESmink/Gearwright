@@ -6,6 +6,7 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
+using Vintagestory.GameContent.Mechanics;
 
 namespace Gearwright.Jonas;
 
@@ -14,10 +15,12 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
     private readonly JonasComparator bench;
     private readonly ICoreClientAPI client;
     private readonly LocalMachineContacts drive, brake;
+    private readonly Action<string,ElementPose> adjust;
     internal ComparatorRenderer(JonasComparator bench, ICoreClientAPI client) : base(bench,client)
     {
         this.bench = bench;
         this.client = client;
+        adjust = motion.Adjust;
         drive = new(client, bench.Pos, "comparator-drive");
         brake = new(client, bench.Pos, "comparator-brake", MachineSoundKind.Informational,
             MachineSoundPolicy.InformationalVolume);
@@ -25,6 +28,9 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
 
     private AnimationUtil? animation;
     private SteamCrankPose? pose;
+    private readonly ComparatorMotion motion = new();
+    private BEBehaviorMPBase? shaft;
+    private long nextShaftCheck;
     private (string Pattern,bool Work) previous;
     private double shown, from, target, elapsed;
     public override double RenderOrder => .49;
@@ -35,13 +41,15 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
         drive.Update(dt);
         brake.Update(dt);
         var view=(bench.Pattern,bench.Stage!=0);
-        if (previous!=view)
+        bool newRig=previous!=view;
+        if (newRig)
         {
             ReleaseRig();
             previous=view;
             shown=from=target=bench.Progress;
             elapsed=0;
-            if (bench.Pattern!="") Create();
+            motion.Mount(bench.Pattern=="gearbox",shown);
+            Create();
         }
         if (animation==null || pose==null) return;
         // Spread each 125 ms server step over the interval. Never extrapolate
@@ -55,19 +63,30 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
         double before = shown;
         elapsed=Math.Min(.125,elapsed+Math.Max(0,dt));
         shown=from+(target-from)*(elapsed/.125);
+        if (client.World.ElapsedMilliseconds>=nextShaftCheck)
+        {
+            nextShaftCheck=client.World.ElapsedMilliseconds+125;
+            shaft=bench.InputShaft();
+        }
+        double input=double.NaN;
+        if (shaft?.Network is { Valid:true } && shaft.AxisSign is { Length:3 } axis)
+            input=ComparatorMotion.Project(shaft.AngleRad,axis[0],axis[2],bench.Front);
+        double spindle=motion.Spindle;
+        if (!motion.Update(shaft,input,shown,bench.Working,dt) && !newRig) return;
         if (bench.Writable && bench.Stage != 0)
         {
-            var (seat, gear) = ComparatorAudio.Crossings(before, shown, dt);
+            var (seat, gear) = ComparatorAudio.Crossings(before,shown,spindle,motion.Spindle,dt);
             if (seat) brake.Trigger();
             if (gear) drive.Trigger();
         }
         pose.Apply(Math.Min(shown,.99999999),animation.animator.TransformationMatrices,
-                   animation.animator.TransformationMatricesDefaultPose);
+                   animation.animator.TransformationMatricesDefaultPose,adjust:adjust);
     }
 
     private void Create()
     {
-        var shape=Shape.TryGet(client,$"gearwright:shapes/block/jonas/comparator-{bench.Pattern}.json").Clone();
+        string kind=bench.Pattern.Length==0 ? "empty" : bench.Pattern;
+        var shape=Shape.TryGet(client,$"gearwright:shapes/block/jonas/comparator-{kind}.json").Clone();
         if (bench.Stage!=0)
         {
             var sample=Shape.TryGet(client,$"game:shapes/item/jonas/frames/{bench.Pattern}01.json");
@@ -90,7 +109,7 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
         new() { Name=name, From=origin, To=(double[])origin.Clone(), RotationOrigin=(double[])origin.Clone(), Children=children };
 
     // Fit a private copy of the installed game's item and turn the individual teeth on
-    // their native shafts. Both the drive and the workpiece follow the server's one clock.
+    // their native shafts. The live pose controller uses these same pivots.
     internal static void MountWork(Shape benchShape,Shape itemShape,bool gearbox)
     {
         var sample=itemShape.Clone();
@@ -122,10 +141,10 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
             new() { RotationX=0, RotationY=y, RotationZ=z };
         foreach (var key in benchShape.Animations[0].KeyFrames)
         {
-            double drive=key.Elements["gear-axis-0-rotor"].RotationZ ?? 0;
+            double drive=key.Elements["output-quill"].RotationZ ?? 0;
             if (gearbox)
             {
-                double angle=drive*.9/1.1;
+                double angle=-drive*ComparatorMotion.DiscRatio;
                 key.Elements["sample-GearLarger1"]=Spin(y:angle);
                 key.Elements["sample-GearLarger26"]=Spin(y:-angle);
                 key.Elements["sample-GearLarger30"]=Spin(y:angle);

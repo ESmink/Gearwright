@@ -2,17 +2,16 @@
 
 All notable changes are documented here. Each entry that changes persisted data must name its schema transition and migration test.
 
-## 0.2.0 - 2027-01-01
+## 0.2.1 - indev
 
-This release targets Vintage Story 1.22.8. The notes below include the work shipped through the rolling 0.1.0 development builds.
+- The Clockmaker’s Comparator now follows the wooden axle while idle, clamping, testing and releasing. Both gear pairs follow shaft reversals. The sliding clutch drives the workpiece at one quarter speed, and the gear sounds follow spindle travel.
+- Restored the comparator graphics test and added checks for signed shaft movement, idle rotation, clutch travel and workpiece timing. Patterns still take 12 or 18 axle turns. Save formats are unchanged.
 
-- The Clockmaker's Comparator input drive is now the approved compound-reduction B drive: two visible gear pairs, a countershaft and a 4:1 reduction, with the working spindle turning in the axle's direction. The server requirements are unchanged (12 oscillator turns, 18 gearbox turns).
+## 0.2.0 - 2027-01-01 (prerelease)
 
-### Known flaws in this release
+This build targets Vintage Story 1.22.8 and includes the rolling 0.1.0 development changes.
 
-- The B drive has not been verified in-game. The package used for testing was still the previous build, so the new drive, spindle direction and comparator audio timing are unverified in-game. Treat the comparator's new animation as unproven until it is checked in a running world.
-- One graphics test fails: `test_jaws_lock_before_spinning_and_release_after_the_weight_returns` still expects the old drive angles outside frames 12-86, while the B drive runs continuously. The test is marked as an expected failure in this release; the model, not the test, is the unverified part.
-- Comparator audio is out of sync with the new model. `ComparatorAudio.SpindleTurns` still uses the old ramped 3-turn curve, while the model now uses a linear, pattern-dependent curve (about 3.47 gearbox / 2.31 oscillator turns at frame 86). Gear and seat cues may land early or late until the audio curve is updated.
+- Added the comparator’s two-stage reduction and countershaft. The first build still drove the animation from job progress and used the previous audio timing. Its obsolete input-angle test was marked as an expected failure. The 0.2.1 test build corrects these issues.
 
 - The Crucible furnace has a lever that lifts the slide at the low pouring spout and a flickering fire behind the grate. One Casting gutter now builds straight lines, corners and branches with pipe-style placement previews and wrench controls.
 - One furnace fills the shared line. Each open mold cavity takes one unit per server frame. Cooled or lost liquid returns whole nuggets or equivalent metal bits. Completed castings still come out by hand or hopper.

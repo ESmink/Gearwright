@@ -7,6 +7,9 @@ from graphics.models.parts.steam_workshop import Part, end_cover
 
 COMPARATOR = "a-clockmakers-comparator"
 CYCLE_END = 96
+DISC_RADIUS = 1.68
+DISC_RATIO = .9 / DISC_RADIUS
+TYRE_WIDTH = .25
 TEXTURES = {
     "oak": "block/wood/debarked/oak", "walnut": "block/wood/planks/walnut1",
     "iron": "block/metal/sheet-plain/iron2", "brass": "block/metal/sheet/brass1",
@@ -141,7 +144,7 @@ def gear(part, name, x, teeth, pitch, phase):
              rotation_origin=(0,0,0),rotation=(0,0,phase))
 
 
-def input_rig(root):
+def input_rig(root, gearbox):
     def shaft(name,y,z,a,b):
         axis=root.joint(name,(0,y,z),(0,90,0)).joint("rotor",(0,0,0))
         axis.box("shaft",(-.31,-.31,a),(.31,.31,b),"iron")
@@ -185,7 +188,8 @@ def input_rig(root):
     clutch.sleeve("shoulder",(0,0,12.3),"z",1.0,.22,"iron",thickness=.56)
     clutch.box("line",(-.14,1.72,10.72),(.14,1.79,11.26),"enamel")
     quill=output.joint("quill",(0,0,0))
-    quill.box("key",(-.29,-.29,9.24),(.29,.29,13.24),"iron")
+    key_end = 15.05-DISC_RADIUS-TYRE_WIDTH/2 if gearbox else 13.24
+    quill.box("key",(-.29,-.29,9.24),(.29,.29,key_end),"iron")
     quill.sleeve("coupler",(0,0,12.88),"z",.63,.69,"bronze",thickness=.34)
     root.sleeve("steady",(12.87,15.2,8),"x",1.03,.62,"bronze",thickness=.32)
     root.box("steady-seat",(12.59,13.2,7.42),(13.16,14.23,8.58),"iron")
@@ -197,6 +201,7 @@ def input_rig(root):
     for z in (6.84,8.87):
         fork.box(f"fork-{z}",(11.30,13.79,z),(12.19,15.54,z+.29),"bronze")
     fork.box("flag",(11.42,15.34,6.02),(12.06,16.91,6.57),"brass")
+    return quill
 
 
 def comparator(root, gearbox, exposed, empty=False):
@@ -232,7 +237,7 @@ def comparator(root, gearbox, exposed, empty=False):
     brace(root, "reference-conduit", (26.1, 14.9, 13.4), (19.4, 18.65, 14.14), .33, .35, "copper")
     pickup(root, (26.22, 12.3, 13.30))
     pattern(root, (21, 12.22, 1.85), gearbox, inserted=not empty)
-    input_rig(root)
+    quill = input_rig(root, gearbox)
     for z in (5.83, 9.18):
         root.box(f"way-{z}", (9.17, 11.6, z), (27.70, 12.40, z+1.00), "iron")
     root.box("fixture-foot", (12.52, 12.39, 5.57), (22.65, 13.2, 10.52), "bronze")
@@ -250,21 +255,24 @@ def comparator(root, gearbox, exposed, empty=False):
     if gearbox:
         root.box("fixture-sole", (16.71, 13.18, 6.5), (18.33, 14.30, 9.5), "iron")
         # Two friction discs turn the drive through a right angle to the native gear pins.
-        for station, x, direction in (("input", 15.05, -1), ("output", 20.25, 1)):
+        for station, x in (("input", 15.05), ("output", 20.25)):
             disc = root.joint(station+"-disc", (x, 14.13, 8))
-            end_cover(disc, "plate", (0, -.15, 0), "y", 1.51, "bronze")
+            end_cover(disc, "plate", (0, -.15, 0), "y", 1.82, "bronze")
             disc.box("pin", (-.17, 0, -.17), (.17, .95, .17), "iron")
-            drives.append((disc, "Y", .9/1.1))
-            tyre = x+direction*(1.54 if station=="input" else 1.10)
-            root.sleeve(station+"-tyre", (tyre, 15.20, 8), "x", .9, .57, "iron", thickness=.65)
+            drives.append((disc, "Y", DISC_RATIO))
+        # Both tyres roll outside the mounted part. The
+        # octagonal tread measures .83 to the flat and .90 to the corner.
+        quill.sleeve("tyre", (0, 0, 15.05-DISC_RADIUS), "z", .83, TYRE_WIDTH, "iron", thickness=.58)
     else:
         root.box("fixture-sole", (13.45, 13.18, 6.44), (21.63, 14.16, 9.41), "iron")
-    for x0, x1 in ((21.29, 24.00),):
-        root.sleeve(f"driving-dog-{x0}", ((x0+x1)/2, 15.20, 8), "x", .65, x1-x0, "bronze", thickness=.60)
     # The rotating drum and its independently suspended brake share a spindle.
     root.box("tailstock", (24.91, 12.38, 6.77), (26.87, 14.68, 9.23), "walnut")
     root.sleeve("tailstock-bearing", (25.89, 15.20, 8), "x", 1.10, 2.0, "bronze", thickness=.55)
     tail = root.joint("brake-shaft", (26.25, 15.20, 8), (0, 90, 0)).joint("rotor", (0, 0, 0))
+    if gearbox:
+        tail.sleeve("tyre", (0, 0, 20.25+DISC_RADIUS-26.25), "z", .83, TYRE_WIDTH, "iron", thickness=.58)
+    start = 20.25+DISC_RADIUS+TYRE_WIDTH/2 if gearbox else 21.29
+    tail.sleeve("driving-dog", (0, 0, (start+24)/2-26.25), "z", .65, 24-start, "bronze", thickness=.60)
     tail.box("spindle", (-.4, -.4, -3.48), (.4, .4, 3.35), "iron")
     wheel(tail, 2.13, 0, "iron", 0)
     tail.sleeve("drum", (0, 0, 1.14), "z", 1.82, 1.78, "iron", thickness=.6)
@@ -301,25 +309,27 @@ def model(state):
     motion = animate(shape, "Clamp, run up, prove, release", "prove", CYCLE_END+1, version=1,
                      on_animation_end="Hold", on_activity_stopped="Stop")
     for frame in range(CYCLE_END+1):
-        closed = ramp(frame, 1, 12)*(1-ramp(frame, 86, 95))
-        turns = spindle_turns(frame, gearbox)
+        cycle = 0 if state=="empty" else frame
+        closed = ramp(cycle, 1, 12)*(1-ramp(cycle, 86, 95))
+        turns = spindle_turns(cycle, gearbox)
         angle = (18 if gearbox else 12)*360*frame/96
-        travel = -1.035*ramp(frame,6,12)*(1-ramp(frame,86,92))
+        travel = -1.035*ramp(cycle,6,12)*(1-ramp(cycle,86,92))
         motion.keyframe(frame,shape.ref("gear-axis-0-rotor"),rotationZ=angle)
         motion.keyframe(frame,shape.ref("compound-rotor"),rotationZ=-angle/2)
         motion.keyframe(frame,shape.ref("gear-axis-1-rotor"),rotationZ=angle/4)
         motion.keyframe(frame,shape.ref("output-clutch"),rotationZ=360*turns,offsetZ=travel)
         motion.keyframe(frame,shape.ref("output-quill"),rotationZ=360*turns)
         motion.keyframe(frame,shape.ref("selector"),offsetX=travel)
-        torque = reaction_angle(frame, gearbox)
-        swinging = ramp(frame, 13, 27)*(1-ramp(frame, 74, 86))
+        torque = reaction_angle(cycle, gearbox)
+        swinging = ramp(cycle, 13, 27)*(1-ramp(cycle, 74, 86))
         ref = swinging*33*math.sin(math.tau*turns)
         work = ref + swinging*(1-ramp(frame, 31, 57))*33*math.cos(math.tau*turns)
         motion.keyframe(frame, hands[0].parent, rotationZ=ref)
         motion.keyframe(frame, hands[1].parent, rotationZ=work)
         motion.keyframe(frame, shape.ref("reaction-frame"), rotationX=torque)
-        motion.keyframe(frame, shape.ref("front-jaw"), offsetZ=-1.05*(1-closed))
-        motion.keyframe(frame, shape.ref("back-jaw"), offsetZ=1.05*(1-closed))
+        opening = 0 if state=="empty" else 1.05*(1-closed)
+        motion.keyframe(frame, shape.ref("front-jaw"), offsetZ=-opening)
+        motion.keyframe(frame, shape.ref("back-jaw"), offsetZ=opening)
         motion.keyframe(frame, shape.ref("vise-screw"), rotationZ=360*closed)
         for drive, axis, ratio in drives:
             motion.keyframe(frame, drive.parent, **{"rotation"+axis: -360*turns*ratio,

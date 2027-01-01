@@ -22,6 +22,7 @@ public sealed class JonasComparator : FoundryEntity
     internal double Turns { get; private set; }
     internal int RequiredTurns => Pattern=="gearbox" ? 18 : 12;
     internal double Progress => Stage==2 ? 1 : Turns/RequiredTurns;
+    internal bool Working => Writable && Stage==1 && status=="working";
     private ITreeAttribute patternAttributes = new TreeAttribute(), blankAttributes = new TreeAttribute();
     private string status="pattern";
     private readonly MechanicalLoadTerminal load;
@@ -58,6 +59,16 @@ public sealed class JonasComparator : FoundryEntity
         return true;
     }
 
+    internal BEBehaviorMPBase? InputShaft()
+    {
+        var side=Front.GetCCW();
+        var pos=Pos.AddCopy(side);
+        var blocks=Api.World.BlockAccessor;
+        if (blocks.GetChunkAtBlockPos(pos)==null || blocks.GetBlock(pos) is not BlockAxle axle ||
+            !axle.IsOrientedTo(side)) return null;
+        return blocks.GetBlockEntity(pos)?.GetBehavior<BEBehaviorMPBase>();
+    }
+
     internal void Tick(float seconds)
     {
         if (!Writable || Stage!=1) { load.LeaveNetwork(); return; }
@@ -68,10 +79,8 @@ public sealed class JonasComparator : FoundryEntity
         if (!Assembled()) { Wait("frame"); return; }
         var source=rifts?.Source(Pos);
         if (source==null) { Wait("rift"); return; }
-        var blocks=world.BlockAccessor;
-        if (blocks.GetChunkAtBlockPos(pos)==null || !SteamWorkshopSystem.SameClaim(world,Pos,pos) ||
-            blocks.GetBlock(pos) is not BlockAxle axle || !axle.IsOrientedTo(side) ||
-            blocks.GetBlockEntity(pos)?.GetBehavior<BEBehaviorMPBase>() is not { Network: { Valid:true, fullyLoaded:true } net } shaft ||
+        if (InputShaft() is not { Network: { Valid:true, fullyLoaded:true } net } shaft ||
+            !SteamWorkshopSystem.SameClaim(world,Pos,pos) ||
             !net.nodes.TryGetValue(pos,out var node) || !ReferenceEquals(shaft,node) ||
             !float.IsFinite(net.Speed) || !float.IsFinite(shaft.GearedRatio) || net.Speed*shaft.GearedRatio==0 ||
             !load.Attach(net))
@@ -174,7 +183,7 @@ public sealed class JonasComparator : FoundryEntity
             : Lang.Get("gearwright:jonas-"+status,(int)(Progress*100)));
     }
     public override bool OnTesselation(ITerrainMeshPool pool,ITesselatorAPI tess) =>
-        renderer!=null && Pattern.Length!=0;
+        renderer!=null;
     public override void OnBlockRemoved() { load.LeaveNetwork(); renderer?.Dispose(); base.OnBlockRemoved(); }
     public override void OnBlockUnloaded() { load.LeaveNetwork(); renderer?.Dispose(); base.OnBlockUnloaded(); }
 }

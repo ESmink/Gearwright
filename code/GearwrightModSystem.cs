@@ -15,7 +15,7 @@ namespace Gearwright;
 public sealed class GearwrightModSystem : ModSystem
 {
     public const string ModId = "gearwright";
-    public const string ModVersion = "0.2.0";
+    public const string ModVersion = "0.2.1";
     public const string WorldStateStorageKey = "gearwright:world-state";
 
     private ICoreServerAPI? serverApi;

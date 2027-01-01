@@ -12,7 +12,7 @@ from graphics.review.opening_bloomery import sheet
 
 
 REVIEW = Path("generated/jonas-manufacture-review")
-from graphics.models.jonas_manufacture import COMPARATOR, CYCLE_END, model, spindle_turns
+from graphics.models.jonas_manufacture import COMPARATOR, CYCLE_END, DISC_RATIO, model, spindle_turns
 
 
 def spindle_pivots(elements, targets):
@@ -41,7 +41,7 @@ def sample(doc, resolver, gearbox, pivot, rotation):
         final = spinning["keyframes"][-1]["elements"]
         spindle_pivots(native["elements"], set(final))
         for key in doc["animations"][0]["keyframes"]:
-            turns = -spindle_turns(key["frame"], True)*.9/1.1
+            turns = -spindle_turns(key["frame"], True)*DISC_RATIO
             for gear, angle in final.items():
                 key["elements"]["sample-"+gear] = {"rotationY": 2*angle["rotationY"]*turns,
                                                    "rotShortestDistanceY": True}
