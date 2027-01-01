@@ -82,23 +82,24 @@
     "base": "gearwright:block/jonas/comparator-empty"
   },
   "textures": {
+    "planed": { "base": "gearwright:block/planed-timber" },
     "oak": {
-      "base": "game:block/wood/debarked/oak"
+      "base": "gearwright:block/oiled-timber"
     },
     "walnut": {
       "base": "game:block/wood/planks/walnut1"
     },
     "iron": {
-      "base": "game:block/metal/sheet-plain/iron2"
+      "base": "gearwright:block/forged-iron"
     },
     "brass": {
-      "base": "game:block/metal/sheet/brass1"
+      "base": "gearwright:block/brushed-brass"
     },
     "bronze": {
       "base": "game:block/metal/sheet/tinbronze1"
     },
     "copper": {
-      "base": "game:block/metal/sheet/copper1"
+      "base": "gearwright:block/worked-copper"
     },
     "patina": {
       "base": "game:block/metal/tarnished/copper"
@@ -165,16 +166,9 @@
     }
   ],
   "guiTransform": {
-    "translation": {
-      "x": -0.25,
-      "y": -0.25,
-      "z": 0
-    },
-    "rotation": {
-      "x": -15,
-      "y": -30,
-      "z": 0
-    },
-    "scale": 0.6
+    "origin": { "x": 0.99, "y": 0.81, "z": 0.5 },
+    "translation": { "x": -1.2, "y": -1.9, "z": 0 },
+    "rotation": { "x": -16, "y": -28, "z": 0 },
+    "scale": 0.73
   }
 }

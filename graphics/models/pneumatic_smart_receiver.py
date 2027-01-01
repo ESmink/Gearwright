@@ -1,4 +1,5 @@
 """D3 approved for in-game use, followed by the requested paper-feed refinement."""
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage
 from graphics.models.pneumatic_transport import hardware
 from graphics.models.parts.jonas_printer import Controls, TEXTURES, request_printer, tube_saddle
@@ -23,4 +24,4 @@ def build():
     for terminal in (False, True):
         shape = smart_receiver(terminal)
         package.shape(shape, f"assets/gearwright/shapes/block/{shape.id}.json")
-    return package
+    return finish_workshop(package)

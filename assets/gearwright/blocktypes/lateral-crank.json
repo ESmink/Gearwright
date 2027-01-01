@@ -11,8 +11,8 @@
   "shape": { "base": "gearwright:block/gearwright-empty" },
   "shapeInventory": { "base": "gearwright:block/lateral-crank-inventory" },
   "textures": {
-    "gw-oak": { "base": "game:block/wood/debarked/oak" },
-    "gw-iron": { "base": "game:block/metal/sheet-plain/iron2" },
+    "gw-oak": { "base": "gearwright:block/oiled-timber" },
+    "gw-iron": { "base": "gearwright:block/forged-iron" },
     "gw-bronze": { "base": "game:block/metal/sheet/tinbronze1" },
     "gw-copper": { "base": "game:block/metal/sheet/copper1" },
     "gw-glass": { "base": "gearwright:block/inspection-glass" },

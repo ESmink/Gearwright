@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Gearwright.Audio;
 using Gearwright.Steam;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -22,12 +23,45 @@ public sealed class CrucibleFurnace : FoundryEntity
     private double burnSeconds, settleSeconds;
     private bool tapOpen;
     private long retryPour;
+    private WorkshopCue tap;
+    private LocalMachineLoop? fire;
+    private FurnaceRenderer? renderer;
+    internal bool Open => tapOpen;
+    internal bool Burning => burnSeconds>0;
+    internal int SpoutTemperature => Writable && Open && Burning ? temperature : 20;
+    internal BlockFacing Spout => Front.GetCW();
     private string status = "empty";
 
     public override void Initialize(ICoreAPI api)
     {
         base.Initialize(api);
         if (api.Side == EnumAppSide.Server) RegisterGameTickListener(Tick, 1000);
+        else if (api is ICoreClientAPI client)
+        {
+            fire = new(client, Pos, "hearth");
+            renderer = new(this,client);
+            client.Event.RegisterRenderer(renderer,EnumRenderStage.Opaque,"gearwright-crucible");
+            RegisterGameTickListener(dt => fire.Update(dt, Writable && burnSeconds > 0 ? 1 : 0), 100);
+        }
+    }
+    public override void OnBlockUnloaded() { fire?.Dispose(); renderer?.Dispose(); base.OnBlockUnloaded(); }
+    public override void OnBlockRemoved()
+    {
+        if (Writable && Api?.Side==EnumAppSide.Server) CastingMetal.Refund(Api.World,Pos,ref metal,ref units);
+        fire?.Dispose();
+        renderer?.Dispose();
+        base.OnBlockRemoved();
+    }
+
+    internal override ITreeAttribute PackDrop()
+    {
+        var doc=Pack();
+        if (metal!=null && (units<5 || CastingMetal.RefundItem(Api.World,metal)!=null))
+        {
+            doc.SetInt("units",0);
+            doc.SetString("metal","");
+        }
+        return doc;
     }
 
     internal static int MetalUnits(ItemStack stack)
@@ -95,8 +129,11 @@ public sealed class CrucibleFurnace : FoundryEntity
         double seconds = Math.Clamp(dt, 0, 1);
         Pull(Pos.UpCopy(2), BlockFacing.DOWN, false);
         int demand = charge.Count > 0 ? charge.Max(c => c.Collectible.CombustibleProps.MeltingPoint) : 0;
+        var product = charge.Count>0 && settleSeconds<=seconds ? ResolveMetal() : null;
+        if (product!=null) demand=Math.Max(demand,product.CombustibleProps.MeltingPoint);
+        int meltAt=demand;
         if (tapOpen && metal != null) demand = Math.Max(demand, metal.CombustibleProps.MeltingPoint);
-        if (burnSeconds <= 0 && temperature < demand)
+        if (burnSeconds <= 0 && demand>0 && temperature-2 < demand)
             Pull(Pos.AddCopy(Front.GetCCW()), Front.GetCW(), true);
         var before = (temperature, burnSeconds, settleSeconds, units, status);
         bool wasBurning = burnSeconds > 0;
@@ -109,10 +146,9 @@ public sealed class CrucibleFurnace : FoundryEntity
             status = "heating";
             if (settleSeconds <= 0)
             {
-                var product = ResolveMetal();
-                if (product == null) status = "mixture";
+                if (product == null || CastingMetal.RefundItem(world,product)==null) status = "mixture";
                 else if (metal != null && metal != product) status = "drain";
-                else if (temperature >= charge.Max(c => c.Collectible.CombustibleProps.MeltingPoint))
+                else if (temperature >= meltAt)
                 {
                     units += charge.Sum(c => c.StackSize * MetalUnits(c));
                     metal = product;
@@ -122,20 +158,24 @@ public sealed class CrucibleFurnace : FoundryEntity
         }
         if (metal != null && units > 0)
         {
-            if (!tapOpen) { if (charge.Count == 0) status = "held"; }
-            else if (temperature < metal.CombustibleProps.MeltingPoint) status = "reheat";
+            if (temperature < metal.CombustibleProps.MeltingPoint)
+            {
+                CastingMetal.Refund(world,Pos,ref metal,ref units);
+                status = units==0 ? "cooled" : "reheat";
+            }
+            else if (!tapOpen) { if (charge.Count == 0) status = "held"; }
             else if (world.ElapsedMilliseconds >= retryPour)
             {
-                int moved = CastingChannel.Pour(world, Pos, Front.GetCW(), new ItemStack(metal), Math.Min(25, units), temperature);
+                int moved = CastingChannel.Pour(world, Pos, Spout, new ItemStack(metal), units, temperature);
                 units -= moved;
                 status = moved > 0 ? "pouring" : "outlet";
-                retryPour = world.ElapsedMilliseconds + (moved > 0 ? 0 : 3000);
+                retryPour = world.ElapsedMilliseconds + (moved > 0 ? 0 : 1000);
                 if (units == 0) metal = null;
             }
             else status = "outlet";
         }
         if (before != (temperature, burnSeconds, settleSeconds, units, status))
-            MarkDirty(wasBurning != (burnSeconds > 0));
+            MarkDirty(wasBurning != Burning || before.status=="pouring" || status=="pouring");
     }
     internal static int Heat(int temperature, int fuel, double burning, double seconds)
     {
@@ -166,7 +206,14 @@ public sealed class CrucibleFurnace : FoundryEntity
                 MarkDirty(true);
             }
         }
-        else if (server) { tapOpen = !tapOpen; retryPour = 0; MarkDirty(true); }
+        else if (server)
+        {
+            tapOpen = !tapOpen;
+            retryPour = Api.World.ElapsedMilliseconds + (tapOpen ? 400 : 0);
+            if (!tapOpen && status=="pouring") status=units>0 ? "held" : "empty";
+            MarkDirty(true);
+            tap.Play(Api.World, Pos, "cast-gate");
+        }
         return true;
     }
     internal override void Write(ITreeAttribute doc)
@@ -231,12 +278,9 @@ public sealed class CrucibleFurnace : FoundryEntity
     protected override void WriteDisplay(ITreeAttribute tree) => tree.SetString("foundryStatus", status);
     public override bool OnTesselation(ITerrainMeshPool pool, ITesselatorAPI tess)
     {
-        if (Api is ICoreClientAPI client)
-        {
-            if (burnSeconds > 0) Mesh(client, Block, pool, tess, "fire", Front);
-            if (tapOpen) Mesh(client, Block, pool, tess, "open-tap", Front);
-        }
-        return false;
+        if (renderer==null || Api is not ICoreClientAPI client) return false;
+        if (tapOpen && status=="pouring") Mesh(client, Block, pool, tess, "open-tap", Front);
+        return true;
     }
     public override void GetBlockInfo(IPlayer player, StringBuilder text)
     {

@@ -2,10 +2,10 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "brick": "game:block/clay/brick/fire3",
-    "oak": "game:block/wood/debarked/oak",
-    "iron": "game:block/metal/sheet-plain/iron2",
-    "copper": "game:block/metal/sheet/copper1",
+    "brick": "gearwright:block/kiln-brick",
+    "oak": "gearwright:block/oiled-timber",
+    "iron": "gearwright:block/forged-iron",
+    "copper": "gearwright:block/worked-copper",
     "bronze": "game:block/metal/sheet/tinbronze1",
     "coal": "game:block/coal/charcoal",
     "ember": "game:block/coal/ember",
@@ -18,35 +18,80 @@
   },
   "elements": [
     {
-      "name": "indicator",
+      "name": "spout",
       "from": [
-        12.93,
-        8.05,
-        -0.35
+        15.96,
+        6.56,
+        6.96
       ],
       "to": [
-        13.99,
-        8.36,
-        0.05
+        18.91,
+        6.89,
+        9.04
       ],
       "faces": {
         "north": {
-          "texture": "#bronze"
+          "texture": "#hot",
+          "glow": 235
         },
         "east": {
-          "texture": "#bronze"
+          "texture": "#hot",
+          "glow": 235
         },
         "south": {
-          "texture": "#bronze"
+          "texture": "#hot",
+          "glow": 235
         },
         "west": {
-          "texture": "#bronze"
+          "texture": "#hot",
+          "glow": 235
         },
         "up": {
-          "texture": "#bronze"
+          "texture": "#hot",
+          "glow": 235
         },
         "down": {
-          "texture": "#bronze"
+          "texture": "#hot",
+          "glow": 235
+        }
+      }
+    },
+    {
+      "name": "spill",
+      "from": [
+        18.87,
+        5.82,
+        7.04
+      ],
+      "to": [
+        19.26,
+        6.88,
+        8.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hot",
+          "glow": 225
+        },
+        "east": {
+          "texture": "#hot",
+          "glow": 225
+        },
+        "south": {
+          "texture": "#hot",
+          "glow": 225
+        },
+        "west": {
+          "texture": "#hot",
+          "glow": 225
+        },
+        "up": {
+          "texture": "#hot",
+          "glow": 225
+        },
+        "down": {
+          "texture": "#hot",
+          "glow": 225
         }
       }
     }

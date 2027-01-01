@@ -2,14 +2,15 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "oak": "game:block/wood/planks/oak1",
-    "copper": "game:block/metal/sheet/copper1",
-    "brass": "game:block/metal/sheet/brass1",
+    "oak": "gearwright:block/oiled-timber",
+    "copper": "gearwright:block/worked-copper",
+    "brass": "gearwright:block/brushed-brass",
     "bronze": "game:block/metal/sheet/tinbronze1",
     "temporal": "game:item/resource/temporalgear",
     "glass": "gearwright:block/inspection-glass",
     "shadow": "gearwright:block/inspection-shadow",
-    "iron": "game:block/metal/sheet-plain/iron2"
+    "iron": "gearwright:block/forged-iron",
+    "journal": "game:block/metal/sheet/tinbronze1"
   },
   "textureSizes": {
     "oak": [
@@ -789,22 +790,22 @@
       "group": "port",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -823,22 +824,22 @@
       "group": "port",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -857,22 +858,22 @@
       "group": "port",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -891,22 +892,22 @@
       "group": "port",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },

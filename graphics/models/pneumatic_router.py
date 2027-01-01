@@ -1,5 +1,6 @@
 """Approved router A hardware, with independently controlled runtime joints."""
 from dataclasses import replace
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage, Vec3
 from graphics.models.pneumatic_transport import strip_cargo
 from graphics.review.pneumatic_router import APPROVED_REFERENCE, candidate_shape
@@ -49,4 +50,4 @@ def hardware():
 def build():
     package = ModelPackage('pneumatic_router')
     package.shape(hardware(), 'assets/gearwright/shapes/block/pneumatic-router.json')
-    return package
+    return finish_workshop(package)

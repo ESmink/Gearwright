@@ -1,4 +1,5 @@
 using System;
+using Gearwright.Audio;
 using Gearwright.Rendering;
 using Gearwright.Steam;
 using Vintagestory.API.Client;
@@ -13,12 +14,23 @@ internal sealed class BloomeryRenderer : BlockEntityRenderer
 {
     private readonly OpeningBloomery hearth;
     private readonly ICoreClientAPI client;
+    private readonly LocalMachineLoop coals;
+    private readonly LocalMachineContacts door, rake;
     internal BloomeryRenderer(OpeningBloomery hearth, ICoreClientAPI client) : base(hearth,client)
-    { this.hearth = hearth; this.client = client; }
+    {
+        this.hearth = hearth;
+        this.client = client;
+        coals = new(client, hearth.Pos, "hearth");
+        door = new(client, hearth.Pos, "bloom-door", MachineSoundKind.Informational,
+            MachineSoundPolicy.InformationalVolume);
+        rake = new(client, hearth.Pos.AddCopy(hearth.Front), "bloom-rake", MachineSoundKind.Informational,
+            MachineSoundPolicy.InformationalVolume);
+    }
     private readonly (AnimationUtil Anim, SteamCrankPose Pose)?[] views = new (AnimationUtil, SteamCrankPose)?[2];
     private int visible = -1;
-    private double shown = -1;
-    private Phase previous;
+    private double shown = -1, shownRake = -1;
+    private Phase previous, previousRake;
+    private float doorFraction;
     public override double RenderOrder => .49;
     public override int RenderRange => 48;
 
@@ -43,13 +55,45 @@ internal sealed class BloomeryRenderer : BlockEntityRenderer
             views[index]!.Value.Anim.renderer.ShouldRender = true;
             visible = index;
         }
-        if (shown<0 || previous!=hearth.State || Math.Abs(shown-hearth.Elapsed)>.35) shown = hearth.Elapsed;
-        else shown += Math.Clamp(hearth.Elapsed-shown,-dt*1.2,dt*1.2);
+        coals.Update(dt, hearth.Heating ? .85 : 0);
+        door.Update(dt);
+        rake.Update(dt);
+        double before = shown, beforeRake = shownRake;
+        shown = Follow(previous,hearth.State,shown,hearth.Elapsed,dt);
+        shownRake = Follow(previousRake,hearth.Rake,shownRake,hearth.RakeElapsed,dt);
+        if (hearth.Writable && dt is > 0 and <= .25f)
+        {
+            if (previous==hearth.State && previous is Phase.Heating or Phase.Feed && before < .25 && shown >= .25)
+                door.Trigger();
+            if (previousRake==hearth.Rake && previousRake is Phase.Sweep or Phase.Return)
+            {
+                double contact = previousRake == Phase.Sweep ? SweepSeconds * .52 : ReturnSeconds * .55;
+                if (beforeRake < contact && shownRake >= contact) rake.Trigger(previousRake == Phase.Sweep ? 1 : .6);
+            }
+        }
         previous = hearth.State;
+        previousRake = hearth.Rake;
         var (anim,pose) = views[index]!.Value;
-        pose.Apply(Math.Min(.9999999,Frame(previous,shown)/48),anim.animator.TransformationMatrices,
-            anim.animator.TransformationMatricesDefaultPose);
-        if (hearth.Cargo is { } stack) RenderStack(stack,dt);
+        bool sweeping = previousRake is Phase.Sweep or Phase.Return;
+        double doors = Frame(previous,shown);
+        doorFraction = (float)(doors/16);
+        double frame = sweeping ? Frame(previousRake,shownRake) : doors;
+        pose.Apply(Math.Min(.9999999,frame/48),anim.animator.TransformationMatrices,
+            anim.animator.TransformationMatricesDefaultPose,adjust:sweeping ? SetDoors : null);
+        if (hearth.Cargo is { } stack) RenderStack(stack,previous,shown,dt);
+        if (hearth.Ingot is { } ingot) RenderStack(ingot,previousRake,shownRake,dt);
+    }
+
+    private static double Follow(Phase before,Phase current,double shown,double target,float dt) =>
+        shown<0 || before!=current || Math.Abs(shown-target)>.35 ? target :
+            shown + Math.Clamp(target-shown,-dt*1.2,dt*1.2);
+
+    // The second half of the transfer clip has the doors fully open. Scale
+    // only their travel and pinion angle while the rake runs below the fire.
+    private void SetDoors(string name,ElementPose pose)
+    {
+        if (name is "left" or "right") pose.translateX *= doorFraction;
+        if (name=="gate-bearing-pinion") pose.degZ *= doorFraction;
     }
 
     private (AnimationUtil,SteamCrankPose) Create(string name)
@@ -83,12 +127,12 @@ internal sealed class BloomeryRenderer : BlockEntityRenderer
         return (z,y,-MathF.Atan(.46f)*tilt);
     }
 
-    private void RenderStack(ItemStack stack,float dt)
+    private void RenderStack(ItemStack stack,Phase phase,double seconds,float dt)
     {
         var pos = hearth.Pos;
         var camera = client.World.Player.Entity.CameraPos;
-        var (z,y,pitch) = WorkPosition(previous,shown);
-        bool iron = previous==Phase.Sweep;
+        var (z,y,pitch) = WorkPosition(phase,seconds);
+        bool iron = phase==Phase.Sweep;
         float scale = iron ? 1f : .72f;
         var model = new Matrixf().Identity().Translate(pos.X+.5-camera.X,pos.Y-camera.Y,pos.Z+.5-camera.Z)
             .RotateY(-hearth.Front.Index*GameMath.PIHALF).Translate(0,y/16,(z-8)/16)
@@ -112,6 +156,9 @@ internal sealed class BloomeryRenderer : BlockEntityRenderer
 
     protected override void DisposeResources()
     {
+        coals.Dispose();
+        door.Dispose();
+        rake.Dispose();
         foreach (var view in views)
             if (view is { } v) { v.Anim.renderer.ShouldRender = false; v.Anim.Dispose(); }
     }

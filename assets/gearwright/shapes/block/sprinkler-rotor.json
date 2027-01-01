@@ -2,6 +2,8 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
+    "journal": "game:block/metal/sheet/tinbronze1",
+    "bore": "gearwright:block/inspection-shadow",
     "steel": "game:block/metal/sheet/steel1"
   },
   "elements": [
@@ -196,22 +198,47 @@
       "group": "rotor",
       "faces": {
         "north": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#steel"
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "nozzle-north-orifice",
+      "from": [
+        7.64,
+        0.015,
+        2.97
+      ],
+      "to": [
+        8.36,
+        0.03,
+        3.33
+      ],
+      "rotationOrigin": [
+        8.0,
+        0.39,
+        3.15
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "down": {
+          "texture": "#bore"
         }
       }
     },
@@ -236,22 +263,47 @@
       "group": "rotor",
       "faces": {
         "north": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#steel"
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "nozzle-south-orifice",
+      "from": [
+        7.64,
+        0.015,
+        12.67
+      ],
+      "to": [
+        8.36,
+        0.03,
+        13.03
+      ],
+      "rotationOrigin": [
+        8.0,
+        0.39,
+        12.85
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "down": {
+          "texture": "#bore"
         }
       }
     },
@@ -276,22 +328,47 @@
       "group": "rotor",
       "faces": {
         "north": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#steel"
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "nozzle-west-orifice",
+      "from": [
+        2.97,
+        0.015,
+        7.64
+      ],
+      "to": [
+        3.33,
+        0.03,
+        8.36
+      ],
+      "rotationOrigin": [
+        3.15,
+        0.39,
+        8.0
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "down": {
+          "texture": "#bore"
         }
       }
     },
@@ -316,22 +393,47 @@
       "group": "rotor",
       "faces": {
         "north": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#steel"
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "nozzle-east-orifice",
+      "from": [
+        12.67,
+        0.015,
+        7.64
+      ],
+      "to": [
+        13.03,
+        0.03,
+        8.36
+      ],
+      "rotationOrigin": [
+        12.85,
+        0.39,
+        8.0
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "down": {
+          "texture": "#bore"
         }
       }
     }

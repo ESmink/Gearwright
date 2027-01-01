@@ -2,8 +2,8 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "brass": "game:block/metal/sheet/brass1",
-    "iron": "game:block/metal/sheet-plain/iron2",
+    "brass": "gearwright:block/brushed-brass",
+    "iron": "gearwright:block/forged-iron",
     "bronze": "game:block/metal/sheet/tinbronze1"
   },
   "elements": [

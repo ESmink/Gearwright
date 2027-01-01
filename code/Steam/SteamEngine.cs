@@ -1,4 +1,5 @@
 using System;
+using Gearwright.Audio;
 using Gearwright.Mechanics;
 using Gearwright.Rendering;
 using Vintagestory.API.Client;
@@ -73,6 +74,7 @@ public sealed class SteamEngineFootprint : BlockBehaviorMultiblock
 public sealed class SteamEngineDrive : BEBehaviorMPBase
 {
     private SteamEngineRenderer? renderer;
+    private ShaftMotionSound? motionSound;
     internal SteamCylinder? Mounted { get; private set; }
     internal bool Separate => Blockentity.Block is BlockSteamEngine { IsSeparateShaft:true };
     internal void RefreshEndWheel()
@@ -107,8 +109,20 @@ public sealed class SteamEngineDrive : BEBehaviorMPBase
             }
             client.Event.EnqueueMainThreadTask(RefreshRenderer,"gearwright-steam-drive");
             Blockentity.RegisterGameTickListener(_ => RefreshRenderer(),500);
+            // Only the crank owns a voice. A separate cylinder has its own renderer.
+            motionSound = new(client, Position, "steam-drive", "piston-return", .25);
+            Blockentity.RegisterGameTickListener(UpdateSound, 50);
         }
         else Blockentity.RegisterGameTickListener(Maintain,1000);
+    }
+
+    private void UpdateSound(float seconds)
+    {
+        var network = Network is { Valid: true } && (!Separate || Mounted != null) ? Network : null;
+        double angle = network == null ? 0 : Math.Tau * (Separate ? ModelTurns(Mounted!.Inlet) : CrankTurns);
+        // The journal reaches either end of the cylinder at a quarter and
+        // three quarters of a revolution. The piston moves fastest between them.
+        motionSound?.Update(seconds, network, angle, .25 + .75 * Math.Abs(Math.Cos(angle)));
     }
     public override float GetResistance() => Separate && Mounted == null ? .001f : .015f;
     public override float GetTorque(long tick, float speed, out float resistance)
@@ -146,8 +160,13 @@ public sealed class SteamEngineDrive : BEBehaviorMPBase
         base.OnTesselation(mesh,tess);
         return true;
     }
-    public override void OnBlockRemoved() { renderer?.Dispose(); renderer = null; base.OnBlockRemoved(); }
-    public override void OnBlockUnloaded() { renderer?.Dispose(); renderer = null; base.OnBlockUnloaded(); }
+    private void Stop()
+    {
+        motionSound?.Dispose(); motionSound = null;
+        renderer?.Dispose(); renderer = null;
+    }
+    public override void OnBlockRemoved() { Stop(); base.OnBlockRemoved(); }
+    public override void OnBlockUnloaded() { Stop(); base.OnBlockUnloaded(); }
 }
 
 internal sealed class SteamEngineRenderer : BlockEntityRenderer

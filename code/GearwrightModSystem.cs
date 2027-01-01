@@ -15,7 +15,7 @@ namespace Gearwright;
 public sealed class GearwrightModSystem : ModSystem
 {
     public const string ModId = "gearwright";
-    public const string ModVersion = "0.1.0";
+    public const string ModVersion = "0.2.0";
     public const string WorldStateStorageKey = "gearwright:world-state";
 
     private ICoreServerAPI? serverApi;
@@ -55,6 +55,10 @@ public sealed class GearwrightModSystem : ModSystem
             typeof(BlockEntityReciprocatingPump));
         api.RegisterCropBehavior(HydraulicCodes.CropBehaviorClass, typeof(CropBehaviorFluidExposure));
         api.RegisterBlockClass(MechanicalCodes.FlywheelBlockClass, typeof(BlockSmallFlywheel));
+        api.RegisterBlockClass("GearwrightLargeFlywheel", typeof(BlockLargeFlywheel));
+        api.RegisterBlockEntityBehaviorClass("GearwrightMPLargeFlywheel", typeof(BEBehaviorMPLargeFlywheel));
+        api.RegisterBlockClass("GearwrightTimberDrive", typeof(BlockTimberDrive));
+        api.RegisterBlockEntityBehaviorClass("GearwrightTimberDrive", typeof(TimberDrive));
         api.RegisterBlockEntityBehaviorClass(
             MechanicalCodes.FlywheelBehaviorClass,
             typeof(BEBehaviorMPSmallFlywheel));

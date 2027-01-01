@@ -3,9 +3,9 @@
   "placedPriorityInteract": true,
   "shape": { "base": "gearwright:block/steam/burner-inventory" },
   "textures": {
-    "brick": { "base": "game:block/clay/brick/fire3" },
-    "iron": { "base": "game:block/metal/sheet-plain/iron2" }, "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
-    "copper": { "base": "game:block/metal/sheet/copper1" }, "refractory": { "base": "game:block/clay/refractory/tier1/side" },
+    "brick": { "base": "gearwright:block/kiln-brick" },
+    "iron": { "base": "gearwright:block/forged-iron" }, "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
+    "copper": { "base": "gearwright:block/worked-copper" }, "refractory": { "base": "game:block/clay/refractory/tier1/side" },
     "fireclay": { "base": "game:block/clay/fireclay" }, "flame": { "base": "game:block/fire-orange" }
   },
   "attributes": { "handbook": { "include": true, "extraSections": [

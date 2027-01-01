@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using Gearwright.Hydraulics;
 using Gearwright.Mechanics;
 using Vintagestory.API.Client;
@@ -303,13 +304,28 @@ internal static class PumpRuntimeFixture
                 check(Math.Abs(network.Speed) < .001 && volume > pump.ContentAmountLitres * .995 && volume < pump.ContentAmountLitres &&
                       Math.Abs(pump.ContentAmountLitres + pipe.ContentAmountLitres - 12) < 1e-10,
                     $"A full receiver builds counter-pressure and stops near water contact with every predicted transfer committed, direction {direction}");
+                motorTorque = 0;
+                for (int tick = 701; tick <= 850; tick++) network.ServerTick(.02f, tick);
+                var previous = (network.Speed,network.AngleRad,pump.ContentAmountLitres,pipe.ContentAmountLitres,torqueCalls);
+                bool blocked = !TimberDrive.CanStart(network,direction*.2f,direction);
+                check(blocked && previous==(network.Speed,network.AngleRad,pump.ContentAmountLitres,pipe.ContentAmountLitres,torqueCalls),
+                    $"A roller check sees the full receiver after three idle seconds without moving water or the shaft, direction {direction}");
+                pipe.ApplySimulationState(null, 0, 20, 0, "running", null, 0, new double[6], 0);
+                check(TimberDrive.CanStart(network,direction*.1f,direction) && pipe.ContentAmountLitres==0,
+                    $"The roller detects new space before the first actual discharge, direction {direction}");
+                pipe.ApplySimulationState(water.Code, previous.Item4, 20, 2, "running", null, 0, new double[6], 0);
                 // With the motor removed, trapped pressure can push back even
                 // when the shaft starts at rest, unlike a friction-only load.
-                network.AngleRad = direction * 2;
+                // Start beyond the actual contact point. The amount left in
+                // the cylinder depends on how much the closed pipe absorbed.
+                float compressedAngle = Math.Abs(network.AngleRad) + .15f;
+                network.AngleRad = direction * compressedAngle;
+                check(ReciprocatingPumpMath.ChamberVolumeLitres(drive.PumpAngle(pump)) < pump.ContentAmountLitres,
+                    "The recoil test starts with the piston below the trapped water level");
                 network.Speed = 0;
                 motorTorque = 0;
-                for (int tick = 705; tick <= 710; tick++) network.ServerTick(.02f, tick);
-                check(network.Speed * direction < 0 && Math.Abs(network.AngleRad) < 2,
+                for (int tick = 855; tick <= 860; tick++) network.ServerTick(.02f, tick);
+                check(network.Speed * direction < 0 && Math.Abs(network.AngleRad) < compressedAngle,
                     "Stored pressure pushes a stationary over-compressed piston back towards equilibrium");
                 pump.UsesNetworkSolver = false;
             }
@@ -700,6 +716,8 @@ internal static class PumpRuntimeFixture
         private System.Func<MethodInfo, object?[]?, object?> handler = null!;
         public static T Create<T>(System.Func<MethodInfo, object?[]?, object?> handler) where T : class
         {
+            if (typeof(IPlayer).IsAssignableFrom(typeof(T)) && PlayerProperties.RequiresSdkPlayer)
+                return PlayerProperties.Create<T>(handler);
             T value = Create<T, Stub>();
             ((Stub)(object)value).handler = handler;
             return value;
@@ -710,5 +728,74 @@ internal static class PumpRuntimeFixture
             Type resultType = targetMethod!.ReturnType;
             return result ?? (resultType != typeof(void) && resultType.IsValueType ? Activator.CreateInstance(resultType) : null);
         }
+    }
+
+    // 1.22.8 added an assembly-internal abstract IPlayer member. DispatchProxy
+    // cannot implement it. Inherit the SDK implementation and supply just the
+    // fixture properties without starting a server or a graphics context.
+    private sealed class PlayerProperties(System.Func<MethodInfo, object?[]?, object?> handler)
+    {
+        internal static readonly bool RequiresSdkPlayer = typeof(IPlayer)
+            .GetMethods(BindingFlags.Instance | BindingFlags.NonPublic).Any(m => m.IsAbstract);
+
+        internal static T Create<T>(System.Func<MethodInfo, object?[]?, object?> handler) where T : class
+        {
+            // Plain IPlayer fixtures must not acquire server-only permissions
+            // or trigger server notifications.
+            if (typeof(T) != typeof(IServerPlayer))
+            {
+                var client = (Client)RuntimeHelpers.GetUninitializedObject(typeof(Client));
+                client.Properties = new(handler);
+                return (T)(object)client;
+            }
+            var server = (Server)RuntimeHelpers.GetUninitializedObject(typeof(Server));
+            server.Properties = new(handler);
+            return (T)(object)server;
+        }
+
+        private T Read<T>(string name) =>
+            (T)handler(typeof(IPlayer).GetProperty(name)!.GetMethod!, null)!;
+
+        private T Call<T>(string name, params object?[] args) =>
+            handler(typeof(IPlayer).GetMethod(name)!, args) is T result ? result : default!;
+
+        private sealed class Client() : Vintagestory.Client.NoObf.ClientPlayer(null!), IClientPlayer
+        {
+            internal PlayerProperties Properties = null!;
+            EntityPlayer IPlayer.Entity => Properties.Read<EntityPlayer>(nameof(IPlayer.Entity));
+            string IPlayer.PlayerUID => Properties.Read<string>(nameof(IPlayer.PlayerUID));
+            string IPlayer.PlayerName => Properties.Read<string>(nameof(IPlayer.PlayerName));
+            string[] IPlayer.Privileges => Properties.Read<string[]>(nameof(IPlayer.Privileges));
+            PlayerGroupMembership[] IPlayer.Groups => Properties.Read<PlayerGroupMembership[]>(nameof(IPlayer.Groups));
+            PlayerGroupMembership[] IPlayer.GetGroups() => Properties.Call<PlayerGroupMembership[]>(nameof(IPlayer.GetGroups));
+            PlayerGroupMembership IPlayer.GetGroup(int groupId) => Properties.Call<PlayerGroupMembership>(nameof(IPlayer.GetGroup), groupId);
+            bool IPlayer.HasPrivilege(string code) => Properties.Call<bool>(nameof(IPlayer.HasPrivilege), code);
+            IPlayerInventoryManager IPlayer.InventoryManager => Properties.Read<IPlayerInventoryManager>(nameof(IPlayer.InventoryManager));
+            BlockSelection IPlayer.CurrentBlockSelection => Properties.Read<BlockSelection>(nameof(IPlayer.CurrentBlockSelection));
+            IWorldPlayerData IPlayer.WorldData => Properties.Read<IWorldPlayerData>(nameof(IPlayer.WorldData));
+            void IClientPlayer.TriggerFpAnimation(EnumHandInteract animation) =>
+                Properties.Animate(animation);
+        }
+
+        private sealed class Server() : Vintagestory.Server.ServerPlayer(null!, null!), IServerPlayer
+        {
+            internal PlayerProperties Properties = null!;
+            EntityPlayer IPlayer.Entity => Properties.Read<EntityPlayer>(nameof(IPlayer.Entity));
+            string IPlayer.PlayerUID => Properties.Read<string>(nameof(IPlayer.PlayerUID));
+            string IPlayer.PlayerName => Properties.Read<string>(nameof(IPlayer.PlayerName));
+            string[] IPlayer.Privileges => Properties.Read<string[]>(nameof(IPlayer.Privileges));
+            PlayerGroupMembership[] IPlayer.Groups => Properties.Read<PlayerGroupMembership[]>(nameof(IPlayer.Groups));
+            PlayerGroupMembership[] IPlayer.GetGroups() => Properties.Call<PlayerGroupMembership[]>(nameof(IPlayer.GetGroups));
+            PlayerGroupMembership IPlayer.GetGroup(int groupId) => Properties.Call<PlayerGroupMembership>(nameof(IPlayer.GetGroup), groupId);
+            bool IPlayer.HasPrivilege(string code) => Properties.Call<bool>(nameof(IPlayer.HasPrivilege), code);
+            IPlayerInventoryManager IPlayer.InventoryManager => Properties.Read<IPlayerInventoryManager>(nameof(IPlayer.InventoryManager));
+            BlockSelection IPlayer.CurrentBlockSelection => Properties.Read<BlockSelection>(nameof(IPlayer.CurrentBlockSelection));
+            IWorldPlayerData IPlayer.WorldData => Properties.Read<IWorldPlayerData>(nameof(IPlayer.WorldData));
+            IServerPlayerData IServerPlayer.ServerData => (IServerPlayerData)Properties.ServerData()!;
+        }
+
+        private object? ServerData() => handler(typeof(IServerPlayer).GetProperty(nameof(IServerPlayer.ServerData))!.GetMethod!, null);
+        private void Animate(EnumHandInteract animation) =>
+            handler(typeof(IClientPlayer).GetMethod(nameof(IClientPlayer.TriggerFpAnimation))!, [animation]);
     }
 }

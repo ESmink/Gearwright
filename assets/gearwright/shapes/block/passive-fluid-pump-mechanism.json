@@ -2,8 +2,9 @@
   "textureWidth": 32,
   "textureHeight": 32,
   "textures": {
-    "copper": "game:block/metal/sheet/copper1",
-    "brass": "game:block/metal/ingot/brass"
+    "copper": "gearwright:block/worked-copper",
+    "brass": "gearwright:block/brushed-brass",
+    "graphite": "gearwright:block/forged-iron"
   },
   "textureSizes": {
     "copper": [
@@ -235,70 +236,22 @@
           "group": "gauge-mechanism",
           "faces": {
             "north": {
-              "texture": "#brass",
-              "uv": [
-                12.0,
-                24.0,
-                20.0,
-                32.0
-              ],
-              "autoUv": false,
-              "rotation": 270
+              "texture": "#graphite"
             },
             "east": {
-              "texture": "#brass",
-              "uv": [
-                12.0,
-                16.0,
-                20.0,
-                24.0
-              ],
-              "autoUv": false,
-              "rotation": 270
+              "texture": "#graphite"
             },
             "south": {
-              "texture": "#brass",
-              "uv": [
-                12.0,
-                8.0,
-                20.0,
-                16.0
-              ],
-              "autoUv": false,
-              "rotation": 270
+              "texture": "#graphite"
             },
             "west": {
-              "texture": "#brass",
-              "uv": [
-                12.0,
-                0,
-                20.0,
-                8.0
-              ],
-              "autoUv": false,
-              "rotation": 270
+              "texture": "#graphite"
             },
             "up": {
-              "texture": "#brass",
-              "uv": [
-                20.0,
-                8.0,
-                28.0,
-                16.0
-              ],
-              "autoUv": false,
-              "rotation": 270
+              "texture": "#graphite"
             },
             "down": {
-              "texture": "#brass",
-              "uv": [
-                12.0,
-                16.0,
-                4.0,
-                8.0
-              ],
-              "autoUv": false,
-              "rotation": 270
+              "texture": "#graphite"
             }
           }
         }

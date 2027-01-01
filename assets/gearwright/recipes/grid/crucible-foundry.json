@@ -49,26 +49,5 @@
       "code": "gearwright:casting-channel-gutter-north",
       "quantity": 2
     }
-  },
-  {
-    "ingredientPattern": "IBI,BIB",
-    "width": 3,
-    "height": 2,
-    "ingredients": {
-      "B": {
-        "type": "item",
-        "code": "game:refractorybrick-fired-*",
-        "name": "brick"
-      },
-      "I": {
-        "type": "item",
-        "code": "game:ingot-iron"
-      }
-    },
-    "output": {
-      "type": "block",
-      "code": "gearwright:casting-channel-fork-north",
-      "quantity": 2
-    }
   }
 ]

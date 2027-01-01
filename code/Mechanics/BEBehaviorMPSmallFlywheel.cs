@@ -13,7 +13,7 @@ using Vintagestory.GameContent.Mechanics;
 namespace Gearwright.Mechanics;
 
 /// <summary>Vanilla mechanical node that stores and returns angular momentum.</summary>
-public sealed class BEBehaviorMPSmallFlywheel : BEBehaviorMPBase
+public class BEBehaviorMPSmallFlywheel : BEBehaviorMPBase
 {
     private const string StorageKey = "gearwrightFlywheel";
     private ITreeAttribute preservedState = new TreeAttribute();
@@ -24,14 +24,14 @@ public sealed class BEBehaviorMPSmallFlywheel : BEBehaviorMPBase
     private long lastDirtyTick;
     private long networkMaintenanceListenerId;
     private long soundListenerId;
-    private LocalMachineLoop? motionSound;
-    private MechanicalNetwork? soundNetwork;
-    private double? previousSoundAngle;
+    private ShaftMotionSound? motionSound;
 
     public BEBehaviorMPSmallFlywheel(BlockEntity blockentity) : base(blockentity) { }
 
     public float StoredSpeed => storedSpeed;
     public bool CanWriteState => canWrite;
+    protected virtual float Inertia => FlywheelMath.Inertia;
+    protected virtual int Spokes => 8;
 
     public override void Initialize(ICoreAPI api, JsonObject properties)
     {
@@ -44,7 +44,7 @@ public sealed class BEBehaviorMPSmallFlywheel : BEBehaviorMPBase
         }
         else if (api is ICoreClientAPI client)
         {
-            motionSound = new(client, Position, "flywheel");
+            motionSound = new(client, Position, "flywheel", "flywheel-hub");
             soundListenerId = Blockentity.RegisterGameTickListener(UpdateSound, 50);
         }
     }
@@ -82,7 +82,7 @@ public sealed class BEBehaviorMPSmallFlywheel : BEBehaviorMPBase
         }
 
         float previous = storedSpeed;
-        lastExchange = FlywheelMath.Exchange(storedSpeed, speed);
+        lastExchange = FlywheelMath.Exchange(storedSpeed, speed, Inertia, GearedRatio);
         storedSpeed = lastExchange.StoredSpeed;
         lastExchangeTick = tick;
         resistance = lastExchange.Resistance;
@@ -270,21 +270,15 @@ public sealed class BEBehaviorMPSmallFlywheel : BEBehaviorMPBase
     private void UpdateSound(float seconds)
     {
         MechanicalNetwork? current = Network?.Valid == true ? Network : null;
-        if (!ReferenceEquals(soundNetwork, current)) previousSoundAngle = null;
-        double angle = current == null ? 0 : current.AngleRad * GearedRatio;
-        double speed = current != null && previousSoundAngle.HasValue
-            ? MachineMotionAudio.Speed(MachineMotionAudio.Travel(previousSoundAngle.Value, angle), seconds) : 0;
-        // Eight broad spokes move air; bearings remain softer between passages.
-        motionSound?.Update(seconds, MachineMotionAudio.Gain(speed) * (.7 + .3 * Math.Abs(Math.Sin(angle * 4))));
-        soundNetwork = current;
-        previousSoundAngle = current != null && double.IsFinite(angle) ? angle : null;
+        double angle = current == null ? 0 : AngleRad;
+        // Keep the bearing bed softer between successive spokes.
+        motionSound?.Update(seconds, current, angle, .7 + .3 * Math.Abs(Math.Sin(angle * Spokes / 2)));
     }
 
     private void StopSound()
     {
         if (soundListenerId != 0) Blockentity.UnregisterGameTickListener(soundListenerId);
         soundListenerId = 0; motionSound?.Dispose(); motionSound = null;
-        soundNetwork = null; previousSoundAngle = null;
     }
 
     private sealed record ConnectedNeighbour(

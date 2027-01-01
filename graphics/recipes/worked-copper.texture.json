@@ -1,0 +1,11 @@
+{
+  "kind": "texture",
+  "output": "assets/gearwright/textures/block/worked-copper.png",
+  "width": 32,
+  "height": 32,
+  "layers": [
+    {"source": "survival:textures/block/metal/sheet-plain/copper4.png", "destination": [0,0,32,32], "mode": "stretch"},
+    {"source": "survival:textures/block/metal/plate/copper.png", "destination": [0,0,32,32], "mode": "stretch", "opacity": 0.33},
+    {"source": "survival:textures/block/metal/sheet/copper1.png", "destination": [0,0,32,32], "mode": "stretch", "opacity": 0.24, "flipX": true}
+  ]
+}

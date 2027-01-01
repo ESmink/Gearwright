@@ -19,7 +19,11 @@ internal readonly record struct FluidCell(double Amount, double Temperature, dou
                 (HydraulicMath.AmbientPressureKPa * Math.Max(1, Temperature + 273.15) / HydraulicMath.ReferenceTemperatureKelvin));
         double full = Pump ? 0 : HydraulicMath.LiquidFullnessPressureKPa;
         if (pressure >= full)
-            return Volume * (1 + (pressure - full) / ReciprocatingPumpMath.LiquidCompressionStiffnessKPa);
+        {
+            double flex = Pump ? 0 : Math.Min(pressure - full, HydraulicMath.PipeFlexKPa);
+            return Volume * (1 + flex / HydraulicMath.PipeStiffnessKPa +
+                (pressure - full - flex) / ReciprocatingPumpMath.LiquidCompressionStiffnessKPa);
+        }
         if (Pump) return Volume * ReciprocatingPumpMath.LiquidVacuumFill(pressure, Suction);
         double suction = Math.Clamp(Suction, -HydraulicMath.AmbientPressureKPa, 0);
         double a = HydraulicMath.LiquidFullnessPressureKPa - HydraulicMath.EmptyPipeSuctionKPa + suction;
@@ -33,6 +37,9 @@ internal readonly record struct FluidCell(double Amount, double Temperature, dou
     {
         if (Phase == PipeContentPhase.Gas)
             return Volume / (HydraulicMath.AmbientPressureKPa * Math.Max(1, Temperature + 273.15) / HydraulicMath.ReferenceTemperatureKelvin);
+        if (!Pump && pressure >= HydraulicMath.LiquidFullnessPressureKPa &&
+            pressure < HydraulicMath.LiquidFullnessPressureKPa + HydraulicMath.PipeFlexKPa)
+            return Volume / HydraulicMath.PipeStiffnessKPa;
         if (pressure >= (Pump ? 0 : HydraulicMath.LiquidFullnessPressureKPa))
             return Volume / ReciprocatingPumpMath.LiquidCompressionStiffnessKPa;
         if (Pump) return Volume * ReciprocatingPumpMath.LiquidVacuumCompliance(pressure, Suction);
@@ -97,13 +104,27 @@ internal static class PipePressureSolver
         double[] pressure = new double[n], diagonal = new double[n], residual = new double[n];
         double[] edgeWeights = new double[links.Count], fluxes = new double[links.Count];
         double[] boundaryFluxes = new double[boundaries.Count];
+        bool flooded = n > 1 && boundaries.Count == 0;
+        double potential = 0;
         for (int i = 0; i < n; i++)
         {
             if (!double.IsFinite(cells[i].Amount) || cells[i].Amount < 0 ||
                 !double.IsFinite(cells[i].Temperature) || !double.IsFinite(cells[i].Volume) ||
                 cells[i].Volume <= 0 || !double.IsFinite(cells[i].Suction)) return false;
             pressure[i] = cells[i].Pressure(cells[i].Amount);
+            flooded &= !cells[i].Pump && cells[i].Phase == PipeContentPhase.Liquid &&
+                cells[i].Amount >= HydraulicMath.PipeCapacityLitres;
+            if (flooded) potential += pressure[i] + cells[i].Head;
         }
+        // A piston stroke compresses the first pipe before this solve, while
+        // sprinklers have just drawn from the far end. Starting Newton at
+        // those isolated pressures can saturate several links at once and
+        // leave no usable slope. Seed full lines at their mean hydraulic
+        // potential so each link starts in its flowing range. Only the
+        // final bounded edge flows below change any stored litres.
+        if (flooded)
+            for (int i = 0; i < n; i++)
+                pressure[i] = Math.Max(HydraulicMath.LiquidFullnessPressureKPa, potential / n - cells[i].Head);
         // Donor budgets include every incident edge. This also bounds thermal
         // transport to old contents, so a hot injection cannot teleport its heat.
         double Budget(int node) => cells[node].Amount * (cells[node].Pump ? 1 : HydraulicMath.MaximumTransferFractionPerStep) /

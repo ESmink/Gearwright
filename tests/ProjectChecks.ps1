@@ -50,8 +50,13 @@ $required = @(
     "assets\gearwright\blocktypes\fluid-pipe-copper.json",
     "assets\gearwright\blocktypes\irrigator-pipe-bronze.json",
     "assets\gearwright\blocktypes\creative-fluid-pump.json",
+    "assets\gearwright\blocktypes\creative-rift.json",
     "assets\gearwright\blocktypes\passive-fluid-pump.json",
     "assets\gearwright\blocktypes\overrunning-transmission.json",
+    "assets\gearwright\blocktypes\large-flywheel.json",
+    "assets\gearwright\recipes\grid\large-flywheel.json",
+    "assets\gearwright\blocktypes\timber-drive.json",
+    "assets\gearwright\recipes\grid\timber-drive.json",
     "assets\gearwright\blocktypes\lateral-crank.json",
     "assets\gearwright\blocktypes\reciprocating-pump.json",
     "assets\gearwright\recipes\grid\overrunning-transmission.json",
@@ -287,7 +292,8 @@ Assert-Project (
     $controlledTransmissionText -match 'Array\.Empty<MechPowerPath>' -and
     $controlledTransmissionText -match 'MechanicalLoadTerminal' -and
     $controlledTransmissionText -match 'ClutchCouplingMath\.Solve' -and
-    $controlledTransmissionText -match 'CreateJoinAndDiscoverNetwork\(face\.Opposite\)' -and
+    $controlledTransmissionText -match 'neighbourPosition = Position\.AddCopy\(face\)' -and
+    $controlledTransmissionText -match 'neighbour\.CreateJoinAndDiscoverNetwork\(face\)' -and
     $controlledTransmissionText -notmatch '\.CheckEngaged\('
 ) "The controlled transmission bootstraps two separate terminal networks and never calls the vanilla merge path"
 Assert-Project (
@@ -363,9 +369,12 @@ $languageText = Get-Content -Raw (Join-Path $root "assets\gearwright\lang\en.jso
 foreach ($key in @(
     "handbook-text-pottery-profile-tool", "handbook-text-fluid-pipe-copper",
     "handbook-text-sprinkler-brass", "handbook-text-creative-fluid-pump",
+    "handbook-creative-rift", "handbook-rift-generator", "handbook-rift-stabilizer",
     "handbook-text-passive-fluid-pump", "handbook-text-fluid-pipe-intake-copper",
     "handbook-text-irrigator-pipe-bronze", "handbook-text-controlled-clutch",
     "handbook-text-overrunning-transmission", "handbook-text-lateral-crank",
+    "handbook-text-large-flywheel", "handbook-audio-large-flywheel",
+    "handbook-text-guided-roller", "handbook-text-leather-belt", "handbook-audio-timber-drive",
     "handbook-text-reciprocating-pump", "handbook-text-large-bellows"
 )) {
     Assert-Project ($languageText -match [regex]::Escape('"' + $key + '"')) "Handbook text exists: $key"

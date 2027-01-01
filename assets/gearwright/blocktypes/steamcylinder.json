@@ -43,15 +43,22 @@
   "shapeInventory": {
     "base": "gearwright:block/steam/cylinder-{stroke}-{bore}-{jacket}"
   },
+  "guiTransform": {
+    "origin": { "x": 0.5, "y": 0.4, "z": 0.21 },
+    "translation": { "x": 1.55, "y": -0.8, "z": 0 },
+    "rotation": { "x": -20, "y": -56, "z": 0 },
+    "scale": 0.86
+  },
   "textures": {
+    "enamel": { "base": "game:block/clay/flintporcelain/fired" },
     "oak": {
-      "base": "game:block/wood/debarked/oak"
+      "base": "gearwright:block/oiled-timber"
     },
     "iron": {
-      "base": "game:block/metal/sheet-plain/iron2"
+      "base": "gearwright:block/forged-iron"
     },
     "copper": {
-      "base": "game:block/metal/sheet/copper1"
+      "base": "gearwright:block/worked-copper"
     },
     "bronze": {
       "base": "game:block/metal/sheet/tinbronze1"

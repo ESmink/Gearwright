@@ -2,13 +2,13 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "brass": "game:block/metal/sheet/brass1",
-    "iron": "game:block/metal/sheet-plain/iron2",
+    "brass": "gearwright:block/brushed-brass",
+    "iron": "gearwright:block/forged-iron",
     "gear-iron": "game:block/metal/plate/iron",
     "gear-brass": "game:block/metal/plate/brass",
     "glass": "gearwright:block/inspection-glass",
     "temporal": "game:item/resource/temporalgear",
-    "oak": "game:block/wood/planks/oak1",
+    "oak": "gearwright:block/oiled-timber",
     "leather": "game:block/leather/plain",
     "shadow": "gearwright:block/inspection-shadow",
     "jonas-cupro": "game:block/metal/sheet/cupronickel1",
@@ -18,7 +18,9 @@
     "jonas-flux": "game:block/machine/statictranslocator/rustyglow",
     "cylinder-record": "game:block/coal/charcoal",
     "cylinder-end": "game:block/wood/debarked/ebony",
-    "scroll-paper": "game:block/cloth/paper/blank-small"
+    "scroll-paper": "game:block/cloth/paper/blank-small",
+    "journal": "game:block/metal/sheet/tinbronze1",
+    "burnished": "gearwright:block/worked-copper"
   },
   "textureSizes": {
     "brass": [
@@ -18758,22 +18760,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -18798,22 +18800,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -18838,22 +18840,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -18878,22 +18880,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -18918,22 +18920,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -18958,22 +18960,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -18998,22 +19000,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19038,22 +19040,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19078,22 +19080,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19118,22 +19120,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19158,22 +19160,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19198,22 +19200,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19238,22 +19240,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19278,22 +19280,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19318,22 +19320,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19358,22 +19360,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19398,22 +19400,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19438,22 +19440,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19478,22 +19480,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19518,22 +19520,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19558,22 +19560,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19598,22 +19600,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19638,22 +19640,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19678,22 +19680,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19718,22 +19720,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19758,22 +19760,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19798,22 +19800,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19838,22 +19840,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19878,22 +19880,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19918,22 +19920,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19958,22 +19960,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -19998,22 +20000,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20038,22 +20040,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20078,22 +20080,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20118,22 +20120,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20158,22 +20160,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20198,22 +20200,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20238,22 +20240,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20278,22 +20280,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20318,22 +20320,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20358,22 +20360,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20398,22 +20400,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20438,22 +20440,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20478,22 +20480,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20518,22 +20520,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20558,22 +20560,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20598,22 +20600,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20638,22 +20640,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20678,22 +20680,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20718,22 +20720,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20758,22 +20760,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20798,22 +20800,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20838,22 +20840,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20878,22 +20880,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20918,22 +20920,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20958,22 +20960,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -20998,22 +21000,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21038,22 +21040,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21078,22 +21080,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21118,22 +21120,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21158,22 +21160,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21198,22 +21200,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21238,22 +21240,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21278,22 +21280,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21318,22 +21320,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21358,22 +21360,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21398,22 +21400,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21438,22 +21440,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21478,22 +21480,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21518,22 +21520,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21558,22 +21560,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21598,22 +21600,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21638,22 +21640,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21678,22 +21680,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21718,22 +21720,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21758,22 +21760,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21798,22 +21800,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21838,22 +21840,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21878,22 +21880,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21918,22 +21920,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21958,22 +21960,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -21998,22 +22000,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22038,22 +22040,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22078,22 +22080,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22118,22 +22120,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22158,22 +22160,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22198,22 +22200,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22238,22 +22240,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22278,22 +22280,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22318,22 +22320,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22358,22 +22360,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22398,22 +22400,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22438,22 +22440,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22478,22 +22480,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22518,22 +22520,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22558,22 +22560,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22598,22 +22600,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22638,22 +22640,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22678,22 +22680,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22718,22 +22720,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22758,22 +22760,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22798,22 +22800,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22838,22 +22840,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22878,22 +22880,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22918,22 +22920,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22958,22 +22960,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -22998,22 +23000,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23038,22 +23040,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23078,22 +23080,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23118,22 +23120,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23158,22 +23160,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23198,22 +23200,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23238,22 +23240,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23278,22 +23280,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23318,22 +23320,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23358,22 +23360,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23398,22 +23400,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23438,22 +23440,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23478,22 +23480,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -23518,22 +23520,22 @@
           "group": "cam",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -25014,22 +25016,22 @@
       "group": "port",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -25048,22 +25050,22 @@
       "group": "port",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -25082,22 +25084,22 @@
       "group": "port",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -25116,22 +25118,22 @@
       "group": "port",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -30023,58 +30025,22 @@
       "group": "stock-controls",
       "faces": {
         "north": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.33,
-            6.26
-          ]
+          "texture": "#burnished"
         },
         "east": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.22,
-            6.26
-          ]
+          "texture": "#burnished"
         },
         "south": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.33,
-            6.26
-          ]
+          "texture": "#burnished"
         },
         "west": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.22,
-            6.26
-          ]
+          "texture": "#burnished"
         },
         "up": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.33,
-            4.22
-          ]
+          "texture": "#burnished"
         },
         "down": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.33,
-            4.22
-          ]
+          "texture": "#burnished"
         }
       }
     },
@@ -30163,58 +30129,22 @@
       "group": "stock-controls",
       "faces": {
         "north": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.33,
-            6.26
-          ]
+          "texture": "#burnished"
         },
         "east": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.22,
-            6.26
-          ]
+          "texture": "#burnished"
         },
         "south": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.33,
-            6.26
-          ]
+          "texture": "#burnished"
         },
         "west": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.22,
-            6.26
-          ]
+          "texture": "#burnished"
         },
         "up": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.33,
-            4.22
-          ]
+          "texture": "#burnished"
         },
         "down": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.33,
-            4.22
-          ]
+          "texture": "#burnished"
         }
       }
     },
@@ -30303,58 +30233,22 @@
       "group": "stock-controls",
       "faces": {
         "north": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.26,
-            6.14
-          ]
+          "texture": "#burnished"
         },
         "east": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.8,
-            6.14
-          ]
+          "texture": "#burnished"
         },
         "south": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.26,
-            6.14
-          ]
+          "texture": "#burnished"
         },
         "west": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.8,
-            6.14
-          ]
+          "texture": "#burnished"
         },
         "up": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.26,
-            7.8
-          ]
+          "texture": "#burnished"
         },
         "down": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.26,
-            7.8
-          ]
+          "texture": "#burnished"
         }
       }
     },
@@ -30513,58 +30407,22 @@
       "group": "stock-controls",
       "faces": {
         "north": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.2,
-            4.46
-          ]
+          "texture": "#burnished"
         },
         "east": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.8,
-            4.46
-          ]
+          "texture": "#burnished"
         },
         "south": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.2,
-            4.46
-          ]
+          "texture": "#burnished"
         },
         "west": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            7.8,
-            4.46
-          ]
+          "texture": "#burnished"
         },
         "up": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.2,
-            7.8
-          ]
+          "texture": "#burnished"
         },
         "down": {
-          "texture": "#jonas-cupro",
-          "uv": [
-            4.0,
-            4.0,
-            4.2,
-            7.8
-          ]
+          "texture": "#burnished"
         }
       }
     },

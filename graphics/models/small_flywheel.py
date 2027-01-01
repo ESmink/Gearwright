@@ -9,6 +9,7 @@ rotates the wheel from the vanilla network angle.
 
 from __future__ import annotations
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ElementRef, ModelPackage, Shape, Vec3
 from graphics.review.small_flywheel import _iron_eight_way_frame
 
@@ -76,4 +77,4 @@ def build() -> ModelPackage:
         _shape("small-flywheel-inventory", approved, None),
         "assets/gearwright/shapes/block/small-flywheel-inventory.json",
     )
-    return package
+    return finish_workshop(package)

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "phase": 1,
+  "elapsed": 23.5,
+  "heat": 1200.0,
+  "job": "",
+  "rakePhase": 5,
+  "rakeElapsed": 0.6,
+  "ingot": {
+    "code": "game:ingot-iron",
+    "count": 1,
+    "attributes": { "lot": "west" },
+    "extension": "retain"
+  },
+  "extension": "retain"
+}

@@ -2,7 +2,7 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "copper": "game:block/metal/sheet/copper1"
+    "copper": "gearwright:block/worked-copper"
   },
   "elements": [
     {

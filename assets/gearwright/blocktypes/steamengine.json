@@ -60,13 +60,13 @@
       "base": "game:block/clay/brick/fire3"
     },
     "oak": {
-      "base": "game:block/wood/debarked/oak"
+      "base": "gearwright:block/oiled-timber"
     },
     "iron": {
-      "base": "game:block/metal/sheet-plain/iron2"
+      "base": "gearwright:block/forged-iron"
     },
     "copper": {
-      "base": "game:block/metal/sheet/copper1"
+      "base": "gearwright:block/worked-copper"
     },
     "bronze": {
       "base": "game:block/metal/sheet/tinbronze1"
@@ -125,11 +125,9 @@
     "break": "game:block/heavymetal-hit2"
   },
   "guiTransform": {
-    "scale": 0.65,
-    "rotation": {
-      "x": -15,
-      "y": -30,
-      "z": 0
-    }
+    "origin": { "x": 0.5, "y": 0.43, "z": 1.23 },
+    "translation": { "x": -1.7, "y": -2.7, "z": 0 },
+    "rotation": { "x": -19, "y": -57, "z": 0 },
+    "scale": 0.64
   }
 }

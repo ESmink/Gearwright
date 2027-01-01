@@ -13,6 +13,7 @@ internal sealed class BoilerBank
     private sealed record Column(SteamMachine Fire, SteamMachine[] Tanks, BoilerRating Rating);
     private readonly SteamMachine[] hearth;
     private readonly LiquidFuelBurner[] burners;
+    private Gearwright.Audio.WorkshopCue ignition;
     private readonly List<Column> columns = new();
     private readonly SteamMachine[] tanks;
     private readonly Dictionary<SteamMachine,Vec3d> exhausts = new();
@@ -166,6 +167,7 @@ internal sealed class BoilerBank
         start.State.Lit = true;
         start.MarkDirty(true);
         UpdateFuelReading();
+        ignition.Play(fire.Api.World, fire.Pos, "burner-light", 1000);
         return true;
     }
 

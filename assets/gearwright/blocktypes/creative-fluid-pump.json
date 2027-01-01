@@ -5,8 +5,12 @@
   "drawtype": "json",
   "shape": { "base": "gearwright:block/creative-fluid-pump" },
   "textures": {
-    "copper": { "base": "game:block/metal/sheet/copper1" },
-    "brass": { "base": "game:block/metal/ingot/brass" },
+    "collar": { "base": "game:block/metal/tarnished/copper" },
+    "enamel": { "base": "game:block/clay/flintporcelain/fired" },
+    "graphite": { "base": "gearwright:block/forged-iron" },
+    "plate": { "base": "game:block/metal/plate/copper" },
+    "copper": { "base": "gearwright:block/worked-copper" },
+    "brass": { "base": "gearwright:block/brushed-brass" },
     "glass": { "base": "gearwright:block/inspection-glass" }
   },
   "attributes": {

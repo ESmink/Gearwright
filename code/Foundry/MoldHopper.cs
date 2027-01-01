@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Gearwright.Audio;
 using Gearwright.Steam;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -37,6 +38,7 @@ public sealed class MoldSeat(Block block) : BlockBehavior(block)
 
 public sealed class MoldHopper(BlockEntity owner) : BlockEntityBehavior(owner)
 {
+    private WorkshopCue drop;
     public override void Initialize(ICoreAPI api, JsonObject properties)
     {
         base.Initialize(api, properties);
@@ -68,6 +70,7 @@ public sealed class MoldHopper(BlockEntity owner) : BlockEntityBehavior(owner)
                     })) continue;
                     ingots.MarkDirty(true);
                     hopper.MarkDirty();
+                    drop.Play(world, Pos, "cast-drop");
                     return;
                 }
                 break;
@@ -80,6 +83,7 @@ public sealed class MoldHopper(BlockEntity owner) : BlockEntityBehavior(owner)
                 if (tool.BreaksWhenFilled) world.BlockAccessor.SetBlock(0, above);
                 else tool.MarkDirty(true);
                 hopper.MarkDirty();
+                drop.Play(world, Pos, "cast-drop");
                 break;
         }
     }

@@ -9,7 +9,7 @@ using Vintagestory.GameContent.Mechanics;
 
 namespace Gearwright.Foundry;
 
-/// <summary>Only a bloom marked by a neighbouring hearth participates in automated finishing.</summary>
+/// <summary>Coordinate a helve and the rake facing its anvil, including player-loaded blooms.</summary>
 public sealed class BloomeryAnvil : ModSystem
 {
     private const string Id = "gearwright.opening-bloomery";
@@ -113,30 +113,33 @@ public sealed class BloomeryAnvil : ModSystem
         return true;
     }
 
-    // Vanilla immediately drops a helve's result. Route just this completed recipe to its
-    // owning rake, preserving the actual recipe output and the temperature of the work.
+    // Keep hand hammering and every other recipe on the vanilla completion path.
     internal static bool Finish(BlockEntityAnvil __instance, IPlayer? __0)
     {
         var anvil = __instance;
         if (__0 != null || anvil.Api?.Side != EnumAppSide.Server ||
             anvil.WorkItemStack is not { Item:ItemIronBloom } work ||
-            work.Attributes.GetString(Marker) is not { Length:32 } job ||
             anvil.SelectedRecipe?.Output.ResolvedItemstack is not { StackSize:1 } result ||
             result.Item?.Code.ToString() != "game:ingot-iron" || !Matches(anvil)) return true;
         var world = anvil.Api.World;
+        var job = work.Attributes.GetString(Marker);
+        OpeningBloomery? receiver = null;
         foreach (var face in BlockFacing.HORIZONTALS)
         {
             var pos = anvil.Pos.AddCopy(face);
             if (world.BlockAccessor.GetChunkAtBlockPos(pos) == null ||
                 world.BlockAccessor.GetBlockEntity(pos) is not OpeningBloomery hearth ||
-                !hearth.Owns(anvil,job)) continue;
-            var output = result.Clone();
-            output.Collectible.SetTemperature(world,output,work.Collectible.GetTemperature(world,work));
-            hearth.AcceptIngot(output,anvil);
-            Clear(anvil);
-            anvil.MarkDirty(true);
-            return false;
+                !hearth.CanCollect(anvil)) continue;
+            if (hearth.Owns(job)) { receiver = hearth; break; }
+            // Reheated or hand-placed work may no longer have its original marker.
+            receiver ??= hearth;
         }
-        return true;
+        if (receiver==null) return true;
+        var output = result.Clone();
+        output.Collectible.SetTemperature(world,output,work.Collectible.GetTemperature(world,work));
+        if (!receiver.AcceptIngot(output,anvil)) return true;
+        Clear(anvil);
+        anvil.MarkDirty(true);
+        return false;
     }
 }

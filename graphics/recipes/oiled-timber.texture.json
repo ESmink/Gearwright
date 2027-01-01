@@ -1,0 +1,11 @@
+{
+  "kind": "texture",
+  "output": "assets/gearwright/textures/block/oiled-timber.png",
+  "width": 32,
+  "height": 32,
+  "layers": [
+    {"source": "survival:textures/block/wood/debarked/walnut.png", "destination": [0,0,32,32], "mode": "stretch"},
+    {"source": "survival:textures/block/wood/debarked/oak.png", "destination": [0,0,32,32], "mode": "stretch", "opacity": 0.51},
+    {"source": "survival:textures/block/wood/debarked/aged.png", "destination": [0,0,32,32], "mode": "stretch", "opacity": 0.18, "flipX": true}
+  ]
+}

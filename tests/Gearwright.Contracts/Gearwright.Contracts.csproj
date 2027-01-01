@@ -29,6 +29,8 @@
     <Compile Include="PlacementPreviewFixture.cs" />
     <Compile Include="BloomeryFixture.cs" />
     <Compile Include="RiftFixture.cs" />
+    <Compile Include="ShaftReserveFixture.cs" />
+    <Compile Include="AnimatedMeshFixture.cs" />
     <Compile Include="LiquidFuelBurnerFixture.cs" />
     <Compile Include="ModelPoseFixture.cs" />
     <Compile Include="CartographyMapFixture.cs" />
@@ -112,11 +114,23 @@
 
   <ItemGroup>
     <None Include="fixtures\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\blocktypes\crucible-furnace.json;..\..\assets\gearwright\blocktypes\opening-bloomery.json;..\..\assets\gearwright\blocktypes\casting-channel.json"
+          Link="runtime-blocktypes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\shapes\block\large-flywheel-*.json;..\..\assets\gearwright\shapes\block\guided-roller.json;..\..\assets\gearwright\shapes\block\leather-belts.json"
+          Link="runtime-shapes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\shapes\block\rift\generator.json"
+          Link="runtime-shapes\rift\generator.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\shapes\block\jonas\comparator-*.json;$(VintageStoryPath)\assets\survival\shapes\item\jonas\frames\oscillator01.json;$(VintageStoryPath)\assets\survival\shapes\item\jonas\frames\gearbox01.json"
           Link="runtime-shapes\jonas\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\shapes\block\foundry\tower.json;..\..\assets\gearwright\shapes\block\foundry\fire.json"
+          Link="runtime-shapes\foundry\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\config\remaps.json" Link="wash-remaps.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\music\musicconfig.json;..\..\assets\gearwright\itemtypes\tuningcylinder-lastturn.json"
+          Link="runtime-music\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\itemtypes\crushed.json" Link="wash-assets\added-powders.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(VintageStoryPath)\assets\survival\itemtypes\resource\ore-graded.json;$(VintageStoryPath)\assets\survival\itemtypes\resource\crystalizedore-graded.json;$(VintageStoryPath)\assets\survival\itemtypes\resource\crushed\crushed.json;$(VintageStoryPath)\assets\survival\worldproperties\block\ore-nugget.json" Link="wash-assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\blocktypes\timber-drive.json"
+          Link="runtime-blocktypes\timber-drive.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\blocktypes\cartography-table.json"
           Link="runtime-blocktypes\cartography-table.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\blocktypes\ground-surveyor.json"
@@ -153,6 +167,8 @@
           Link="runtime-shapes\creative-fluid-pump.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\shapes\block\passive-fluid-pump.json"
           Link="runtime-shapes\passive-fluid-pump.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\gearwright\shapes\block\passive-fluid-pump-mechanism.json"
+          Link="runtime-shapes\passive-fluid-pump-mechanism.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\shapes\block\reciprocating-pump-body.json"
           Link="runtime-shapes\reciprocating-pump-body.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\assets\gearwright\shapes\block\reciprocating-pump-body-supported.json"
@@ -167,7 +183,7 @@
 
   <Target Name="CheckVintageStoryPath" BeforeTargets="ResolveReferences"
           Condition="!Exists('$(VintageStoryPath)\VintagestoryAPI.dll') or !Exists('$(VintageStoryPath)\Mods\VSSurvivalMod.dll') or !Exists('$(VintageStoryPath)\Mods\VSEssentials.dll') or !Exists('$(VintageStoryPath)\VintagestoryLib.dll') or !Exists('$(VintageStoryPath)\Lib\Newtonsoft.Json.dll') or !Exists('$(VintageStoryPath)\Lib\protobuf-net.dll') or !Exists('$(VintageStoryPath)\Lib\0Harmony.dll')">
-    <Error Text="Vintage Story was not found. The runtime and compatibility contracts require a complete Vintage Story 1.22.3 installation." />
+    <Error Text="Vintage Story was not found. The runtime and compatibility contracts require a complete Vintage Story 1.22.8 installation." />
   </Target>
 
   <Target Name="CheckNativeSqlite" BeforeTargets="PrepareForBuild"

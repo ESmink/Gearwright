@@ -1,5 +1,6 @@
 """Approved comparator, powered from the side with a pendulum brake beneath the bed."""
 import math
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage, Shape, animate
 from graphics.models.parts.steam_workshop import Part, end_cover
 
@@ -71,17 +72,21 @@ def scale_face(root, center, radius, hands):
     # The arc is graduated in two directions about a single zero line.
     for i in range(-8, 9):
         angle = i*7.5
-        for label, lo, hi, depth, mat in (
-            ("brass-rim", .70, 1.05, .40, "brass"), ("porcelain-tile", .74, .99, .46, "enamel")):
+        # Adjacent wedge-shaped sectors overlap at the inner edge. Stagger the
+        # faces and seat the porcelain in the brass, leaving a solid brass back.
+        relief = .03 * (i % 2)
+        for label, lo, hi, front, back, mat in (
+            ("brass-rim", .70, 1.05, -.40, .35, "brass"),
+            ("porcelain-tile", .74, .99, -.46, -.34, "enamel")):
             w = hi*radius*math.tan(math.radians(3.75))
-            face.box(f"{label}-{i}", (-w, lo*radius, -depth), (w, hi*radius, .30), mat,
+            face.box(f"{label}-{i}", (-w, lo*radius, front+relief), (w, hi*radius, back+relief), mat,
                      rotation_origin=(0, 0, 0), rotation=(0, 0, angle))
         face.box(f"tick-{i}", (-.065, radius*(.78 if i%2==0 else .86), -.49),
-                 (.065, radius*.96, -.465), "iron",
+                 (.065, radius*.96, -.41), "iron",
                  rotation_origin=(0, 0, 0), rotation=(0, 0, angle))
     for sign in (-1, 1):
         brace(face, f"scale-brace-{sign}", (0, 0, .12), (sign*radius*.75, radius*.47, .12), .38, .36, "brass")
-    for name, material, depth, fraction in (("reference", "brass", -.58, .98),
+    for name, material, depth, fraction in (("reference", "brass", -.63, .98),
                                              ("work", "iron", -.91, .86)):
         hand = face.joint(name, (0, 0, depth))
         hand.box("blade", (-.13, -.67, -.085), (.13, fraction*radius, .085), material)
@@ -115,6 +120,85 @@ def pendulum_brake(root, exposed):
     return brake
 
 
+def gear(part, name, x, teeth, pitch, phase):
+    ring=part.joint(name,(0,0,x))
+    r=teeth*pitch
+    metal="bronze" if teeth==16 else "iron"
+    root=r-(1.42 if teeth==8 else 1.08)*pitch
+    for i in range(teeth):
+        angle=i*360/teeth+phase
+        w=root*math.tan(math.pi/teeth)
+        for label, half, lo, hi, depth in (
+            ("rim",w,root-.35,root,.39),
+            ("tooth",pitch*1.12,root-.03,r+.65*pitch,.42)):
+            ring.box(f"{label}-{i}",(-half,lo,-depth),(half,hi,depth),metal,
+                     rotation_origin=(0,0,0),rotation=(0,0,angle))
+    for j in range(3):
+        ring.box(f"spoke-{j}",(-.19,-root+.17,-.26),(.19,root-.17,.26),metal,
+                 rotation_origin=(0,0,0),rotation=(0,0,phase+60*j))
+    ring.sleeve("boss",(0,0,0),"z",.74,1.04,"brass",thickness=.39)
+    ring.box("index",(-.17,.54,-.54),(.17,root-.08,-.24),"enamel",
+             rotation_origin=(0,0,0),rotation=(0,0,phase))
+
+
+def input_rig(root):
+    def shaft(name,y,z,a,b):
+        axis=root.joint(name,(0,y,z),(0,90,0)).joint("rotor",(0,0,0))
+        axis.box("shaft",(-.31,-.31,a),(.31,.31,b),"iron")
+        for i,x in enumerate((2.08,7.26)):
+            axis.sleeve(f"lock-{i}",(0,0,x),"z",.60,.30,"bronze",thickness=.27)
+        return axis
+    for x in (2.65,7.82):
+        for z,tip in ((4.86,7.26),(11.25,8.74)):
+            root.box(f"cheek-{x}-{z}",(x-.36,7.31,z-.32),(x+.36,14.61,z+.32),"iron")
+            brace(root,f"stay-{x}-{z}",(x,14.34,z),(x,15.2,tip),.54,.56,"bronze")
+    lower=shaft("gear-axis-0",8,8,1,8.18)
+    upper=shaft("gear-axis-1",15.2,8,1.85,9.14)
+    lower.box("socket",(-.92,-.92,.01),(.92,.92,1.69),"oak")
+    lower.sleeve("hoop",(0,0,.83),"z",1.33,.44,"iron",thickness=.44)
+    lower.box("witness",(-.17,.92,.01),(.17,.99,1.64),"enamel")
+    mid=shaft("compound",11.6,9.5,1.88,8.62)
+    theta=math.degrees(math.atan2(1.5,3.6))
+    gear(lower,"pinion",4.35,8,.1625,theta)
+    gear(mid,"wheel",4.35,16,.1625,theta+11.25)
+    gear(mid,"pinion",6.06,8,.1625,-theta)
+    gear(upper,"wheel",6.06,16,.1625,-theta+11.25)
+    for x in (2.65,7.82):
+        root.sleeve(f"middle-bush-{x}",(x,11.6,9.5),"x",.84,.72,"bronze",thickness=.37)
+        root.box(f"bearing-tab-{x}",(x-.29,11.37,10.25),(x+.29,11.87,11.15),"bronze")
+    for z,end in ((.75,8.56),(10.44,15.15)):
+        root.box(f"top-infill-{z}",(7.3,10.36,z),(8.84,11.6,end),"walnut")
+    for index,y in enumerate((8,15.2)):
+        for x in (2.65,7.82):
+            root.sleeve(f"bush-{index}-{x}",(x,y,8),"x",.94,.72,"bronze",thickness=.45)
+    for x in (2.65,7.82):
+        root.box(f"bearing-seat-{x}",(x-.66,6.62,3.54),(x+.66,7.33,12.66),"oak")
+    upper.sleeve("live-plate",(0,0,9.08),"z",1.75,.65,"bronze",thickness=1.29)
+    upper.sleeve("pilot",(0,0,9.29),"z",.51,.59,"bronze",thickness=.09)
+    upper.sleeve("lining",(0,0,9.535),"z",1.58,.26,"oak",thickness=.95)
+    upper.box("line",(-.14,1.75,8.82),(.14,1.82,9.39),"enamel")
+    # Axially sliding driven plate. Positive local Z points along the bench.
+    output=root.joint("output",(0,15.2,8),(0,90,0))
+    clutch=output.joint("clutch",(0,0,0))
+    clutch.sleeve("plate",(0,0,11.0),"z",1.72,.60,"iron",thickness=1.28)
+    clutch.sleeve("sleeve",(0,0,11.83),"z",.77,1.06,"bronze",thickness=.35)
+    clutch.sleeve("shoulder",(0,0,12.3),"z",1.0,.22,"iron",thickness=.56)
+    clutch.box("line",(-.14,1.72,10.72),(.14,1.79,11.26),"enamel")
+    quill=output.joint("quill",(0,0,0))
+    quill.box("key",(-.29,-.29,9.24),(.29,.29,13.24),"iron")
+    quill.sleeve("coupler",(0,0,12.88),"z",.63,.69,"bronze",thickness=.34)
+    root.sleeve("steady",(12.87,15.2,8),"x",1.03,.62,"bronze",thickness=.32)
+    root.box("steady-seat",(12.59,13.2,7.42),(13.16,14.23,8.58),"iron")
+    root.box("guide",(9.38,12.4,5.97),(12.47,12.80,6.64),"iron")
+    fork=root.joint("selector",(0,0,0))
+    fork.box("foot",(11.36,12.80,5.88),(12.11,13.22,6.70),"brass")
+    fork.box("upright",(11.48,13.19,6.06),(11.98,15.41,6.54),"bronze")
+    fork.box("crossbar",(11.48,13.45,6.46),(11.98,13.83,9.14),"bronze")
+    for z in (6.84,8.87):
+        fork.box(f"fork-{z}",(11.30,13.79,z),(12.19,15.54,z+.29),"bronze")
+    fork.box("flag",(11.42,15.34,6.02),(12.06,16.91,6.57),"brass")
+
+
 def comparator(root, gearbox, exposed, empty=False):
     # Split the tabletop around the left gear well and leave the trestles open.
     for x in (2, 27.8):
@@ -134,7 +218,7 @@ def comparator(root, gearbox, exposed, empty=False):
             root.box(f"pull-post-{x}-{y}", (x, y+.60, 1.84), (x+.26, y+.91, 2.29), "brass")
         root.box(f"pull-{y}", (12.35, y+.59, 1.60), (14.84, y+.91, 1.94), "brass")
     # The brake link swings through a slot in the top, with a clear path past the ways.
-    for tag, x0, x1, z0, z1 in (("bed", 7.3, 28.09, .75, 15.15), ("end", 29.14, 31.6, .75, 15.15),
+    for tag, x0, x1, z0, z1 in (("bed", 8.84, 28.09, .75, 15.15), ("end", 29.14, 31.6, .75, 15.15),
                                 ("slot-front", 28.09, 29.14, .75, 4.64), ("slot-back", 28.09, 29.14, 8.70, 15.15),
                                 ("nose", .4, 7.3, .75, 3.7),
                                 ("back", .4, 7.3, 12.3, 15.15)):
@@ -148,22 +232,7 @@ def comparator(root, gearbox, exposed, empty=False):
     brace(root, "reference-conduit", (26.1, 14.9, 13.4), (19.4, 18.65, 14.14), .33, .35, "copper")
     pickup(root, (26.22, 12.3, 13.30))
     pattern(root, (21, 12.22, 1.85), gearbox, inserted=not empty)
-    for index, (y, material, start, end, phase) in enumerate(((8, "iron", -4.55, 3.50, 0),
-                                                             (15.2, "bronze", -2.45, 7.23, 15))):
-        centre = root.joint(f"gear-axis-{index}", (4.65, y, 8), (0, 90, 0))
-        gear = centre.joint("rotor", (0, 0, 0))
-        wheel(gear, 3.6, 12, material, phase)
-        gear.box("shaft", (-.4, -.4, start), (.4, .4, end), "iron")
-        drives.append((gear, "Z", 1 if index==0 else -1))
-        for x in (2.65, 7.82):
-            root.sleeve(f"bush-{index}-{x}", (x, y, 8), "x", .94, .72, "bronze", thickness=.45)
-        if index==0:
-            gear.box("axle-socket", (-.9, -.9, -4.60), (.9, .9, -3.27), "oak")
-    for x in (2.65, 7.82):
-        for z in (5.95, 10.05):
-            root.box(f"headstock-{x}-{z}", (x-.42, 6.84, z-.40), (x+.42, 15.6, z+.40), "iron")
-            brace(root, f"tie-{x}-{z}", (x, 14.39, z), (x, 15.18, 8), .59, .66, "iron")
-        root.box(f"bearing-seat-{x}", (x-.66, 6.62, 3.54), (x+.66, 7.33, 12.66), "oak")
+    input_rig(root)
     for z in (5.83, 9.18):
         root.box(f"way-{z}", (9.17, 11.6, z), (27.70, 12.40, z+1.00), "iron")
     root.box("fixture-foot", (12.52, 12.39, 5.57), (22.65, 13.2, 10.52), "bronze")
@@ -186,11 +255,11 @@ def comparator(root, gearbox, exposed, empty=False):
             end_cover(disc, "plate", (0, -.15, 0), "y", 1.51, "bronze")
             disc.box("pin", (-.17, 0, -.17), (.17, .95, .17), "iron")
             drives.append((disc, "Y", .9/1.1))
-            tyre = x+direction*1.10
+            tyre = x+direction*(1.54 if station=="input" else 1.10)
             root.sleeve(station+"-tyre", (tyre, 15.20, 8), "x", .9, .57, "iron", thickness=.65)
     else:
         root.box("fixture-sole", (13.45, 13.18, 6.44), (21.63, 14.16, 9.41), "iron")
-    for x0, x1 in ((10.58, 14.0), (21.29, 24.00)):
+    for x0, x1 in ((21.29, 24.00),):
         root.sleeve(f"driving-dog-{x0}", ((x0+x1)/2, 15.20, 8), "x", .65, x1-x0, "bronze", thickness=.60)
     # The rotating drum and its independently suspended brake share a spindle.
     root.box("tailstock", (24.91, 12.38, 6.77), (26.87, 14.68, 9.23), "walnut")
@@ -201,9 +270,6 @@ def comparator(root, gearbox, exposed, empty=False):
     tail.sleeve("drum", (0, 0, 1.14), "z", 1.82, 1.78, "iron", thickness=.6)
     drives.append((tail, "Z", 1 if gearbox else -1))
     pendulum_brake(root, exposed)
-    if not exposed:
-        root.sleeve("gear-guard", (4.65, 15.2, 8), "x", 4.23, 2.04, "patina",
-                    thickness=.22, panels=(7, 0, 1))
     return drives, hands, (17.55, 14.30 if gearbox else 14.16, 8), (0, 90, 0)
 
 
@@ -214,12 +280,9 @@ def ramp(frame, start, end):
     return t*t*(3-2*t)
 
 
-def spindle_turns(frame):
-    """Integrate the speed ramps so the gear train starts and parks at rest."""
-    up = max(0, min(12, frame-12))
-    steady = max(0, min(50, frame-24))
-    down = max(0, min(12, frame-74))
-    return 3*(up*up/24 + steady + down-down*down/24)/62
+def spindle_turns(frame, gearbox=False):
+    """The working plate is coupled only while the jaws are closed."""
+    return (18 if gearbox else 12)*max(0,min(74,frame-12))/(96*4)
 
 
 def reaction_angle(frame, gearbox):
@@ -235,13 +298,19 @@ def model(state):
     root = Part(shape)
     gearbox = state=="gearbox"
     drives, hands, center, rotate = comparator(root, gearbox, state=="uncovered", empty=state=="empty")
-    if state=="empty":
-        return shape, center, rotate
     motion = animate(shape, "Clamp, run up, prove, release", "prove", CYCLE_END+1, version=1,
                      on_animation_end="Hold", on_activity_stopped="Stop")
     for frame in range(CYCLE_END+1):
         closed = ramp(frame, 1, 12)*(1-ramp(frame, 86, 95))
-        turns = spindle_turns(frame)
+        turns = spindle_turns(frame, gearbox)
+        angle = (18 if gearbox else 12)*360*frame/96
+        travel = -1.035*ramp(frame,6,12)*(1-ramp(frame,86,92))
+        motion.keyframe(frame,shape.ref("gear-axis-0-rotor"),rotationZ=angle)
+        motion.keyframe(frame,shape.ref("compound-rotor"),rotationZ=-angle/2)
+        motion.keyframe(frame,shape.ref("gear-axis-1-rotor"),rotationZ=angle/4)
+        motion.keyframe(frame,shape.ref("output-clutch"),rotationZ=360*turns,offsetZ=travel)
+        motion.keyframe(frame,shape.ref("output-quill"),rotationZ=360*turns)
+        motion.keyframe(frame,shape.ref("selector"),offsetX=travel)
         torque = reaction_angle(frame, gearbox)
         swinging = ramp(frame, 13, 27)*(1-ramp(frame, 74, 86))
         ref = swinging*33*math.sin(math.tau*turns)
@@ -253,7 +322,7 @@ def model(state):
         motion.keyframe(frame, shape.ref("back-jaw"), offsetZ=1.05*(1-closed))
         motion.keyframe(frame, shape.ref("vise-screw"), rotationZ=360*closed)
         for drive, axis, ratio in drives:
-            motion.keyframe(frame, drive.parent, **{"rotation"+axis: 360*turns*ratio,
+            motion.keyframe(frame, drive.parent, **{"rotation"+axis: -360*turns*ratio,
                                                    "rotShortestDistance"+axis: True})
     shape.add_animation(motion.build())
     return shape, center, rotate
@@ -270,4 +339,4 @@ def build():
             shape.texture(key, "game:"+TEXTURES[key])
         pattern(Part(shape), (8,7.5,6.6), state=="gearbox", holder=False)
         package.shape(shape, f"assets/gearwright/shapes/item/jonas-pattern-{state}.json")
-    return package
+    return finish_workshop(package)

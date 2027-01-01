@@ -5,8 +5,9 @@
   "drawtype": "json",
   "shape": { "base": "gearwright:block/pneumatic-accumulator" },
   "textures": {
-    "brass": { "base": "game:block/metal/sheet/brass1" },
-    "iron": { "base": "game:block/metal/sheet-plain/iron2" },
+    "journal": { "base": "game:block/metal/sheet/tinbronze1" },
+    "brass": { "base": "gearwright:block/brushed-brass" },
+    "iron": { "base": "gearwright:block/forged-iron" },
     "leather": { "base": "game:block/leather/plain" },
     "gear-brass": { "base": "game:block/metal/plate/brass" },
     "gear-iron": { "base": "game:block/metal/plate/iron" },

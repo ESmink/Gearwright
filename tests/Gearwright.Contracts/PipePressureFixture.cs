@@ -17,6 +17,31 @@ internal static class PipePressureFixture
             check(Math.Abs(cell.AmountAt(cell.Pressure(cell.Amount)) - cell.Amount) < 1e-10,
                 "Stored amount and pressure invert without reinterpreting litres or losing compressed contents");
 
+        var pipe = Cell(10);
+        foreach (double pressure in new[] { 2, 100, 751.99, 752, 752.01, 1500, 10000 })
+        {
+            double volume = pipe.AmountAt(pressure);
+            double slope = (pipe.AmountAt(pressure + .0001) - volume) / .0001;
+            check(Math.Abs(pipe.Pressure(volume)-pressure)<1e-8 && Math.Abs(pipe.Compliance(pressure)-slope)<1e-8,
+                "The pipe pressure, stored litres and solver slope agree at "+pressure+" kPa");
+        }
+        check(Math.Abs(pipe.AmountAt(752)-10.30)<1e-10 && pipe.Compliance(100)>pipe.Compliance(1000),
+            "A pipe stores 0.30 L across its working range before the liquid takes the full compression load");
+        foreach (int sign in new[] { -1, 1 })
+        {
+            double previousLoad = 0;
+            bool rising = true;
+            for (int pressure = 1; pressure<=2000; pressure++)
+            {
+                double load = -sign * ReciprocatingPumpMath.DeliveryTorque(pressure, sign);
+                double trapped = -sign * ReciprocatingPumpMath.PressureTorque(pressure, sign);
+                rising &= load>previousLoad && load<=trapped &&
+                    (pressure<ReciprocatingPumpMath.ServicePressureKPa || load==trapped);
+                previousLoad = load;
+            }
+            check(rising, "Delivery load rises to the full service load in direction "+sign);
+        }
+
         FluidCell[] full = { new(4, 20, 3.9, 0, PipeContentPhase.Liquid, true), Cell(10), Cell(10), Cell(10) };
         foreach (double sourceSuction in new[] { -82.0, -92, -98 })
         foreach (double fill in new[] { .0, .1, .5, .98, .995, 1.01 })

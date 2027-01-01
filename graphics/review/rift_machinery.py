@@ -21,37 +21,43 @@ VIEWS = "isometric,front,back,left,right,top"
 
 
 def aperture_preview(folder, state):
-    """Approximate the native after-blit pass for the orthographic reviewer."""
+    """Fixed phase of the selected B window. Test the GLSL separately offscreen."""
     if state in ("idle", "breached"):
         return folder/"isometric.png"
-    source = np.array(Image.open(folder/"isometric.png").convert("RGB"), dtype=float)
-    height, width = source.shape[:2]
-    entry = json.loads((folder/"manifest.json").read_text())["camera"][0]
-    camera = Camera(entry["position"],entry["target"],width,height,orthographic=True,
-                    orthographic_scale=entry["orthographicScale"])
-    radius = {"forming":.24,"decaying":.36,"unstable":.55}.get(state,.52)
-    center = np.array([CENTRE,CENTRE,6.35])/16
-    points = np.array([center, center+[radius,0,0], center+[0,radius,0]])
-    pixels,_ = _project(_camera_points(points,camera),camera)
-    y,x = np.indices((height,width))
-    plane = np.linalg.inv((pixels[1:]-pixels[0]).T)
-    u,v = plane @ (np.stack([x,y]).reshape(2,-1) - pixels[0,:,None])
-    angle = np.arctan2(v,u).reshape(height,width)
-    distance = np.hypot(u,v).reshape(height,width)
-    # The game uses moving noise, fog and a depth texture. The still shows one
-    # representative phase over real pixels of a fork on the far side.
-    spoke = np.sin(19*angle + 2*np.sin(8*angle)) + .5*np.sin(43*angle)
-    edge = .77 + .08*np.sin(6*angle) + .095*spoke
-    mask = np.clip((edge-distance)*4,0,1)[...,None]
-    waviness = np.sin(x*.088+y*.045)+.4*np.cos(y*.19-x*.014)
-    offset = np.rint(waviness*height*.011).astype(int)
-    view = source[np.clip(y+offset,0,height-1),np.clip(x+offset,0,width-1)]
-    light = view @ [.32,.58,.10]
-    rust = light[...,None]*[.58,.30,.16] + np.array([17,4,1])
-    rust *= np.clip(1 + .40*spoke[...,None]*distance[...,None],.4,2)
-    result = source*(1-mask) + rust*mask
+    with Image.open(folder/"isometric.png") as original:
+        background = np.array(original.convert("RGB"),dtype=np.float32)
+    fraction = {"forming":.22,"decaying":.46}.get(state,1)
+    clock = 1.4 if state=="unstable" else .75
+    h,w = background.shape[:2]
+    entry=json.loads((folder/"manifest.json").read_text())["camera"][0]
+    camera=Camera(entry["position"],entry["target"],w,h,orthographic=True,
+                  orthographic_scale=entry["orthographicScale"])
+    size=.555*math.sqrt(fraction)
+    center=np.array([CENTRE,CENTRE,6.35])/16
+    points=np.array([center,center+[size,0,0],center+[0,size,0]])
+    pixels,_=_project(_camera_points(points,camera),camera)
+    y,x=np.indices((h,w))
+    delta=np.stack([x,y]).reshape(2,-1)-pixels[0,:,None]
+    u,v=np.linalg.solve((pixels[1:]-pixels[0]).T,delta).reshape(2,h,w)
+    r=np.hypot(u,v)
+    a=np.arctan2(v,u)
+    a+=.14*np.sin(6*r-clock*2+np.sin(4*a+clock))
+    teeth=(np.sin(21*a+clock)+.74*np.sin(39*a-clock*2)+.32*np.sin(77*a+clock*3))
+    ridge=.58+.084*np.sin(5*a+clock)+.125*teeth
+    seam=r-ridge
+    alpha=np.clip((.09-seam)*5,0,1)*np.clip((1-r)*9,0,1)
+    wave=np.sin(17*u+clock*2)+.55*np.sin(24*v-clock*3)
+    px=np.clip(x+np.rint((wave*.016+.025*u)*h*size).astype(int),0,w-1)
+    py=np.clip(y+np.rint((.015*np.sin(10*v+clock)+.027*v)*h*size).astype(int),0,h-1)
+    grey=background[py,px] @ [.33,.56,.11]
+    rust=grey[...,None]*[.75,.34,.15]+[12,3,2]
+    rust*=np.clip(1+.48*teeth*r,.23,1.75)[...,None]
+    edge=np.exp(-np.abs(seam)*18)*np.clip(.65+.4*teeth,0,1)
+    rust+=edge[...,None]*[224,102,39]
+    rust+=np.clip(1-r*2,0,1)[...,None]*[14,6,2]
+    pixels=background*(1-alpha[...,None])+rust*alpha[...,None]
     out = folder/"aperture.png"
-    Image.fromarray(np.clip(result,0,255).astype(np.uint8)).save(out)
+    Image.fromarray(np.clip(pixels,0,255).astype(np.uint8)).save(out)
     return out
 
 
@@ -59,6 +65,11 @@ def capture(repo, game, folder, state, root, *, scale, target, azimuth=155, alti
             views="isometric", size=(400,320)):
     folder.mkdir(parents=True,exist_ok=True)
     source = folder/(state+".shape.json")
+    from graphics.models.parts.workshop_finish import BASE
+    from dataclasses import replace
+    for key in ("oak","iron","copper"):
+        if key in root.shape.textures:
+            root.shape.textures[key] = replace(root.shape.textures[key],location=BASE[key])
     source.write_bytes(json_bytes(compile_shape(root.shape)))
     output = folder/("fixed-render-"+state)
     target_text = ",".join(str(v) for v in target)
@@ -141,8 +152,8 @@ def build(repo, game):
     sheet=Image.new("RGB",(800,367),"#282d32")
     draw=ImageDraw.Draw(sheet)
     font=ImageFont.load_default(size=20)
-    for i,(key,title) in enumerate((("stable","A   Standing-ring generator"),
-                                    (HEAD,"A1   Fork with tip jets"))):
+    for i,(key,title) in enumerate((("stable","B   Inlaid ring"),
+                                    (HEAD,"B   Steam fork"))):
         with Image.open(preview[key]) as im: sheet.paste(im,(i*400,40))
         draw.text((i*400+18,12),title,font=font,fill="#f3e8d2")
     sheet.save(stage/"comparison.png")
@@ -156,9 +167,9 @@ def build(repo, game):
     (stage/".gearwright-review.json").write_bytes(json_bytes({"version":1,"source":"graphics/review/rift_machinery.py",
         "managedPath":(REVIEW/"current").as_posix(),"candidates":["standing-ring",HEAD],
         "states":["idle","forming","stable","decaying","unstable","breached","running","cutaway"],"animations":["run"],
-        "decision":{"status":"approved","candidate":"A1","basis":"Standing ring and A1 tip jets","runtimePromotion":True}}))
+        "decision":{"status":"approved","candidate":"B","basis":"Inlaid ring, rust fracture and matching A1 tip jets","runtimePromotion":True}}))
     (stage/"README.md").write_text(
-        "# Rift machinery\n\nThe copper ring surrounds a live view through the game’s rift shader. Its rear axle turns an eight-tooth bronze pinion against a 32-tooth iron rim. Two journalled rollers support the back of the ring. Copper faces the aperture; iron carries the teeth and radial load.\n\n"
+        "# Rift machinery\n\nThe copper ring surrounds a live view through Gearwright’s contained rift shader. Two eight-tooth rear gears feed a raised pinion against the 32-tooth rim. A free wheel follows the left side. Two rollers carry the ring between front and rear guide shoes. The dial reads axle speed in steps of 20 RPM. Copper faces the aperture. Iron carries the teeth and radial load.\n\n"
         "A1 ducts steam through the hollow rotating spindle and up the fork. Opposite tangential outlets turn the head and release steam at tip height.\n\n"
         "The cutaway views expose the steam path. The installation view shows four A1 stabilizers around one generator. The particle trails illustrate exhaust direction. The window comparison approximates refraction on the CPU. The game samples its live color and depth buffers.\n",encoding="utf-8")
     if old.exists(): shutil.rmtree(old)

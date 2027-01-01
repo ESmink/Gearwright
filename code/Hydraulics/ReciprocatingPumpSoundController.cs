@@ -22,7 +22,7 @@ internal sealed class ReciprocatingPumpSoundController : IDisposable
         mechanism = new(api, position, "pump-mechanism");
         water = new(api, position, "water-pipe");
         air = new(api, position, "airflow");
-        valves = new(api, position, "pump-valve", maximumVolume: .22f);
+        valves = new(api, position, "pump-valve", maximumVolume: .32f);
     }
 
     internal void Update(float seconds, double angle, ReciprocatingPumpStroke stroke,
@@ -53,7 +53,7 @@ internal sealed class ReciprocatingPumpSoundController : IDisposable
             bool dryClosure = gain > 0 && stroke != ReciprocatingPumpStroke.Stationary &&
                 previousStroke != ReciprocatingPumpStroke.Stationary && stroke != previousStroke;
             if (wetClosure || dryClosure)
-                valves.Trigger(wetClosure ? .75 : .35, stroke == ReciprocatingPumpStroke.Suction ? .94f : 1.04f);
+                valves.Trigger(wetClosure ? .9 : .55, stroke == ReciprocatingPumpStroke.Suction ? .94f : 1.04f);
         }
         previousAngle = double.IsFinite(angle) ? angle : null;
         previousStroke = stroke; previousIntake = intake; previousOutput = output;

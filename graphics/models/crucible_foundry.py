@@ -1,6 +1,9 @@
-"""Steel tower furnace and interchangeable casting beds."""
+"""Crucible furnace and sectional clay casting gutter. Approved lever B."""
+import math
 
-from gearwright_graphics.model import ModelPackage
+from graphics.models.parts.casting_line import valve, fire, bridge
+from graphics.models.parts.workshop_finish import finish as finish_workshop
+from gearwright_graphics.model import ModelPackage, animate
 from graphics.models.parts.steam_consumers import panel
 from graphics.models.parts.steam_workshop import new_model
 
@@ -27,7 +30,7 @@ def mouth(part, x, top, material):
     part.box("throat",(x-1.80,top-3,6.20),(x+1.80,top-2.90,9.80),"coal")
 
 
-def tower(part):
+def tower(part, bare=False):
     width, body, charge_x = 16, 23.6, 8
     part.box("foundation",(.45,0,.5),(width-.45,2,15.5),"refractory")
     part.box("back",(.85,2,11.7),(width-.85,body,15.1),"brick")
@@ -57,12 +60,17 @@ def tower(part):
     part.box("panel-recess",(5.0,13.1,.64),(10.9,18.9,1.37),"iron")
     for y in (14,15.45,16.9):
         part.box(f"louver-{y}",(5.55,y,.39),(10.35,y+.50,.69),"steel")
-    part.box("tap-boss",(width-3.15,5.10,5.85),(width-.62,9.63,10.15),"iron")
-    part.box("tap-floor",(width-1.00,6.0,6.1),(width,6.56,9.9),"lining")
-    for z in (6.1,9.25):
-        part.box(f"lip-{z}",(width-1.00,6.56,z),(width,7.55,z+.65),"lining")
-    part.box("tap-link",(width-3.05,7.76,1.98),(width-2.02,8.52,6.60),"steel")
-    wheel(part.joint("tap",(0,0,0)),width-2.55,8.10,.01)
+    if bare:
+        return
+    drive,slide=valve(part)
+    motion=animate(part.shape,"Lift tap","tap",17,version=1,
+                   on_activity_stopped="Stop",on_animation_end="Hold")
+    for i in range(17):
+        t=i/16
+        travel=t*t*(3-2*t)
+        motion.keyframe(i,drive.parent,rotationZ=37-89*travel)
+        motion.keyframe(i,slide.parent,offsetY=1.82*travel)
+    part.shape.add_animation(motion.build())
 
 
 def body(part):
@@ -72,10 +80,13 @@ def body(part):
     part.box("well",(5.05,4.65,5.05),(10.95,5.55,10.95),"lining")
 
 
-def bed(arm):
+def bed(arm, sectional=False):
     arm.box("bed",(-2.95,4.65,-8),(2.95,5.55,-2.95),"lining")
     for x in (-2.95,2.16):
-        arm.box(f"cheek-{x}",(x,5.55,-8),(x+.79,7.14,-2.20),"refractory")
+        # A modular side owns only its left corner. Adjacent arms and caps
+        # meet there without drawing the same top face twice.
+        end=(-2.16 if x<0 else -2.95) if sectional else -2.20
+        arm.box(f"cheek-{x}",(x,5.55,-8),(x+.79,7.14,end),"refractory")
 
 
 def gate(arm, fork, closed):
@@ -90,14 +101,12 @@ def gate(arm, fork, closed):
 
 
 def lip(arm, flowing):
-    for i in range(4):
-        tip = -8-2*i
-        if flowing:
-            arm.box(f"ribbon-{i}",(-.89,5.12-.43*i,tip-2),(.89,5.33-.43*i,tip),"hot",glow=180)
-        else:
-            arm.box(f"drop-{i}",(-1.56,4.47-.43*i,tip-2),(1.56,5.12-.43*i,tip),"lining")
-    if flowing:
-        arm.box("fall",(-.52,1.55,-16.16),(.52,3.99,-15.80),"hot",glow=180)
+    if not flowing:
+        bridge(arm)
+        return
+    ribbon=arm.joint("lip",(0,5.54,-8),(-9,0,0))
+    ribbon.box("stream",(-.90,0,-5.80),(.90,.32,0),"hot",glow=235)
+    arm.box("fall",(-.47,1.0,-13.89),(.57,4.89,-13.52),"hot",glow=245)
 
 
 def channel(part, style, inventory=False):
@@ -122,8 +131,21 @@ def build():
         return root
 
     tower(model("tower"))
-    model("fire").box("fireback",(3.85,3.8,5.18),(11.45,7.48,5.24),"hot",glow=160)
-    model("open-tap").box("indicator",(12.93,8.05,-.35),(13.99,8.36,.05),"bronze")
+    grate=model("fire")
+    flames=fire(grate)
+    motion=animate(grate.shape,"Coals","fire",33,version=1,
+                   on_activity_stopped="Stop",on_animation_end="Hold")
+    for i in range(33):
+        t=math.tau*i/32
+        for j,flame in enumerate(flames):
+            motion.keyframe(i,flame.parent,offsetY=.67*math.sin(4*t+j*2)+.38*math.cos(7*t+j*1.2)+.06)
+    grate.shape.add_animation(motion.build())
+    tap=model("open-tap")
+    tap.box("spout",(15.96,6.56,6.96),(18.91,6.89,9.04),"hot",glow=235)
+    tap.box("spill",(18.87,5.82,7.04),(19.26,6.88,8.96),"hot",glow=225)
+    body(model("gutter-center"))
+    bed(model("gutter-arm").joint("outlet",(8,0,8)),sectional=True)
+    model("gutter-cap").box("end",(5.05,5.55,5.05),(10.16,7.14,5.84),"refractory")
     for style in ("gutter", "fork"):
         channel(model(style), style)
         channel(model(style + "-inventory"), style, inventory=True)
@@ -131,10 +153,10 @@ def build():
             gate(model(f"{style}-{state}").joint("outlet",(8,0,8)),style=="fork",state=="closed")
     lip(model("mold-lip").joint("outlet",(8,0,8)),False)
     lip(model("mold-stream").joint("outlet",(8,0,8)),True)
-    model("stream").joint("arm",(8,0,8)).box("stream",(-1.82,5.55,-8),(1.82,5.80,-2.27),"hot",glow=180)
+    model("stream").joint("arm",(8,0,8)).box("stream",(-1.82,5.55,-8),(1.82,5.80,-2.28),"hot",glow=180)
     model("pool").box("pool",(5.72,5.55,5.72),(10.28,5.80,10.28),"hot",glow=180)
     rails = model("mold-seat")
     rails.shape.texture("gearwrightMoldRail", "game:block/metal/sheet-plain/iron2")
     for z in (5.5,10):
         rails.box(f"rail-{z}",(.12,15.30,z),(15.88,16,z+.64),"gearwrightMoldRail")
-    return package
+    return finish_workshop(package)

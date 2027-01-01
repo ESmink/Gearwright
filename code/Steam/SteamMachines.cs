@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Text;
+using Gearwright.Audio;
 using Gearwright.Hydraulics;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -152,6 +153,8 @@ public class SteamMachine : BlockEntityContainer, IHydraulicNetworkNode
     private int installedGrates;
     private int burningGrates, queuedCoal, chargeHundredths;
     internal bool BankBurning => State.Lit || burningGrates > 0;
+    private LocalMachineLoop? fireSound;
+    private WorkshopCue hatchCue;
     private double bankRate, bankReserve;
     internal BoilerBank? Bank;
     internal BlockFacing ServiceFace = BlockFacing.NORTH;
@@ -185,10 +188,17 @@ public class SteamMachine : BlockEntityContainer, IHydraulicNetworkNode
         workshop = api.ModLoader.GetModSystem<SteamWorkshopSystem>();
         workshop.Add(this);
         inventory.SlotModified += Changed;
+        if (IsFirebox && api is ICoreClientAPI client)
+        {
+            // Only the bank's service hatch or burner inlet owns its flame voice.
+            fireSound = new(client, Pos, "hearth");
+            RegisterGameTickListener(dt => fireSound.Update(dt,
+                Operational && AtHatch(ServiceFace) && BankBurning ? 1 : 0), 100);
+        }
     }
     protected virtual void Changed(int slot) => MarkDirty(IsFirebox);
-    public override void OnBlockRemoved() { workshop?.Remove(this); base.OnBlockRemoved(); }
-    public override void OnBlockUnloaded() { workshop?.Remove(this); base.OnBlockUnloaded(); }
+    public override void OnBlockRemoved() { fireSound?.Dispose(); workshop?.Remove(this); base.OnBlockRemoved(); }
+    public override void OnBlockUnloaded() { fireSound?.Dispose(); workshop?.Remove(this); base.OnBlockUnloaded(); }
     public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor world)
     {
         base.FromTreeAttributes(tree, world);
@@ -259,7 +269,12 @@ public class SteamMachine : BlockEntityContainer, IHydraulicNetworkNode
             if (!AtHatch(face)) return false;
             if (hand.Empty)
             {
-                if (Api.Side == EnumAppSide.Server) { State.HatchOpen = !State.HatchOpen; MarkDirty(true); }
+                if (Api.Side == EnumAppSide.Server)
+                {
+                    State.HatchOpen = !State.HatchOpen;
+                    MarkDirty(true);
+                    hatchCue.Play(Api.World, Pos, "bloom-door");
+                }
                 return true;
             }
             if (!State.HatchOpen || !FireboxInventory.FuelSlot.Accepts(hand.Itemstack)) return false;

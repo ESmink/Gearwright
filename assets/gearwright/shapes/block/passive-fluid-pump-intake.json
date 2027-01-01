@@ -2,8 +2,8 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "copper": "game:block/metal/sheet/copper1",
-    "brass": "game:block/metal/ingot/brass",
+    "copper": "gearwright:block/worked-copper",
+    "brass": "gearwright:block/brushed-brass",
     "shadow": "gearwright:block/inspection-shadow"
   },
   "elements": [

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "extension": "retain",
+  "areas": [
+    { "x": 10, "y": 10, "z": 10, "expires": 124.0, "nextWave": 102.0, "future": 42 }
+  ]
+}

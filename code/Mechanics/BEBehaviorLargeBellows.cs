@@ -24,7 +24,7 @@ public sealed class BEBehaviorLargeBellows : BlockEntityBehavior, IReciprocating
     private double syncSeconds;
     private double lastSentAir = -1;
     private LargeBellowsRenderer? renderer;
-    private LocalMachineLoop? motionSound;
+    private ShaftMotionSound? motionSound;
     private BEBehaviorMPLateralCrank? displayedDrive;
     public BEBehaviorLargeBellows(BlockEntity blockentity) : base(blockentity) { }
     public BlockPos Position => Pos;
@@ -43,7 +43,7 @@ public sealed class BEBehaviorLargeBellows : BlockEntityBehavior, IReciprocating
             Shutdown();
             renderer = new(this, client);
             client.Event.RegisterRenderer(renderer, EnumRenderStage.Opaque, "gearwright-large-bellows");
-            motionSound = new(client, RearPosition, "bellows");
+            motionSound = new(client, RearPosition, "bellows", "bellows-link");
         }
     }
 
@@ -104,9 +104,9 @@ public sealed class BEBehaviorLargeBellows : BlockEntityBehavior, IReciprocating
         var drive = SelectedDrive();
         if (Api is ICoreClientAPI)
         {
-            double rotations = Math.Abs((drive?.Network?.Speed ?? 0) * (drive?.GearedRatio ?? 1) * 5 / (Math.PI * 2));
-            double phase = drive == null ? 0 : LargeBellowsMotion.Phase(drive.DeviceAngle(this), DriveFace == BlockFacing.UP);
-            motionSound?.Update(seconds, MachineSoundPolicy.Intensity(rotations) * (.35 + .65 * Math.Abs(Math.Sin(phase))));
+            var source = drive?.Network?.Valid == true ? drive : null;
+            double phase = source == null ? 0 : LargeBellowsMotion.Phase(source.DeviceAngle(this), source.Position.Y > Pos.Y);
+            motionSound?.Update(seconds, source, phase, .35 + .65 * Math.Abs(Math.Sin(phase)));
         }
         if (Api is ICoreClientAPI && !ReferenceEquals(drive, displayedDrive))
         {

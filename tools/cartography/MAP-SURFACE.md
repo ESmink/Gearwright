@@ -1,6 +1,6 @@
 # In-world map-surface experiment
 
-Target: Vintage Story 1.22.3. The prototype is one server-session surface, created with `/gearwrightmap place`. It adds no blocks. Its shared marker library is a separate persisted world document. Player controls are documented in the GitHub Wiki's Cartography Map Prototype page and the in-game handbook.
+Target: Vintage Story 1.22.8. The prototype is one server-session surface, created with `/gearwrightmap place`. It adds no blocks. Its shared marker library is a separate persisted world document. Player controls are documented in the GitHub Wiki's Cartography Map Prototype page and the in-game handbook.
 
 ## Research findings
 

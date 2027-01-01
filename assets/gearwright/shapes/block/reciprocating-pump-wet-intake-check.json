@@ -2,10 +2,10 @@
   "textureWidth": 32,
   "textureHeight": 32,
   "textures": {
-    "gw-oak": "game:block/wood/debarked/oak",
-    "gw-iron": "game:block/metal/sheet-plain/iron2",
+    "gw-oak": "gearwright:block/oiled-timber",
+    "gw-iron": "gearwright:block/forged-iron",
     "gw-bronze": "game:block/metal/sheet/tinbronze1",
-    "gw-copper": "game:block/metal/sheet/copper1",
+    "gw-copper": "gearwright:block/worked-copper",
     "gw-glass": "gearwright:block/inspection-glass",
     "gw-shadow": "gearwright:block/inspection-shadow"
   },

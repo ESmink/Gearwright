@@ -13,6 +13,7 @@
     }
   ],
   "drawtype": "json",
+  "shapeInventory": { "base": "gearwright:block/rift/generator" },
   "shapeByType": {
     "*-north": { "base": "gearwright:block/rift/generator" },
     "*-east": { "base": "gearwright:block/rift/generator", "rotateY": -90 },
@@ -21,11 +22,13 @@
   },
   "textures": {
     "stone": { "base": "game:block/stone/polishedrock/basalt" },
-    "iron": { "base": "game:block/metal/sheet-plain/iron2" },
-    "copper": { "base": "game:block/metal/sheet/copper1" },
+    "iron": { "base": "gearwright:block/forged-iron" },
+    "copper": { "base": "gearwright:block/worked-copper" },
+    "patina": { "base": "game:block/metal/tarnished/copper" },
+    "plate": { "base": "game:block/metal/plate/copper" },
     "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
     "clay": { "base": "game:block/clay/flintporcelain/fired" },
-    "oak": { "base": "game:block/wood/debarked/oak" },
+    "oak": { "base": "gearwright:block/oiled-timber" },
     "dark": { "base": "game:block/coal/charcoal" },
     "temporal": { "base": "game:item/resource/temporalgear" }
   },
@@ -37,5 +40,10 @@
   "sideopaque": { "all": false }, "sidesolid": { "all": false },
   "sounds": { "hit": "game:block/heavymetal-hit", "place": "game:block/metaldoor-place", "break": "game:block/heavymetal-hit2" },
   "maxstacksize": 1, "drops": [{ "type": "block", "code": "gearwright:rift-generator-north" }],
-  "guiTransform": { "translation": { "x": -3, "y": -3, "z": 0 }, "scale": 0.48 }
+  "guiTransform": {
+    "origin": { "x": 1, "y": 0.94, "z": 0.53 },
+    "translation": { "x": -1.1, "y": -2.5, "z": 0 },
+    "rotation": { "x": -14, "y": -24, "z": 0 },
+    "scale": 0.66
+  }
 }

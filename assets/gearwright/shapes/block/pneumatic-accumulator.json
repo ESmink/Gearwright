@@ -2,12 +2,13 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "brass": "game:block/metal/sheet/brass1",
-    "iron": "game:block/metal/sheet-plain/iron2",
+    "brass": "gearwright:block/brushed-brass",
+    "iron": "gearwright:block/forged-iron",
     "glass": "gearwright:block/inspection-glass",
     "leather": "game:block/leather/plain",
     "stone": "game:block/stone/polishedrock/basalt",
-    "scale": "game:block/metal/plate/brass"
+    "scale": "game:block/metal/plate/brass",
+    "journal": "game:block/metal/sheet/tinbronze1"
   },
   "textureSizes": {
     "brass": [
@@ -4284,22 +4285,22 @@
           "group": "port",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -4318,22 +4319,22 @@
           "group": "port",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -4352,22 +4353,22 @@
           "group": "port",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -4386,22 +4387,22 @@
           "group": "port",
           "faces": {
             "north": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "east": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "south": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "west": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "up": {
-              "texture": "#brass"
+              "texture": "#journal"
             },
             "down": {
-              "texture": "#brass"
+              "texture": "#journal"
             }
           }
         },
@@ -15864,22 +15865,22 @@
       "group": "fixed",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -15898,22 +15899,22 @@
       "group": "fixed",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -15966,22 +15967,22 @@
       "group": "fixed",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -16000,22 +16001,22 @@
       "group": "fixed",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -16068,22 +16069,22 @@
       "group": "fixed",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },
@@ -16102,22 +16103,22 @@
       "group": "fixed",
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#brass"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#journal"
         }
       }
     },

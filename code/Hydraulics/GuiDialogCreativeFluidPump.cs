@@ -40,15 +40,16 @@ public sealed class GuiDialogCreativeFluidPump : GuiDialogBlockEntity
             .WithFixedAlignmentOffset(0, -40);
         ElementBounds background = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
         ElementBounds liquidLabel = ElementBounds.Fixed(0, 35, 300, 25);
-        ElementBounds liquidBounds = ElementBounds.Fixed(0, 62, 300, 35);
+        ElementBounds liquidBounds = ElementBounds.Fixed(0, 62, 222, 35);
+        ElementBounds steamBounds = ElementBounds.Fixed(232, 62, 138, 35);
         ElementBounds pressureLabel = ElementBounds.Fixed(0, 108, 300, 25);
-        ElementBounds pressureBounds = ElementBounds.Fixed(0, 137, 300, 30);
-        ElementBounds applyBounds = ElementBounds.Fixed(200, 182, 100, 32);
+        ElementBounds pressureBounds = ElementBounds.Fixed(0, 137, 370, 30);
+        ElementBounds applyBounds = ElementBounds.Fixed(270, 182, 100, 32);
 
         // Autosized dialogs need fixed-size descendants before their background is composed.
         // Without this relationship, the background resolves to 0x0 and Cairo rejects it.
         background.BothSizing = ElementSizing.FitToChildren;
-        background.WithChildren(liquidLabel, liquidBounds, pressureLabel, pressureBounds, applyBounds);
+        background.WithChildren(liquidLabel, liquidBounds, steamBounds, pressureLabel, pressureBounds, applyBounds);
 
         SingleComposer = capi.Gui.CreateCompo("gearwright-creative-fluid-pump" + BlockEntityPosition, dialogBounds)
             .AddShadedDialogBG(background, true)
@@ -56,6 +57,7 @@ public sealed class GuiDialogCreativeFluidPump : GuiDialogBlockEntity
             .BeginChildElements(background)
             .AddStaticText(Lang.Get("gearwright:creative-pump-content"), CairoFont.WhiteSmallText(), liquidLabel)
             .AddDropDown(values, names, selectedIndex, OnContentSelected, liquidBounds, ContentKey)
+            .AddButton(Lang.Get("gearwright:creative-pump-steam"), SelectSteam, steamBounds)
             .AddStaticText(Lang.Get("gearwright:creative-pump-pressure"), CairoFont.WhiteSmallText(), pressureLabel)
             .AddSlider(OnPressureChanged, pressureBounds, PressureKey)
             .AddButton(Lang.Get("gearwright:apply"), Apply, applyBounds)
@@ -64,6 +66,13 @@ public sealed class GuiDialogCreativeFluidPump : GuiDialogBlockEntity
 
         SingleComposer.GetSlider(PressureKey).SetValues(
             selectedPressure, 0, (int)HydraulicMath.MaximumCreativePressure, 10, " kPa");
+    }
+
+    private bool SelectSteam()
+    {
+        selectedContent = new AssetLocation(HydraulicCodes.Steam);
+        SingleComposer.GetDropDown(ContentKey).SetSelectedIndex(0);
+        return true;
     }
 
     private void OnContentSelected(string code, bool selected)

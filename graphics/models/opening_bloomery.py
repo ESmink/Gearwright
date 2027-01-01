@@ -2,6 +2,7 @@
 import math
 from dataclasses import replace
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import Shape, ModelPackage, animate
 from graphics.models.parts.steam_workshop import Part
 
@@ -157,7 +158,8 @@ def air_box(root, cut):
         z = face+sign*.31
         root.box(f"damper-{j}",(3.83,y,z-.14),(12.18,y+.47,z+.14),"black")
     root.box("back-sill",(1.72,1.3,14.72),(14.28,4.53,15.49),"masonry")
-    root.rim("strap",8,8.07,4.83,5.57,7.60,.44,"black")
+    # Wrap the strap over the corner posts, keeping its inner edge in place.
+    root.rim("strap",8,8.07,4.83,5.57,7.70,.54,"black")
 
 
 def cheek(root, side, port, ceiling, top):
@@ -202,8 +204,8 @@ def shell(root, cut):
     for side in (0,1):
         if not cut or side:
             cheek(root,side,port,ceiling,top)
-    root.box("fuel-collar",(5.04,21.14,15.46),(10.96,26.86,15.79),"black")
-    root.box("fuel-inlet",(5.58,21.68,15.79),(10.42,26.32,15.88),"coal")
+    root.box("fuel-collar",(5.04,21.14,15.46),(10.96,26.86,15.86),"black")
+    root.box("fuel-inlet",(5.58,21.68,15.86),(10.42,26.32,15.95),"coal")
     root.box("back-wall",(4.28,10,13.24),(11.72,ceiling,15.47),"masonry")
     root.box("rear-tile",(4.64,11.46,12.79),(11.36,ceiling,13.24),"lining")
     root.box("back-plinth",(4.28,5.14,13.24),(11.72,9.50,15.47),"masonry")
@@ -328,4 +330,4 @@ def build():
     package = ModelPackage("opening_bloomery")
     for name in ("cold","hot"):
         package.shape(model(name=="hot"),f"assets/gearwright/shapes/block/foundry/bloomery-{name}.json")
-    return package
+    return finish_workshop(package)

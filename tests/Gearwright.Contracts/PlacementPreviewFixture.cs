@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Gearwright.Foundry;
 using Gearwright.Hydraulics;
 using Gearwright.Jonas;
 using Gearwright.Rendering;
@@ -33,6 +34,11 @@ internal static class PlacementPreviewFixture
         var air = new Block { Replaceable=10000 };
         var chunk = Stub.Create<IWorldChunk>((_,_)=>null);
         BlockEntityFluidPipe? pipe = null;
+        var channel=new BlockCastingChannel { Code=new("gearwright:casting-channel-gutter-north"), BlockId=126,
+            BlockBehaviors=[],Variant=new(new Dictionary<string,string> { ["facing"]="north",["style"]="gutter" }) };
+        CastingChannel? gutter=null;
+        var mold=new Vintagestory.GameContent.BlockEntityIngotMold { Pos=anchor.SouthCopy() };
+        Set(mold,"Block",new Vintagestory.GameContent.BlockIngotMold { Code=new("game:ingotmold-blue-fired") });
         int writes=0, notifications=0, draws=0, uploads=0, lines=0, registered=0;
         long clock=100;
         BlockPos? denied=null;
@@ -44,7 +50,10 @@ internal static class PlacementPreviewFixture
         var blocks = Stub.Create<IBlockAccessor>((m,a)=>{
             if (m.Name=="SetBlock") writes++;
             bool atPipe = pipe!=null && Equals(anchor,a?[0]);
+            bool atGutter = gutter!=null && Equals(anchor,a?[0]);
             return m.Name switch {
+                "GetBlockEntity" when atGutter => gutter, "GetBlock" when atGutter => channel,
+                "GetBlockEntity" when gutter!=null && Equals(mold.Pos,a?[0]) => mold,
                 "GetBlockEntity" => atPipe ? pipe : null, "GetBlock" => atPipe ? copper : air,
                 "IsValidPos" or "IsSideSolid" => true, "GetChunkAtBlockPos" => chunk, _=>null };
         });
@@ -120,6 +129,24 @@ internal static class PlacementPreviewFixture
             Show();
             check(lines==2 && tint!=null && tint.X>tint.Y && tint.Y>tint.Z && notifications==0,
                 "A denied wrench edit becomes an amber cross without claim notifications");
+            denied=null;
+            pipe=null;
+            entity.Controls.ShiftKey=false;
+            hit.SelectionBoxIndex=0;
+            slot.Itemstack=new ItemStack(channel);
+            Show();
+            check(draws==5 && tint!=null && tint.Y>tint.X,"The gutter ghost draws its center and four side fittings");
+            gutter=new CastingChannel { Api=client, Pos=anchor };
+            Set(gutter,"Block",channel);
+            hit.Face=BlockFacing.SOUTH;
+            slot.Itemstack=new ItemStack(new Item { Code=new("game:wrench-copper") });
+            Show();
+            check(draws==3 && lines==2 && !gutter.Has(BlockFacing.SOUTH) && tint!=null && tint.Y>tint.X,
+                "Wrench previews the new arm, gate and short lip together over a real mold");
+            entity.Controls.ShiftKey=true;
+            Show();
+            check(draws==1 && lines==1 && gutter.Has(BlockFacing.NORTH) && tint!=null && tint.X>tint.Y,
+                "Sneak previews removal of the opposite gutter arm without changing its layout");
             slot.Itemstack=null;
             Show();
             check(draws==0 && lines==0 && writes==0,"Stowing the tool clears the overlay and no preview places blocks");

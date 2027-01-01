@@ -44,6 +44,8 @@ internal sealed class PassiveFluidPumpRenderer : BlockEntityRenderer
             EaseOutSpeed = 10000,
             BlendMode = EnumAnimationBlendMode.Average
         }.Init());
+        animationUtil.OnRenderFrame(0, EnumRenderStage.Opaque);
+        animationUtil.renderer.ShouldRender = true;
     }
 
     // Update the pose immediately before AnimationUtil's opaque renderer draws it.
@@ -155,6 +157,7 @@ internal sealed class PassiveFluidPumpRenderer : BlockEntityRenderer
 
     protected override void DisposeResources()
     {
+        animationUtil.renderer.ShouldRender = false;
         animationUtil.Dispose();
         fluidSurface?.Dispose();
         fluidSurface = null;

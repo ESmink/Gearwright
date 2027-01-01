@@ -12,6 +12,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/audio'))
 import machine_sound_assets as sounds
+from workshop_foley import CATCHES, CATCH_GROUPS, GEARS
 from inspect_loop_continuity import continuity_profile
 
 
@@ -25,6 +26,13 @@ def rms(values):
 
 
 class MachineSoundTests(unittest.TestCase):
+    def test_breach_warning_carries_over_workshop_contacts_without_clipping(self):
+        for suffix in ('', '-2', '-3', '-4'):
+            values = decode(sounds.OUTPUT / f'rift-breach{suffix}.ogg')
+            self.assertGreater(rms(values), .17)
+            self.assertLess(float(np.max(np.abs(values))), .80)
+            self.assertLess(sounds.waveform_profile(values)['peak50msRms'], .43)
+
     def test_late_work_contacts_do_not_wrap_into_an_earlier_phase(self):
         work = np.zeros(10)
         sounds.add(work, np.ones(5), 8)
@@ -37,13 +45,19 @@ class MachineSoundTests(unittest.TestCase):
 
     def test_public_catalogue_and_animation_durations_remain_compatible(self):
         expected_loops = {'airflow', 'bellows', 'water-pipe', 'water-outlet', 'water-sprinkler',
-                          'water-irrigator', 'flywheel', 'pump-mechanism', 'transmission-bearing'}
+                          'water-irrigator', 'flywheel', 'pump-mechanism', 'transmission-bearing',
+                          'hearth', 'steam-drive'}
         expected_events = {'sender-work': 1.6, 'receiver-work': 1.6, 'router-turn': 1.,
                            'router-prepare': .4, 'outlet-arrival': .9, 'pump-valve': .14,
                            'ratchet-pawl': .1, 'ratchet-engage': .4,
                            'pressure-creak1': 1.8, 'pressure-creak2': 1.8, 'pressure-creak3': 1.8}
+        workshop = {'wash-stroke': .28, 'vat-stir': .42, 'comparator-drive': .19, 'comparator-brake': .35,
+                    'bloom-door': .37, 'bloom-rake': .36, 'cast-gate': .25, 'cast-drop': .32,
+                    'cast-pour': .83, 'burner-light': .78, 'rift-open': .85, 'rift-breach': 1.65,
+                    'flywheel-hub': .21, 'bellows-link': .25, 'piston-return': .31}
+        expected_events.update(workshop)
         for base in ('sender-work', 'receiver-work', 'router-turn', 'router-prepare',
-                     'pump-valve', 'ratchet-pawl', 'ratchet-engage'):
+                     'pump-valve', 'ratchet-pawl', 'ratchet-engage', *workshop):
             for variation in range(2, 5):
                 expected_events[f'{base}-{variation}'] = expected_events[base]
         manifest = json.loads(sounds.MANIFEST.read_text(encoding='utf-8'))
@@ -83,8 +97,8 @@ class MachineSoundTests(unittest.TestCase):
                     self.assertLess(abs(float(values[-1])), .002)
 
     def test_sender_air_launch_and_lighter_return_keep_their_model_phases(self):
-        for variation in range(4):
-            values = sounds.make_event('sender-work', 8106 + variation * 100)
+        for suffix in ('', '-2', '-3', '-4'):
+            values = decode(sounds.OUTPUT / ('sender-work' + suffix + '.ogg'))
             lift = values[round(.04 * sounds.RATE):round(.65 * sounds.RATE)]
             launch = values[round(.80 * sounds.RATE):round(1.067 * sounds.RATE)]
             returning = values[round(1.12 * sounds.RATE):round(1.50 * sounds.RATE)]
@@ -147,15 +161,72 @@ class MachineSoundTests(unittest.TestCase):
     def test_ratchet_sources_keep_their_complete_timing_before_encoding(self):
         # Timing checks are independent of optional platform-specific Vorbis
         # encoders. The encoded, committed Ogg cues are decoded above.
+        rng = np.random.default_rng(99)
+        bank = {name: rng.normal(size=sounds.RATE) for name in ('train', 'switch', 'slide')}
         for base in ('ratchet-pawl', 'ratchet-engage'):
             for variation in range(1, sounds.WORK_VARIATIONS + 1):
                 name = base if variation == 1 else f'{base}-{variation}'
                 with self.subTest(cue=name):
-                    values = sounds.make_event(name, 8200 + variation)
+                    values = sounds.make_event(name, 8200 + variation, bank)
                     self.assertEqual(len(values), round(sounds.WORK_SECONDS[base] * sounds.RATE))
                     self.assertTrue(np.isfinite(values).all())
                     self.assertLess(abs(float(values[0])), .002)
                     self.assertLess(abs(float(values[-1])), .002)
+
+    def test_tone_measure_follows_moving_pitches_and_rejects_tuned_teeth(self):
+        t = np.arange(sounds.RATE) / sounds.RATE
+        chirps = np.sin(2 * np.pi * (390 * t + 460 * t ** 2))
+        with self.assertRaisesRegex(ValueError, 'ringing'):
+            sounds.check_character('router-prepare', sounds.waveform_profile(chirps))
+        for cue in ('router-prepare', 'pump-valve', 'cartography-arm', 'ratchet-pawl'):
+            for suffix in ('', '-2', '-3', '-4'):
+                data = decode(sounds.OUTPUT / (cue + suffix + '.ogg'))
+                self.assertLess(sounds.tone_share(data), .11, cue + suffix)
+
+    def test_all_active_assets_use_only_inspected_game_inputs_and_original_recordings(self):
+        import cartography_sound_assets as table
+        import worldspike_sound_assets as spike
+        catalog = set()
+        for path in (sounds.MANIFEST, table.MANIFEST, spike.MANIFEST):
+            manifest = json.loads(path.read_text(encoding='utf-8'))
+            self.assertTrue(catalog.isdisjoint(manifest['files']))
+            catalog.update(manifest['files'])
+            self.assertIn('train', manifest['materialSources'])
+            self.assertEqual(manifest['materialSources']['catches'], {
+                'reference': 'gearwright:sources/workshop-catches.wav',
+                'sha256': sounds.digest(CATCHES), 'seconds': 2.56})
+            if path == sounds.MANIFEST:
+                self.assertEqual(manifest['materialSources']['gears'], {
+                    'reference': 'gearwright:sources/mill-gears.wav',
+                    'sha256': sounds.digest(GEARS), 'seconds': 5.6})
+            for name, source in manifest['materialSources'].items():
+                if name == 'catches' or (name == 'gears' and path == sounds.MANIFEST):
+                    continue
+                self.assertRegex(source['reference'], r'^survival:sounds/[a-z0-9_/-]+\.ogg$')
+                self.assertRegex(source['sha256'], r'^[0-9a-f]{64}$')
+                self.assertGreater(source['seconds'], 0)
+        self.assertEqual(catalog, {path.name for path in sounds.OUTPUT.glob('*.ogg')})
+
+    def test_original_catches_are_independent_damped_takes(self):
+        bank = sounds.Bank(None)
+        for group in CATCH_GROUPS:
+            cuts = [bank.catch(group, i, .12, .035) for i in range(4)]
+            for a, b in itertools.combinations(cuts, 2):
+                self.assertLess(abs(float(np.corrcoef(a, b)[0, 1])), .9)
+            for cut in cuts:
+                self.assertAlmostEqual(rms(cut), .035, places=5)
+                self.assertLess(max(abs(cut[0]), abs(cut[-1])), .0001)
+                self.assertLess(rms(cut[-240:]), .01)
+
+    def test_rolling_layers_leave_room_for_the_live_contacts(self):
+        manifest = json.loads(sounds.MANIFEST.read_text(encoding='utf-8'))['files']
+        for loop, contact in [('flywheel', 'flywheel-hub'), ('pump-mechanism', 'pump-valve'),
+                              ('steam-drive', 'piston-return'), ('bellows', 'bellows-link')]:
+            for suffix in ('', '-2', '-3', '-4'):
+                voice = manifest[contact + suffix + '.ogg']
+                self.assertEqual(voice['kind'], 'constant')
+                self.assertGreater(voice['decodedRms'], .061)
+                self.assertGreater(voice['character']['peak50msRms'], manifest[loop + '.ogg']['decodedRms'])
 
     def test_variants_change_contact_detail_without_changing_cycle_length(self):
         for name in sounds.VARIED_WORK:

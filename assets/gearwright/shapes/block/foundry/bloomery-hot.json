@@ -2,11 +2,11 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "masonry": "game:block/clay/refractory/tier3/front1",
+    "masonry": "gearwright:block/kiln-brick",
     "lining": "game:block/clay/refractory/tier3/side",
     "rim": "game:block/clay/refractory/tier3/top",
     "soot": "game:block/clay/bloomery/inside",
-    "iron": "game:block/metal/sheet-plain/iron2",
+    "iron": "gearwright:block/forged-iron",
     "black": "game:block/metal/anvil/iron",
     "bronze": "game:block/metal/sheet/tinbronze1",
     "temporal": "game:item/resource/temporalgear",
@@ -828,12 +828,12 @@
     {
       "name": "strap-front",
       "from": [
-        0.4,
+        0.3,
         4.83,
-        0.47
+        0.37
       ],
       "to": [
-        15.6,
+        15.7,
         5.57,
         0.91
       ],
@@ -861,14 +861,14 @@
     {
       "name": "strap-back",
       "from": [
-        0.4,
+        0.3,
         4.83,
         15.23
       ],
       "to": [
-        15.6,
+        15.7,
         5.57,
-        15.67
+        15.77
       ],
       "faces": {
         "north": {
@@ -894,7 +894,7 @@
     {
       "name": "strap-left",
       "from": [
-        0.4,
+        0.3,
         4.83,
         0.91
       ],
@@ -932,7 +932,7 @@
         0.91
       ],
       "to": [
-        15.6,
+        15.7,
         5.57,
         15.23
       ],
@@ -2965,7 +2965,7 @@
       "to": [
         10.96,
         26.86,
-        15.79
+        15.86
       ],
       "faces": {
         "north": {
@@ -2993,12 +2993,12 @@
       "from": [
         5.58,
         21.68,
-        15.79
+        15.86
       ],
       "to": [
         10.42,
         26.32,
-        15.88
+        15.95
       ],
       "faces": {
         "north": {

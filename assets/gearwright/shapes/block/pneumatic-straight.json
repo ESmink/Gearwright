@@ -2,9 +2,9 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "oak": "game:block/wood/planks/oak1",
-    "copper": "game:block/metal/sheet/copper1",
-    "brass": "game:block/metal/sheet/brass1",
+    "oak": "gearwright:block/oiled-timber",
+    "copper": "gearwright:block/worked-copper",
+    "brass": "gearwright:block/brushed-brass",
     "bronze": "game:block/metal/sheet/tinbronze1",
     "temporal": "game:item/resource/temporalgear",
     "glass": "gearwright:block/inspection-glass"

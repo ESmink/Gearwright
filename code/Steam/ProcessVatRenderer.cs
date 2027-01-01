@@ -1,4 +1,5 @@
 using System;
+using Gearwright.Audio;
 using Gearwright.Rendering;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -16,10 +17,13 @@ internal sealed class ProcessVatRenderer : BlockEntityRenderer
     private BEBehaviorMPBase? shaft;
     private long nextLookup;
     private double turns;
+    private StrokeCrossing stroke;
+    private readonly LocalMachineContacts stir;
     internal ProcessVatRenderer(ProcessVat vat, ICoreClientAPI client) : base(vat, client)
     {
         this.vat = vat;
         this.client = client;
+        stir = new(client, vat.Pos.UpCopy(), "vat-stir");
     }
     private (AnimationUtil, SteamCrankPose) CreateRig()
     {
@@ -46,16 +50,20 @@ internal sealed class ProcessVatRenderer : BlockEntityRenderer
             nextLookup = client.World.ElapsedMilliseconds + 300;
             shaft = vat.Shaft();
         }
+        stir.Update(dt);
         if (shaft?.Network is { Valid: true } && shaft.AxisSign is { Length: 3 } axis)
         {
             var rear = vat.Front.Opposite.Normali;
             turns = shaft.AngleRad * (axis[0]*rear.X + axis[2]*rear.Z) / Math.Tau;
+            if (stroke.Advance(dt, vat.Stirring, turns, 0)) stir.Trigger();
         }
+        else stroke = default;
         var (animation, pose) = rig ??= CreateRig();
         pose.Apply(turns, animation.animator.TransformationMatrices, animation.animator.TransformationMatricesDefaultPose);
     }
     protected override void DisposeResources()
     {
+        stir.Dispose();
         if (rig is not { } view) return;
         view.Animation.renderer.ShouldRender = false;
         view.Animation.Dispose();

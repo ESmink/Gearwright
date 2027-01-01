@@ -19,7 +19,9 @@ internal sealed class SteamCrankPose
     }
     private readonly AnimationKeyFrame[] frames;
     private readonly List<Node> nodes = new();
+    private readonly string? independentZJoint;
     private double previous = double.NaN;
+    private float previousZ;
 
     internal static AnimationKeyFrame[] Prepare(Shape shape, string code = "run")
     {
@@ -30,9 +32,10 @@ internal sealed class SteamCrankPose
         motion.QuantityFrames = 2;
         return samples;
     }
-    internal SteamCrankPose(Shape shape, AnimationKeyFrame[] frames)
+    internal SteamCrankPose(Shape shape, AnimationKeyFrame[] frames, string? independentZJoint = null)
     {
         this.frames = frames;
+        this.independentZJoint = independentZJoint;
         var joints = shape.JointsById.Values.ToDictionary(j => j.Element);
         var required = joints.Keys.ToHashSet();
         foreach (var e in joints.Keys)
@@ -51,16 +54,18 @@ internal sealed class SteamCrankPose
         }
         Visit(shape.Elements,null);
     }
-    internal void Apply(double turns, float[] matrices, float[] defaults)
+    internal void Apply(double turns, float[] matrices, float[] defaults, float independentZDegrees = 0,
+        Action<string,ElementPose>? adjust = null)
     {
         double frame = (turns-Math.Floor(turns))*(frames.Length-1);
-        if (frame == previous) return;
+        if (adjust == null && frame == previous && independentZDegrees == previousZ) return;
         if (double.IsNaN(previous))
         {
             Array.Copy(Mat4f.Create(),matrices,16);
             Array.Copy(matrices,defaults,16);
         }
         previous = frame;
+        previousZ = independentZDegrees;
         int first = (int)frame;
         var a = frames[first].Elements;
         var b = frames[Math.Min(first+1,frames.Length-1)].Elements;
@@ -71,10 +76,11 @@ internal sealed class SteamCrankPose
             {
                 n.Pose.degX = Mix(start.RotationX,end.RotationX);
                 n.Pose.degY = Mix(start.RotationY,end.RotationY);
-                n.Pose.degZ = Mix(start.RotationZ,end.RotationZ);
+                n.Pose.degZ = name == independentZJoint ? independentZDegrees : Mix(start.RotationZ,end.RotationZ);
                 n.Pose.translateX = Mix(start.OffsetX,end.OffsetX)/16;
                 n.Pose.translateY = Mix(start.OffsetY,end.OffsetY)/16;
                 n.Pose.translateZ = Mix(start.OffsetZ,end.OffsetZ)/16;
+                adjust?.Invoke(name,n.Pose);
             }
             Mat4f.Identity(n.Local);
             n.Element.GetLocalTransformMatrix(1,n.Local,n.Pose);

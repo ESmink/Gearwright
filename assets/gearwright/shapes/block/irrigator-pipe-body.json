@@ -198,6 +198,1065 @@
           "texture": "#shadow"
         }
       }
+    },
+    {
+      "name": "outlet-0",
+      "from": [
+        6.25,
+        6.65,
+        8.0
+      ],
+      "to": [
+        6.25,
+        6.65,
+        8.0
+      ],
+      "rotationOrigin": [
+        6.25,
+        6.65,
+        8.0
+      ],
+      "rotationZ": 90.0,
+      "children": [
+        {
+          "name": "outlet-0-lip",
+          "from": [
+            0,
+            0.1,
+            0
+          ],
+          "to": [
+            0,
+            0.1,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0.1,
+            0
+          ],
+          "rotationX": -90.0,
+          "children": [
+            {
+              "name": "outlet-0-lip-0",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-0-lip-1",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 45.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-0-lip-2",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 90.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-0-lip-3",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 135.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-0-lip-4",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 180.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-0-lip-5",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 225.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-0-lip-6",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 270.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-0-lip-7",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 315.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outlet-1",
+      "from": [
+        9.75,
+        6.65,
+        8.0
+      ],
+      "to": [
+        9.75,
+        6.65,
+        8.0
+      ],
+      "rotationOrigin": [
+        9.75,
+        6.65,
+        8.0
+      ],
+      "rotationZ": -90.0,
+      "children": [
+        {
+          "name": "outlet-1-lip",
+          "from": [
+            0,
+            0.1,
+            0
+          ],
+          "to": [
+            0,
+            0.1,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0.1,
+            0
+          ],
+          "rotationX": -90.0,
+          "children": [
+            {
+              "name": "outlet-1-lip-0",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-1-lip-1",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 45.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-1-lip-2",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 90.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-1-lip-3",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 135.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-1-lip-4",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 180.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-1-lip-5",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 225.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-1-lip-6",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 270.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-1-lip-7",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 315.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outlet-2",
+      "from": [
+        8.0,
+        6.0,
+        8.0
+      ],
+      "to": [
+        8.0,
+        6.0,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        6.0,
+        8.0
+      ],
+      "rotationZ": 180.0,
+      "children": [
+        {
+          "name": "outlet-2-lip",
+          "from": [
+            0,
+            0.1,
+            0
+          ],
+          "to": [
+            0,
+            0.1,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0.1,
+            0
+          ],
+          "rotationX": -90.0,
+          "children": [
+            {
+              "name": "outlet-2-lip-0",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-2-lip-1",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 45.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-2-lip-2",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 90.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-2-lip-3",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 135.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-2-lip-4",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 180.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-2-lip-5",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 225.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-2-lip-6",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 270.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            },
+            {
+              "name": "outlet-2-lip-7",
+              "from": [
+                -0.285807358,
+                0.45,
+                -0.1
+              ],
+              "to": [
+                0.285807358,
+                0.69,
+                0.1
+              ],
+              "rotationOrigin": [
+                0,
+                0,
+                0
+              ],
+              "rotationZ": 315.0,
+              "faces": {
+                "north": {
+                  "texture": "#bronze"
+                },
+                "east": {
+                  "texture": "#bronze"
+                },
+                "south": {
+                  "texture": "#bronze"
+                },
+                "west": {
+                  "texture": "#bronze"
+                },
+                "up": {
+                  "texture": "#bronze"
+                },
+                "down": {
+                  "texture": "#bronze"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

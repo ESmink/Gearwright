@@ -41,13 +41,16 @@ if ($ListMembers) {
         ForEach-Object { $_.ToString() }
     return
 }
-$methods = $blockInspectionType.GetMethods([Reflection.BindingFlags]'Instance,Static,Public,NonPublic,DeclaredOnly') |
-    Where-Object { $MethodName -contains $_.Name }
+$flags = [Reflection.BindingFlags]'Instance,Static,Public,NonPublic,DeclaredOnly'
+$methods = @($blockInspectionType.GetMethods($flags) | Where-Object { $MethodName -contains $_.Name })
+if ($MethodName -contains '.ctor') { $methods += $blockInspectionType.GetConstructors($flags) }
 if (-not $methods) { throw "No requested diagnostic method found on $TypeName." }
 foreach ($method in $methods) {
     $method.ToString()
     $body = $method.GetMethodBody()
     if ($null -eq $body) { continue }
+    $methodArguments = [Type[]]@()
+    if ($method.IsGenericMethod) { $methodArguments = $method.GetGenericArguments() }
     $bytes = $body.GetILAsByteArray()
     $offset = 0
     while ($offset -lt $bytes.Length) {
@@ -72,7 +75,7 @@ foreach ($method in $methods) {
                 $token = [BitConverter]::ToInt32($bytes, $offset)
                 $operand = if ($opcode.OperandType.ToString() -eq 'InlineString') {
                     $method.Module.ResolveString($token)
-                } else { $method.Module.ResolveMember($token, $method.DeclaringType.GetGenericArguments(), $method.GetGenericArguments()).ToString() }
+                } else { $method.Module.ResolveMember($token, $method.DeclaringType.GetGenericArguments(), $methodArguments).ToString() }
                 4
             }
         }

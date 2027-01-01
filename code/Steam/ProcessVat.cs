@@ -20,6 +20,7 @@ public sealed class ProcessVat : BlockEntity, IHydraulicNetworkNode
     private readonly MechanicalLoadTerminal load;
     private ProcessVatRenderer? renderer;
     internal bool Writable => frozen == null;
+    internal bool Stirring => Writable && status == "stir" && !Batch.Locked && Batch.Full;
     internal BlockFacing Front => ((BlockProcessVat)Block).Front;
     internal BlockFacing SteamFace => Front.GetCCW();
     internal BlockPos DrivePos => Pos.UpCopy().Add(Front.Opposite);
@@ -67,7 +68,6 @@ public sealed class ProcessVat : BlockEntity, IHydraulicNetworkNode
             return;
         }
         if (Batch.Recipe is not { } recipe || Batch.Count < recipe.Ingredients) { Idle("load"); return; }
-        if (!Batch.Full) { Idle("water"); return; }
         var shaft = Shaft();
         if (shaft?.Network is not { Valid: true, fullyLoaded: true } net ||
             !net.nodes.TryGetValue(DrivePos, out var node) || !ReferenceEquals(shaft, node) ||
@@ -104,6 +104,7 @@ public sealed class ProcessVat : BlockEntity, IHydraulicNetworkNode
         var hand = player.InventoryManager.ActiveHotbarSlot;
         if (hand.Itemstack?.Collectible is BlockLiquidContainerBase container && container.AllowHeldLiquidTransfer)
         {
+            if (Batch.Water == 0 && !(Batch.Remaining > 0 && Batch.Recipe is { Liquid: true })) return false;
             if (Api.Side == EnumAppSide.Server)
                 container.SplitStackAndPerformAction(player.Entity, hand, stack => TransferLiquid(container, stack));
             return true;
@@ -126,7 +127,7 @@ public sealed class ProcessVat : BlockEntity, IHydraulicNetworkNode
         string code = hand.Itemstack!.Collectible.Code.ToString();
         var recipe = VatRecipe.For(code);
         if (Batch.Locked || recipe == null || Api.World.GetItem(new AssetLocation(recipe.Product)) == null ||
-            (Batch.Count > 0 && Batch.Ingredient != code) || Batch.Count >= recipe.Ingredients || Batch.Water > recipe.Water) return false;
+            (Batch.Count > 0 && Batch.Ingredient != code) || Batch.Count >= recipe.Ingredients) return false;
         if (Api.Side == EnumAppSide.Server)
         {
             var target = new DummySlot(IngredientStack());
@@ -141,7 +142,6 @@ public sealed class ProcessVat : BlockEntity, IHydraulicNetworkNode
     internal int TransferLiquid(BlockLiquidContainerBase vessel, ItemStack held)
     {
         var recipe = Batch.Recipe;
-        var content = vessel.GetContent(held);
         if (Batch.Remaining > 0 && recipe is { Liquid: true })
         {
             var product = new ItemStack(Api.World.GetItem(new AssetLocation(recipe.Product)), Batch.Remaining);
@@ -149,19 +149,11 @@ public sealed class ProcessVat : BlockEntity, IHydraulicNetworkNode
             if (moved > 0) { Batch.TakeProduct(moved); MarkDirty(true); }
             return moved;
         }
-        if (Batch.Locked) return 0;
-        if (recipe != null && content?.Collectible.Code.ToString() == HydraulicCodes.FreshWater && Batch.Water < recipe.Water)
-        {
-            var taken = vessel.TryTakeContent(held, recipe.Water - Batch.Water);
-            if (taken == null) return 0;
-            Batch.ChangeWater(taken.StackSize); MarkDirty(true);
-            return taken.StackSize;
-        }
-        if (Batch.Water > 0 && (content == null || recipe == null))
+        if (Batch.Water > 0)
         {
             var water = new ItemStack(Api.World.GetItem(new AssetLocation(HydraulicCodes.FreshWater)), Batch.Water);
             int moved = vessel.TryPutLiquid(held, water, Batch.Water / 100f);
-            if (moved > 0) { Batch.ChangeWater(-moved); MarkDirty(true); }
+            if (moved > 0) { Batch.DrainWater(moved); MarkDirty(true); }
             return moved;
         }
         return 0;
@@ -170,11 +162,9 @@ public sealed class ProcessVat : BlockEntity, IHydraulicNetworkNode
     {
         text.AppendLine(Lang.Get("gearwright:vat-status-" + (Writable ? status : "readonly")));
         var recipe = Batch.Recipe;
-        if (recipe == null)
-        {
-            if (Batch.Water > 0) text.AppendLine(Lang.Get("gearwright:vat-water-left", Batch.Water / 100d));
-            return;
-        }
+        if (Batch.Water > 0 && !(Batch.Remaining > 0 && recipe is { Liquid: true }))
+            text.AppendLine(Lang.Get("gearwright:vat-water-left", Batch.Water / 100d));
+        if (recipe == null) return;
         if (Batch.Remaining > 0)
         {
             var item = Api.World.GetItem(new AssetLocation(recipe.Product));
@@ -183,7 +173,6 @@ public sealed class ProcessVat : BlockEntity, IHydraulicNetworkNode
             return;
         }
         text.AppendLine(Lang.Get("gearwright:vat-ingredients", Batch.Count, recipe.Ingredients, IngredientStack()!.GetName()));
-        if (recipe.Water > 0) text.AppendLine(Lang.Get("gearwright:vat-water-level", Batch.Water / 100d, recipe.Water / 100d));
         if (Batch.RestUntil >= 0) text.AppendLine(Lang.Get("gearwright:vat-hours", Math.Max(0, Math.Ceiling(Batch.RestUntil - Api.World.Calendar.TotalHours))));
         else if (Batch.Full) text.AppendLine(Lang.Get("gearwright:vat-turns", (int)Batch.Turns, recipe.Turns));
     }
@@ -207,6 +196,7 @@ public sealed class ProcessVat : BlockEntity, IHydraulicNetworkNode
         base.FromTreeAttributes(tree, world);
         Batch = batch;
         status = tree.GetString("vatStatus", "load");
+        if (status == "water") status = batch.Full ? "axle" : "load";
         if (Api is ICoreClientAPI && previous != (batch.Recipe?.Surface, batch.FillFraction)) Api.World.BlockAccessor.MarkBlockDirty(Pos);
     }
     public override void ToTreeAttributes(ITreeAttribute tree)

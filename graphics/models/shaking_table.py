@@ -4,6 +4,7 @@ from copy import copy
 from dataclasses import dataclass, replace
 from math import cos, radians, sin, tan
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage, Shape, Vec3, animate
 from graphics.models.parts.steam_workshop import Part
 
@@ -323,7 +324,7 @@ def build():
         package.shape(mirror_across_bench(shape), f"assets/gearwright/shapes/block/shaking-table-{mode}-mirrored.json")
     for name in ("crusher-apron", "chute-seat"):
         package.shape(attachment(name), f"assets/gearwright/shapes/block/shaking-table-{name}.json")
-    return package
+    return finish_workshop(package)
 
 
 def liquid_or_ore(name):

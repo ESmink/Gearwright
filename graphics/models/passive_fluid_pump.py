@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage, ReviewAssembly, ReviewScene, Shape, Vec3, animate, model_creator_box_faces
 
 
@@ -111,4 +112,4 @@ def build() -> ModelPackage:
     package.add_scene(ReviewScene("side-tank-active", ({"asset": "gearwright:block/passive-fluid-pump", "role": "target"}, {"asset": "gearwright:block/passive-fluid-pump-intake", "placement": [0, 0, 0], "role": "intake"}, {"asset": "gearwright:block/passive-fluid-pump-outlet", "role": "outlet"}, {"asset": "gearwright:block/passive-fluid-pump-liquid", "role": "liquid"}, {"asset": "gearwright:block/passive-fluid-pump-mechanism", "animation": "pressure", "frame": 29, "role": "mechanism"}), ("front-right", "top"), groups))
     package.add_scene(ReviewScene("top-tank-active", ({"asset": "gearwright:block/passive-fluid-pump", "role": "target"}, {"asset": "gearwright:block/passive-fluid-pump-intake", "placement": [0, 1, 0], "rotation": [-90, 0, 0], "role": "intake"}, {"asset": "gearwright:block/passive-fluid-pump-outlet", "role": "outlet"}, {"asset": "gearwright:block/passive-fluid-pump-liquid", "role": "liquid"}, {"asset": "gearwright:block/passive-fluid-pump-mechanism", "animation": "pressure", "frame": 29, "role": "mechanism"}), ("front-right", "top"), groups))
     package.add_scene(ReviewScene("exploded", ({"asset": "gearwright:block/passive-fluid-pump", "role": "target"}, {"asset": "gearwright:block/passive-fluid-pump-intake", "role": "intake"}, {"asset": "gearwright:block/passive-fluid-pump-outlet", "role": "outlet"}, {"asset": "gearwright:block/passive-fluid-pump-liquid", "role": "liquid"}, {"asset": "gearwright:block/passive-fluid-pump-mechanism", "animation": "pressure", "frame": 14.5, "role": "mechanism"}), ("isometric",), groups))
-    return package
+    return finish_workshop(package)

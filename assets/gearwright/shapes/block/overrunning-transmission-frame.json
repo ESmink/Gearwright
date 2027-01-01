@@ -2,10 +2,10 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "oakplanks": "game:block/wood/planks/oak1",
-    "plainoak": "survival:block/wood/plainoak",
-    "strippedoak": "survival:block/wood/debarked/oak",
-    "oakend": "survival:block/wood/treetrunk/debarked/oak",
+    "oakplanks": "gearwright:block/oiled-timber",
+    "plainoak": "gearwright:block/oiled-timber",
+    "strippedoak": "gearwright:block/oiled-timber",
+    "oakend": "game:block/wood/treetrunk/debarked/oak",
     "bronze": "game:block/metal/sheet/tinbronze1",
     "brass": "game:block/metal/sheet/brass1"
   },
@@ -25,22 +25,66 @@
       "group": "frame",
       "faces": {
         "north": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            11.0,
+            11.0,
+            14.0,
+            12.72
+          ],
+          "autoUv": false
         },
         "east": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            5.0,
+            11.0,
+            13.76,
+            12.72
+          ],
+          "autoUv": false
         },
         "south": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            11.0,
+            11.0,
+            14.0,
+            12.72
+          ],
+          "autoUv": false
         },
         "west": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            5.0,
+            11.0,
+            13.76,
+            12.72
+          ],
+          "autoUv": false
         },
         "up": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            5.0,
+            8.0,
+            13.76,
+            11.0
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "down": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            5.0,
+            8.0,
+            13.76,
+            11.0
+          ],
+          "autoUv": false,
+          "rotation": 90
         }
       }
     },
@@ -59,22 +103,68 @@
       "group": "frame",
       "faces": {
         "north": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            2.0,
+            11.0,
+            7.55,
+            13.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "east": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            3.0,
+            4.0,
+            9.8,
+            9.55
+          ],
+          "autoUv": false
         },
         "south": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            2.0,
+            11.0,
+            7.55,
+            13.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "west": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            3.0,
+            4.0,
+            9.8,
+            9.55
+          ],
+          "autoUv": false
         },
         "up": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            3.0,
+            11.0,
+            9.8,
+            13.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "down": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            3.0,
+            11.0,
+            9.8,
+            13.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         }
       }
     },
@@ -127,22 +217,68 @@
       "group": "frame",
       "faces": {
         "north": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            5.0,
+            10.0,
+            9.6,
+            12.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "east": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            1.0,
+            0,
+            7.9,
+            4.6
+          ],
+          "autoUv": false
         },
         "south": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            5.0,
+            10.0,
+            9.6,
+            12.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "west": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            1.0,
+            0,
+            7.9,
+            4.6
+          ],
+          "autoUv": false
         },
         "up": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            1.0,
+            10.0,
+            7.9,
+            12.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "down": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            1.0,
+            10.0,
+            7.9,
+            12.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         }
       }
     },
@@ -229,22 +365,66 @@
       "group": "frame",
       "faces": {
         "north": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            13.0,
+            10.0,
+            16.0,
+            11.72
+          ],
+          "autoUv": false
         },
         "east": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            1.0,
+            10.0,
+            9.76,
+            11.72
+          ],
+          "autoUv": false
         },
         "south": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            13.0,
+            10.0,
+            16.0,
+            11.72
+          ],
+          "autoUv": false
         },
         "west": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            1.0,
+            10.0,
+            9.76,
+            11.72
+          ],
+          "autoUv": false
         },
         "up": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            1.0,
+            13.0,
+            9.76,
+            16.0
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "down": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            1.0,
+            13.0,
+            9.76,
+            16.0
+          ],
+          "autoUv": false,
+          "rotation": 90
         }
       }
     },
@@ -263,22 +443,68 @@
       "group": "frame",
       "faces": {
         "north": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            1.0,
+            0,
+            6.55,
+            2.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "east": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            9.0,
+            5.0,
+            15.8,
+            10.55
+          ],
+          "autoUv": false
         },
         "south": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            1.0,
+            0,
+            6.55,
+            2.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "west": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            9.0,
+            5.0,
+            15.8,
+            10.55
+          ],
+          "autoUv": false
         },
         "up": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            9.0,
+            0,
+            15.8,
+            2.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "down": {
-          "texture": "#oakplanks"
+          "texture": "#oakplanks",
+          "uv": [
+            9.0,
+            0,
+            15.8,
+            2.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         }
       }
     },
@@ -331,22 +557,68 @@
       "group": "frame",
       "faces": {
         "north": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            11.0,
+            11.0,
+            15.6,
+            13.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "east": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            9.0,
+            7.0,
+            15.9,
+            11.6
+          ],
+          "autoUv": false
         },
         "south": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            11.0,
+            11.0,
+            15.6,
+            13.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "west": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            9.0,
+            7.0,
+            15.9,
+            11.6
+          ],
+          "autoUv": false
         },
         "up": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            9.0,
+            11.0,
+            15.9,
+            13.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         },
         "down": {
-          "texture": "#plainoak"
+          "texture": "#plainoak",
+          "uv": [
+            9.0,
+            11.0,
+            15.9,
+            13.6
+          ],
+          "autoUv": false,
+          "rotation": 90
         }
       }
     },
@@ -433,22 +705,50 @@
       "group": "frame",
       "faces": {
         "north": {
-          "texture": "#strippedoak"
+          "texture": "#strippedoak",
+          "uv": [
+            2.0,
+            0,
+            16.0,
+            1.6
+          ],
+          "autoUv": false
         },
         "east": {
           "texture": "#oakend"
         },
         "south": {
-          "texture": "#strippedoak"
+          "texture": "#strippedoak",
+          "uv": [
+            2.0,
+            0,
+            16.0,
+            1.6
+          ],
+          "autoUv": false
         },
         "west": {
           "texture": "#oakend"
         },
         "up": {
-          "texture": "#strippedoak"
+          "texture": "#strippedoak",
+          "uv": [
+            2.0,
+            0,
+            16.0,
+            1.6
+          ],
+          "autoUv": false
         },
         "down": {
-          "texture": "#strippedoak"
+          "texture": "#strippedoak",
+          "uv": [
+            2.0,
+            0,
+            16.0,
+            1.6
+          ],
+          "autoUv": false
         }
       }
     },
@@ -535,22 +835,50 @@
       "group": "frame",
       "faces": {
         "north": {
-          "texture": "#strippedoak"
+          "texture": "#strippedoak",
+          "uv": [
+            1.0,
+            2.0,
+            15.0,
+            3.6
+          ],
+          "autoUv": false
         },
         "east": {
           "texture": "#oakend"
         },
         "south": {
-          "texture": "#strippedoak"
+          "texture": "#strippedoak",
+          "uv": [
+            1.0,
+            2.0,
+            15.0,
+            3.6
+          ],
+          "autoUv": false
         },
         "west": {
           "texture": "#oakend"
         },
         "up": {
-          "texture": "#strippedoak"
+          "texture": "#strippedoak",
+          "uv": [
+            1.0,
+            2.0,
+            15.0,
+            3.6
+          ],
+          "autoUv": false
         },
         "down": {
-          "texture": "#strippedoak"
+          "texture": "#strippedoak",
+          "uv": [
+            1.0,
+            2.0,
+            15.0,
+            3.6
+          ],
+          "autoUv": false
         }
       }
     },

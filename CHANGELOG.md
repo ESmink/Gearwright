@@ -2,7 +2,63 @@
 
 All notable changes are documented here. Each entry that changes persisted data must name its schema transition and migration test.
 
-## 0.1.0 - unreleased
+## 0.2.0 - 2027-01-01
+
+This release targets Vintage Story 1.22.8. The notes below include the work shipped through the rolling 0.1.0 development builds.
+
+- The Clockmaker's Comparator input drive is now the approved compound-reduction B drive: two visible gear pairs, a countershaft and a 4:1 reduction, with the working spindle turning in the axle's direction. The server requirements are unchanged (12 oscillator turns, 18 gearbox turns).
+
+### Known flaws in this release
+
+- The B drive has not been verified in-game. The package used for testing was still the previous build, so the new drive, spindle direction and comparator audio timing are unverified in-game. Treat the comparator's new animation as unproven until it is checked in a running world.
+- One graphics test fails: `test_jaws_lock_before_spinning_and_release_after_the_weight_returns` still expects the old drive angles outside frames 12-86, while the B drive runs continuously. The test is marked as an expected failure in this release; the model, not the test, is the unverified part.
+- Comparator audio is out of sync with the new model. `ComparatorAudio.SpindleTurns` still uses the old ramped 3-turn curve, while the model now uses a linear, pattern-dependent curve (about 3.47 gearbox / 2.31 oscillator turns at frame 86). Gear and seat cues may land early or late until the audio curve is updated.
+
+- The Crucible furnace has a lever that lifts the slide at the low pouring spout and a flickering fire behind the grate. One Casting gutter now builds straight lines, corners and branches with pipe-style placement previews and wrench controls.
+- One furnace fills the shared line. Each open mold cavity takes one unit per server frame. Cooled or lost liquid returns whole nuggets or equivalent metal bits. Completed castings still come out by hand or hopper.
+- `gearwrightCastingChannel` schema 1 → 2 keeps the original gutter and fork layouts and gate settings, and adds editable arms and a shared metal balance. `gearwrightCastingMold` schema 1 tracks gutter-fed cavities on vanilla molds. `FoundryFixture` checks migration, reload, read-only handling and refunds. The furnace stays at schema 1.
+
+- Renamed the furnaces to Automatic bloomery and Crucible furnace in the handbook and inventory. Fixed flickering metal bands on the bloomery.
+- The bloomery fires its next charge while the helve works and holds one ready bloom. The rake sends finished iron to a hopper or a vanilla ingot pile, including iron from hand-placed and reheated blooms.
+- `gearwrightOpeningBloomery` schema 1 → 2 separates furnace and rake progress. `BloomeryFixture` checks migration, reload and blocked output with two workpieces. Existing block codes and anvil jobs remain valid.
+
+- Heated process vat recipes now use steam and a turning axle without added water. The `gearwrightProcessVat` schema 1 → 2 migration preserves batches and lets players drain previously added water with a bucket. `ProcessVatFixture` tests both schemas, migration and reload.
+- Fixed placement in all four directions for the steel-tier crucible furnace, opening bloomery and both casting channels.
+- Fixed a client crash when loading a blank into the Clockmaker’s Comparator and flicker on the back of its dial. The handbook links each pattern to its blank, and the bench names the blank it needs.
+
+- Added a dedicated Steam (100 °C) button to the Creative Pipe Source.
+- A louder generator breach destabilizes the surrounding 64 blocks for one game day and opens more rifts every two game hours. Active breaches use a separate `gearwright:rift-breaches` world document (new schema 1, tested in RiftFixture). Existing saves start with no active breaches.
+- Replaced the figure in the contained rift with moving distortions of the scene behind it.
+
+- Gearwright now requires Vintage Story 1.22.8. Builds check the installed game patch against the declared dependency.
+- Fixed shaft discovery past clutches and belt drives, reduced slow flywheel oscillation and corrected the guided roller’s direction, release and automatic restart after a jam.
+- Rift stabilizers still vent steam and suppress wild rifts without changing the weather.
+- Added an uncraftable pink Creative rift. Place it for immediate rift power within 24 blocks in the same claim, without steam or rotation.
+
+- Added *The Last Turn*, a clockwork instrumental that Vintage Story can select near three machines within eight blocks. Ordinary gears and Gearwright machines count together. Place parchment above and below a brass plate to make a Resonator scroll with the same recording.
+- Flywheel hubs, bellows links and steam pistons now sound in time with their shafts. Reworked the rolling bearings, pump valves, pneumatic racks and gates with wooden cog and iron gear recordings.
+
+- Added distinct metal catches and stops to the pneumatic machines, Reciprocating Pump, casting gates and hopper, bloomery door, Clockmaker’s Comparator, Cartography Table and Worldspike. The sounds follow the existing movements and keep their original ranges.
+
+- The Large Flywheel bell now rings on hammer contact with a softer, lower, longer sound that carries 60 blocks. Both mounts have pinned bell supports.
+- The Leather Belt Drive now transfers torque through the mechanical networks. Use a wrench to choose light, normal or firm friction. Existing belts start at normal. The new `gearwrightBeltFriction` schema 1 preserves unknown fields and protects unreadable settings.
+- The Guided Roller Clutch now limits torque by grip. Use a wrench to set 20% through 100%. The tooltip shows grip, current torque and the limit. The roller skids in place on a stalled branch and tests its grip silently every three seconds. `gearwrightRollerRelease` migrates from schema 1 to 2. The new `gripPercent` field preserves branch priority and the original `thresholdRpm` stays in the save. ShaftReserveFixture checks the migration, reload and read-only recovery.
+- A fully sailed wooden windmill in steady 30% wind can drive a pump up 32 blocks to three sprinklers at 80% roller grip. Liquid delivery takes less torque while the outlet flows. Natural-source suction, trapped pressure and the full load at 1500 kPa are unchanged.
+- Full liquid pipes now hold a larger reserve between pump strokes. Existing pipes keep their stored litres and temperatures. Pressure is recalculated from those amounts, so previously compressed lines can read lower until topped up. Fixed intermittent flow interruptions when a stroke pressurises a full line.
+- Sprinklers now draw water throughout the hydraulic cycle. A loaded pump can keep a raised line pressurised while the piston pauses between strokes. Closed outlets still cause the roller to slip.
+- Fixed invisible Large Flywheels, Guided Roller Clutches, Leather Belt Drives, Jonas comparator mechanisms and passive pump parts. Centered multiblock inventory icons on the complete machine and adjusted their scale to fit while rotating.
+
+- Added the Guided Roller Clutch for automatic branch isolation and the Leather Belt Drive for sharing power across separate shafts. Wrench settings let workshops shed less important loads first. `gearwrightRollerRelease` starts at schema 1 with stall protection alone. `ShaftReserveFixture` checks reload, unknown fields and read-only recovery.
+
+- Added the Large Flywheel with floor and ceiling frames, placement preview and an optional low-speed bell. The new `gearwrightFlywheelAlarm` schema 1 stores the setting. `ShaftReserveFixture` checks reload, unknown fields and read-only recovery. Momentum keeps the original flywheel schema. Corrected the Small Flywheel RPM display to match actual axle travel.
+
+- Fixed the Rift Generator hiding the HUD and its opening drifting away from the ring when the camera moved. Added a free-running left wheel, guide shoes and a working shaft-speed dial. A raised transfer gear keeps the ring turning with the axle in either direction.
+
+- Reworked workshop finishes across the machinery, tools and fittings. Oiled frames, lighter work surfaces, forged iron, copper, brass and kiln brick now carry through to moving parts and inventory models.
+- Restored the Rift Generator’s opening independently of the world's natural rift setting. The copper ring has pale index marks and the growing rift has a glowing, uneven edge around a rust-red view of the workshop.
+- Added riveted pipe sockets, a clearer pump dial and collared irrigation outlets. Fixed the sprinkler’s missing inventory texture, recessed its wooden support and aligned the spray with the four spinning nozzles. Existing asset codes and saved state are unchanged.
+
+- Remastered Gearwright's machine sounds with recorded gears, wood, leather, water and stone. The Shaking Table, Process Vat, Clockmaker’s Comparator, foundry, bloomery, fireboxes, burners and rift machines now give audible feedback during work. The sound changes keep existing asset codes, timing and saved data.
 
 - Added the Clockmaker’s Comparator, reusable patterns and blanks for vanilla Jonas oscillators and gearboxes. A wooden axle and a nearby stable rift drive the vise, gears, dial and weighted brake. The new `gearwrightJonasComparator` schema 1 preserves the pattern, workpiece and completed shaft turns when the bench is moved. `JonasFixture` checks reload, unknown data, read-only recovery, single delivery and both animated rigs.
 

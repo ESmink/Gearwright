@@ -58,7 +58,7 @@ public sealed class BlockEntityCreativeFluidPump : BlockEntityHydraulicPump
     public override void OnReceivedClientPacket(IPlayer fromPlayer, int packetid, byte[] data)
     {
         base.OnReceivedClientPacket(fromPlayer, packetid, data);
-        if (packetid != ConfigurePacketId || !CanWriteState ||
+        if (Api.Side != EnumAppSide.Server || packetid != ConfigurePacketId || !CanWriteState ||
             !Api.World.Claims.TryAccess(fromPlayer, Pos, EnumBlockAccessFlags.Use)) return;
 
         CreativePumpPacket packet;
@@ -67,7 +67,7 @@ public sealed class BlockEntityCreativeFluidPump : BlockEntityHydraulicPump
         AssetLocation code;
         try { code = new AssetLocation(packet.ContentCode); }
         catch { return; }
-        if (!PipeContent.IsValid(Api.World, code)) return;
+        if (!double.IsFinite(packet.Pressure) || !PipeContent.IsValid(Api.World, code)) return;
 
         contentCode = code;
         configuredPressure = Math.Clamp(packet.Pressure, 0, HydraulicMath.MaximumCreativePressure);
@@ -94,6 +94,7 @@ public sealed class BlockEntityCreativeFluidPump : BlockEntityHydraulicPump
     public sealed class CreativePumpPacket
     {
         [ProtoMember(1)] public string ContentCode { get; set; } = HydraulicCodes.FreshWater;
-        [ProtoMember(2)] public double Pressure { get; set; } = HydraulicMath.FullSprinklerPressure;
+        // Protobuf omits zero. The wire default must leave the source off.
+        [ProtoMember(2)] public double Pressure { get; set; }
     }
 }

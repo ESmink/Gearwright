@@ -2,6 +2,7 @@
 
 import math
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage, Shape, animate
 from graphics.models.parts.steam_workshop import Part, end_cover
 
@@ -109,4 +110,4 @@ def build():
         shape.texture(key, "game:block/" + texture)
         end_cover(Part(shape), "batch-surface", (8, 13.95, 8), "y", 5.26, key)
         package.shape(shape, f"assets/gearwright/shapes/block/process-vat-surface-{key}.json")
-    return package
+    return finish_workshop(package)

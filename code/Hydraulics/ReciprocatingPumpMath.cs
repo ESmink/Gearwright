@@ -281,6 +281,19 @@ public static class ReciprocatingPumpMath
             -MaximumMechanicalResistance, MaximumMechanicalResistance);
     }
 
+    internal static float DeliveryTorque(double pressure, double angle)
+    {
+        // A wooden rotor in a medium breeze delivers about 0.1 torque at
+        // the loaded roller. A 32-block rise plus 100 kPa at the sprinkler
+        // needs 414 kPa before flow losses. Leave room for those losses,
+        // then blend back to the full load by the pump's service rating.
+        const double workingPressure = 500;
+        const double runningLoad = .25;
+        double t = Math.Clamp((pressure - workingPressure) / (ServicePressureKPa - workingPressure), 0, 1);
+        double load = runningLoad + (1 - runningLoad) * t * t * (3 - 2 * t);
+        return PressureTorque(pressure * load, angle);
+    }
+
     // Implicit check-valve exchange between the chamber and its actual
     // receiver. Receiver pressure rises as it fills; a capped full pipe is
     // never treated as an infinite sink. Callers commit this same exchange.

@@ -333,8 +333,10 @@ internal sealed class HydraulicPipeRenderer : BlockEntityRenderer
             double nozzleAngle = baseAngles[nozzle] - rotorAngle;
             double directionX = Math.Cos(nozzleAngle);
             double directionZ = Math.Sin(nozzleAngle);
+            // Match the four underside openings in sprinkler-rotor (model units).
+            const double radius = 4.85 / 16;
             Vec3d position = pipe.Pos.ToVec3d().AddCopy(
-                .5 + directionX * .32, .045, .5 + directionZ * .32);
+                .5 + directionX * radius, .015 / 16, .5 + directionZ * radius);
 
             double sprayAngle = nozzleAngle + (random.NextDouble() - .5) * .12;
             float horizontalSpeed = (float)random.NextDouble() * maximumOutward;

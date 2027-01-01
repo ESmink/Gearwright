@@ -1,0 +1,11 @@
+{
+  "tracks": [
+    {
+      "$type": "Gearwright.Audio.WorkshopMusicTrack, Gearwright",
+      "file": "gearwright:the-last-turn",
+      "onPlayList": "survival|creative",
+      "minSunlight": 0,
+      "startPriority": { "avg": 1.05, "var": 0 }
+    }
+  ]
+}

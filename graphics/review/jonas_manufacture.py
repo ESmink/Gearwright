@@ -41,7 +41,7 @@ def sample(doc, resolver, gearbox, pivot, rotation):
         final = spinning["keyframes"][-1]["elements"]
         spindle_pivots(native["elements"], set(final))
         for key in doc["animations"][0]["keyframes"]:
-            turns = spindle_turns(key["frame"])*.9/1.1
+            turns = -spindle_turns(key["frame"], True)*.9/1.1
             for gear, angle in final.items():
                 key["elements"]["sample-"+gear] = {"rotationY": 2*angle["rotationY"]*turns,
                                                    "rotShortestDistanceY": True}

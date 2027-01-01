@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using Gearwright.Foundry;
 using Gearwright.Hydraulics;
+using Gearwright.Mechanics;
 using Gearwright.OreWashing;
 using Gearwright.Pneumatics;
 using Vintagestory.API.Client;
@@ -46,7 +48,7 @@ public sealed class PlacementPreview : ModSystem, IRenderer
         var block = hand?.Block;
         bool wrench = BlockFluidPipe.IsWrench(hand);
         if (player.CurrentBlockSelection is not { Face: not null } selected ||
-            !wrench && block is not (BlockFluidPipe or BlockIrrigatorPipe) &&
+            !wrench && block is not (BlockFluidPipe or BlockIrrigatorPipe or BlockCastingChannel or BlockLargeFlywheel or BlockTimberDrive) &&
             string.IsNullOrEmpty(block?.Attributes?["tablePlacementShape"].AsString()))
         { previous = null; return; }
         var target = wrench ? selected : PneumaticPlacement.Target(world, block!, selected);
@@ -56,9 +58,21 @@ public sealed class PlacementPreview : ModSystem, IRenderer
         if (wrench)
         {
             block = world.BlockAccessor.GetBlock(pos);
-            if (block is not BlockFluidPipe) { previous = null; return; }
+            if (block is not (BlockFluidPipe or BlockCastingChannel)) { previous = null; return; }
         }
-        else if (block is not (BlockFluidPipe or BlockIrrigatorPipe))
+        else if (block is BlockTimberDrive drive)
+        {
+            block = drive.Resolve(world,player,target);
+            if (block == null) { previous = null; return; }
+        }
+        else if (block is BlockLargeFlywheel wheel)
+        {
+            target = target.Clone();
+            block = wheel.Resolve(world, player, target);
+            if (block == null) { previous = null; return; }
+            pos = target.Position;
+        }
+        else if (block is not (BlockFluidPipe or BlockIrrigatorPipe or BlockCastingChannel))
         {
             block = TablePlacementPreview.Oriented(world, player, block!, pos);
             if (block == null) { previous = null; return; }
@@ -85,6 +99,37 @@ public sealed class PlacementPreview : ModSystem, IRenderer
         var pos = aim.Position;
         var block = aim.Block;
         string failure = "";
+        if (block is BlockCastingChannel)
+        {
+            const string foundry="gearwright:block/foundry/";
+            void Arm(BlockPos at,BlockFacing face)
+            {
+                Part(block,at,foundry+"gutter-arm",face);
+                if (!CastingChannel.IsMold(blocks.GetBlockEntity(at.AddCopy(face)))) return;
+                Part(block,at,foundry+"gutter-open",face);
+                Part(block,at,foundry+"mold-lip",face);
+            }
+            if (aim.Wrench)
+            {
+                if (blocks.GetBlockEntity(pos) is not CastingChannel channel) return;
+                edit=channel.Selected(target,aim.Reverse);
+                closing=channel.Has(edit);
+                allowed=channel.Writable && PipePlacement.MayBuild(world,player,pos);
+                Arm(pos,edit);
+                return;
+            }
+            var gutter=BlockCastingChannel.Plan(world,player,target);
+            allowed=PipePlacement.MayBuild(world,player,pos) && block.CanPlaceBlock(world,player,target,ref failure)
+                && BlockCastingChannel.MayJoin(world,player,pos,gutter.Mates);
+            Part(block,pos,foundry+"gutter-center");
+            foreach (var face in BlockFacing.HORIZONTALS)
+            {
+                if ((gutter.Ports & 1<<face.Index)!=0) Arm(pos,face);
+                else Part(block,pos,foundry+"gutter-cap",face);
+                if ((gutter.Mates & 1<<face.Index)!=0) Arm(pos.AddCopy(face),face.Opposite);
+            }
+            return;
+        }
         if (aim.Wrench)
         {
             if (blocks.GetBlockEntity(pos) is not BlockEntityFluidPipe pipe) return;
@@ -92,6 +137,18 @@ public sealed class PlacementPreview : ModSystem, IRenderer
             closing = pipe.IsPortEnabled(edit);
             allowed = PipePlacement.MayBuild(world, player, pos) && pipe.CanTogglePort(edit, out _);
             Part(block, pos, "gearwright:block/fluid-pipe-arm", edit);
+            return;
+        }
+        if (block is BlockTimberDrive drive)
+        {
+            allowed = drive.Accessible(world,player,pos) && drive.CanPlaceBlock(world,player,target,ref failure);
+            Part(drive,pos,"gearwright:"+drive.Model,yaw: -drive.Front.Index * GameMath.PIHALF);
+            return;
+        }
+        if (block is BlockLargeFlywheel wheel)
+        {
+            allowed = wheel.Accessible(world,player,pos) && wheel.CanPlaceBlock(world,player,target,ref failure);
+            Part(wheel,pos,"gearwright:"+wheel.Model,yaw: wheel.AlongX ? GameMath.PIHALF : 0);
             return;
         }
         if (block is not (BlockFluidPipe or BlockIrrigatorPipe))

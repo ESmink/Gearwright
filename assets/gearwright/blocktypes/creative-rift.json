@@ -1,0 +1,49 @@
+{
+  "code": "creative-rift", "class": "GearwrightRiftMachine", "entityClass": "GearwrightRiftMachine",
+  "variantgroups": [{ "code": "facing", "states": ["north", "east", "south", "west"] }],
+  "behaviors": [
+    {
+      "name": "GearwrightRiftRing",
+      "propertiesByType": {
+        "*-north": { "sizex": 2, "sizey": 2, "sizez": 1, "cposition": { "x": 0, "y": 0, "z": 0 } },
+        "*-east": { "sizex": 1, "sizey": 2, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 0 } },
+        "*-south": { "sizex": 2, "sizey": 2, "sizez": 1, "cposition": { "x": 1, "y": 0, "z": 0 } },
+        "*-west": { "sizex": 1, "sizey": 2, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 1 } }
+      }
+    }
+  ],
+  "drawtype": "json",
+  "shapeInventory": { "base": "gearwright:block/rift/generator" },
+  "shapeByType": {
+    "*-north": { "base": "gearwright:block/rift/generator" },
+    "*-east": { "base": "gearwright:block/rift/generator", "rotateY": -90 },
+    "*-south": { "base": "gearwright:block/rift/generator", "rotateY": -180 },
+    "*-west": { "base": "gearwright:block/rift/generator", "rotateY": -270 }
+  },
+  "textures": {
+    "stone": { "base": "game:block/stone/polishedrock/basalt" },
+    "iron": { "base": "gearwright:block/forged-iron" },
+    "copper": { "base": "gearwright:block/creative-enamel" },
+    "patina": { "base": "game:block/metal/tarnished/copper" },
+    "plate": { "base": "gearwright:block/creative-enamel" },
+    "bronze": { "base": "gearwright:block/creative-enamel" },
+    "clay": { "base": "game:block/clay/flintporcelain/fired" },
+    "oak": { "base": "gearwright:block/oiled-timber" },
+    "dark": { "base": "game:block/coal/charcoal" },
+    "temporal": { "base": "game:item/resource/temporalgear" }
+  },
+  "attributes": { "handbook": { "include": true, "groupBy": ["creative-rift-*"], "extraSections": [
+    { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-creative-rift" }
+  ] } },
+  "creativeinventory": { "general": ["*-north"], "gearwright": ["*-north"] },
+  "blockmaterial": "Metal", "resistance": 6, "lightAbsorption": 0,
+  "sideopaque": { "all": false }, "sidesolid": { "all": false },
+  "sounds": { "hit": "game:block/heavymetal-hit", "place": "game:block/metaldoor-place", "break": "game:block/heavymetal-hit2" },
+  "maxstacksize": 1, "drops": [],
+  "guiTransform": {
+    "origin": { "x": 1, "y": 0.94, "z": 0.53 },
+    "translation": { "x": -1.1, "y": -2.5, "z": 0 },
+    "rotation": { "x": -14, "y": -24, "z": 0 },
+    "scale": 0.66
+  }
+}

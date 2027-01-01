@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 2,
+  "thresholdRpm": 18,
+  "gripPercent": 40,
+  "extension": "retain"
+}

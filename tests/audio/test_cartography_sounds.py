@@ -40,9 +40,9 @@ class CartographySoundTests(unittest.TestCase):
                 self.assertLess(abs(float(np.corrcoef(first, second)[0, 1])), .97)
 
     def test_stamp_is_a_damped_body_and_clutches_remain_small(self):
-        for variant in range(4):
-            stamp = sounds.make_cue('cartography-stamp', variant)
-            clutch = sounds.make_cue('cartography-clutch', variant)
+        for suffix in ('', '-2', '-3', '-4'):
+            stamp = decode('cartography-stamp' + suffix)
+            clutch = decode('cartography-clutch' + suffix)
             self.assertGreater(float(np.sum(stamp ** 2)), float(np.sum(clutch ** 2)) * 3)
             power = abs(np.fft.rfft(stamp)) ** 2
             frequencies = np.fft.rfftfreq(len(stamp), 1 / sounds.base.RATE)

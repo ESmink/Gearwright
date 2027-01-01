@@ -24,11 +24,12 @@
   },
   "shapeInventory": { "base": "gearwright:block/small-flywheel-inventory" },
   "textures": {
-    "oak": { "base": "game:block/wood/planks/oak1" },
-    "strippedoak": { "base": "game:block/wood/debarked/oak" },
+    "planed": { "base": "gearwright:block/planed-timber" },
+    "oak": { "base": "gearwright:block/oiled-timber" },
+    "strippedoak": { "base": "gearwright:block/oiled-timber" },
     "oakend": { "base": "game:block/wood/treetrunk/debarked/oak" },
     "stone": { "base": "game:block/stone/rock/{rock}1" },
-    "iron": { "base": "game:block/metal/sheet-plain/iron2" },
+    "iron": { "base": "gearwright:block/forged-iron" },
     "bronze": { "base": "game:block/metal/sheet/tinbronze1" }
   },
   "attributes": {
@@ -65,9 +66,10 @@
   },
   "heldTpIdleAnimation": "holdbothhandslarge",
   "guiTransform": {
-    "translation": { "x": 0, "y": -0.15, "z": 0 },
-    "rotation": { "x": -15, "y": -30, "z": 0 },
-    "scale": 0.45
+    "origin": { "x": 0.5, "y": 0.22, "z": 0.5 },
+    "translation": { "x": -0.5, "y": -1.1, "z": 0 },
+    "rotation": { "x": -14, "y": -24, "z": 0 },
+    "scale": 0.46
   },
   "tpHandTransform": {
     "translation": { "x": -0.8, "y": -0.7, "z": -0.5 },

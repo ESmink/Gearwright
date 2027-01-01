@@ -63,7 +63,7 @@ internal static class ProcessVatFixture
         var held=new ItemStack(flask);
         var fuelCrops = new Dictionary<string,int> { ["game:grain-sunflower"]=12, ["game:grain-flax"]=8, ["game:vegetable-parsnip"]=12 };
         foreach (var (crop, amount) in fuelCrops)
-            check(VatRecipe.For(crop) is { Water: 400, Turns: 16, Heated: true, RestHours: 0,
+            check(VatRecipe.For(crop) is { Turns: 16, Heated: true, RestHours: 0,
                 Product: "gearwright:biofuelportion", Yield: 200, Liquid: true } recipe && recipe.Ingredients == amount,
                 "The two-litre biofuel recipe uses the listed crop quantity for "+crop);
         foreach (string code in new[] {"game:rot","game:pressedmash-apple","game:flaxfibers","game:grain-spelt","game:fruit-redapple"}.Concat(fuelCrops.Keys))
@@ -71,11 +71,10 @@ internal static class ProcessVatFixture
             var recipe=VatRecipe.For(code)!;
             hand.Itemstack=new ItemStack(items[code],recipe.Ingredients+1);
             check(vat.Interact(player) && vat.Batch.Count==recipe.Ingredients && hand.StackSize==1, "Loading takes exactly one batch of "+code);
-            for (int i=0; i<recipe.Water/100; i++)
-            {
-                flask.SetContent(held,new ItemStack(items[HydraulicCodes.FreshWater],100));
-                if (vat.TransferLiquid(flask,held)!=100) throw new Exception("Water transfer failed for "+code);
-            }
+            flask.SetContent(held,new ItemStack(items[HydraulicCodes.FreshWater],100));
+            check(vat.Batch.Full && vat.Batch.FillFraction==1 && vat.TransferLiquid(flask,held)==0 &&
+                flask.GetContent(held)?.StackSize==100 && vat.Batch.Water==0,"No added water for "+code);
+            flask.SetContent(held,null!);
             pipe.CommitPumpTransfer(new(HydraulicCodes.FreshWater),4,20,0,BlockFacing.EAST);
             if (recipe.Heated) { vat.Tick(.25f); check(vat.Batch.Turns==0,"Cold pipe contents cannot warm "+code); }
             pipe.CommitPumpTransfer(new(HydraulicCodes.Steam),30,100,0,BlockFacing.EAST);
@@ -123,21 +122,43 @@ internal static class ProcessVatFixture
             }
             check(vat.Batch.Empty && vat.Batch.Recipe==null,"Collection clears the completed batch once");
         }
-        var fixture=JObject.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"fixtures","process-vat-schema1.json")));
-        var doc=new TreeAttribute();
-        foreach (var field in fixture.Properties())
+        static ITreeAttribute Fixture(int version)
         {
-            if (field.Value.Type == JTokenType.Float) doc.SetDouble(field.Name,(double)field.Value);
-            if (field.Value.Type == JTokenType.Integer) doc.SetInt(field.Name,(int)field.Value);
-            if (field.Value.Type == JTokenType.String) doc.SetString(field.Name,(string)field.Value!);
+            string name=$"process-vat-schema{version}.json";
+            var result=FoundryFixture.Fixture(name);
+            var fixture=JObject.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"fixtures",name)));
+            var attr=new TreeAttribute();
+            attr.SetString("lot",(string)fixture["ingredientAttributes"]!["lot"]!);
+            result["ingredientAttributes"]=attr;
+            return result;
         }
-        var attr=new TreeAttribute(); attr.SetString("lot",(string)fixture["ingredientAttributes"]!["lot"]!); doc["ingredientAttributes"]=attr;
+        var doc=Fixture(1);
         var roundTrip=VatBatch.Read(doc,world)!.Write();
-        check(roundTrip.GetString("extension")=="retain" && VatBatch.Read(roundTrip,world)!.RestUntil==268 &&
+        var migrated=new TreeAttribute { [VatBatch.Key]=roundTrip };
+        var expected=new TreeAttribute { [VatBatch.Key]=Fixture(2) };
+        check(doc.GetInt("schemaVersion")==1 && roundTrip.GetInt("schemaVersion")==2 &&
+            migrated.ToBytes().SequenceEqual(expected.ToBytes()) && VatBatch.Read(roundTrip,world)!.RestUntil==268 &&
             roundTrip.GetTreeAttribute("ingredientAttributes").GetString("lot")=="north-field","The schema-one fixture preserves its timing, ingredient data and extension");
-        foreach (Action<ITreeAttribute> damage in new Action<ITreeAttribute>[] { d=>d.SetInt("schemaVersion",2),
+        vat.FromTreeAttributes(migrated,world);
+        vat.Batch.FinishRest(269);
+        check(vat.Batch.Remaining==200 && vat.Batch.Water==1000 &&
+            vat.TransferLiquid(flask,held)==100 && flask.GetContent(held)!.Collectible.Code.Path=="ciderportion-spelt",
+            "The original drink comes out before any saved water");
+        flask.SetContent(held,null!);
+        vat.TransferLiquid(flask,held);
+        flask.SetContent(held,null!);
+        check(vat.TransferLiquid(flask,held)==100 && vat.Batch.Water==900 &&
+            flask.GetContent(held)!.Collectible.Code.ToString()==HydraulicCodes.FreshWater &&
+            VatBatch.Read(vat.Batch.Write(),world)!.Water==900,"Old water remains recoverable after collection and reload");
+        var partial=doc.Clone();
+        partial.SetDouble("turns",0); partial.SetDouble("restUntil",-1); partial.SetInt("water",250);
+        var resumed=VatBatch.Read(partial,world)!;
+        resumed.Stir(1,100);
+        check(resumed.Turns==1 && VatBatch.Read(resumed.Write(),world)!.Water==250,
+            "A partly watered legacy batch can start immediately without losing its water");
+        foreach (Action<ITreeAttribute> damage in new Action<ITreeAttribute>[] { d=>d.SetInt("schemaVersion",3),
             d=>d.SetInt("remaining",1),d=>d.SetDouble("turns",double.NaN),d=>d.SetString("ingredient","game:missing"),
-            d=>d.SetInt("water",-5) })
+            d=>d.SetInt("water",-5),d=>d.SetInt("water",999) })
         {
             var snapshot=new TreeAttribute(); var bad=doc.Clone(); damage(bad); snapshot[VatBatch.Key]=bad;
             vat.FromTreeAttributes(snapshot,world); vat.Tick(.25f);

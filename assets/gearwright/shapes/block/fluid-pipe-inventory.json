@@ -2,8 +2,11 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "copper": "game:block/metal/sheet/copper1",
-    "glass": "gearwright:block/inspection-glass"
+    "copper": "gearwright:block/worked-copper",
+    "glass": "gearwright:block/inspection-glass",
+    "collar": "game:block/metal/tarnished/copper",
+    "plate": "game:block/metal/plate/copper",
+    "journal": "game:block/metal/sheet/tinbronze1"
   },
   "elements": [
     {
@@ -21,22 +24,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -55,22 +58,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -89,22 +92,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -123,22 +126,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -157,22 +160,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -191,22 +194,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -225,22 +228,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -259,22 +262,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -293,22 +296,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -327,22 +330,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -361,22 +364,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -395,22 +398,22 @@
       "group": "center",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#plate"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#plate"
         }
       }
     },
@@ -565,22 +568,22 @@
       "group": "attachment",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#collar"
         }
       }
     },
@@ -599,22 +602,22 @@
       "group": "attachment",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#collar"
         }
       }
     },
@@ -633,22 +636,22 @@
       "group": "attachment",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#collar"
         }
       }
     },
@@ -667,22 +670,22 @@
       "group": "attachment",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#collar"
         }
       }
     },
@@ -837,22 +840,22 @@
       "group": "attachment",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#collar"
         }
       }
     },
@@ -871,22 +874,22 @@
       "group": "attachment",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#collar"
         }
       }
     },
@@ -905,22 +908,22 @@
       "group": "attachment",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#collar"
         }
       }
     },
@@ -939,22 +942,22 @@
       "group": "attachment",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#collar"
         }
       }
     },
@@ -1085,6 +1088,1557 @@
           "texture": "#copper"
         }
       }
+    },
+    {
+      "name": "east-tube",
+      "from": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "to": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "rotationY": 90.0,
+      "children": [
+        {
+          "name": "east-tube-edge-0",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "east-tube-edge-0-socket",
+              "from": [
+                -2.0,
+                2.0,
+                2.3
+              ],
+              "to": [
+                2.27,
+                2.27,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "east": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "south": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "west": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "up": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "down": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-0-keeper",
+              "from": [
+                -0.96,
+                2.27,
+                2.34
+              ],
+              "to": [
+                0.96,
+                2.42,
+                3.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#plate"
+                },
+                "east": {
+                  "texture": "#plate"
+                },
+                "south": {
+                  "texture": "#plate"
+                },
+                "west": {
+                  "texture": "#plate"
+                },
+                "up": {
+                  "texture": "#plate"
+                },
+                "down": {
+                  "texture": "#plate"
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-0-head--0.6",
+              "from": [
+                -0.74,
+                2.42,
+                2.49
+              ],
+              "to": [
+                -0.46,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-0-head-0.6",
+              "from": [
+                0.46,
+                2.42,
+                2.49
+              ],
+              "to": [
+                0.74,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "east-tube-edge-1",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "children": [
+            {
+              "name": "east-tube-edge-1-socket",
+              "from": [
+                -2.0,
+                2.0,
+                2.3
+              ],
+              "to": [
+                2.27,
+                2.27,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "east": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "south": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "west": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "up": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "down": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-1-keeper",
+              "from": [
+                -0.96,
+                2.27,
+                2.34
+              ],
+              "to": [
+                0.96,
+                2.42,
+                3.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#plate"
+                },
+                "east": {
+                  "texture": "#plate"
+                },
+                "south": {
+                  "texture": "#plate"
+                },
+                "west": {
+                  "texture": "#plate"
+                },
+                "up": {
+                  "texture": "#plate"
+                },
+                "down": {
+                  "texture": "#plate"
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-1-head--0.6",
+              "from": [
+                -0.74,
+                2.42,
+                2.49
+              ],
+              "to": [
+                -0.46,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-1-head-0.6",
+              "from": [
+                0.46,
+                2.42,
+                2.49
+              ],
+              "to": [
+                0.74,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "east-tube-edge-2",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "children": [
+            {
+              "name": "east-tube-edge-2-socket",
+              "from": [
+                -2.0,
+                2.0,
+                2.3
+              ],
+              "to": [
+                2.27,
+                2.27,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "east": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "south": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "west": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "up": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "down": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-2-keeper",
+              "from": [
+                -0.96,
+                2.27,
+                2.34
+              ],
+              "to": [
+                0.96,
+                2.42,
+                3.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#plate"
+                },
+                "east": {
+                  "texture": "#plate"
+                },
+                "south": {
+                  "texture": "#plate"
+                },
+                "west": {
+                  "texture": "#plate"
+                },
+                "up": {
+                  "texture": "#plate"
+                },
+                "down": {
+                  "texture": "#plate"
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-2-head--0.6",
+              "from": [
+                -0.74,
+                2.42,
+                2.49
+              ],
+              "to": [
+                -0.46,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-2-head-0.6",
+              "from": [
+                0.46,
+                2.42,
+                2.49
+              ],
+              "to": [
+                0.74,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "east-tube-edge-3",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "children": [
+            {
+              "name": "east-tube-edge-3-socket",
+              "from": [
+                -2.0,
+                2.0,
+                2.3
+              ],
+              "to": [
+                2.27,
+                2.27,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "east": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "south": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "west": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "up": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "down": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-3-keeper",
+              "from": [
+                -0.96,
+                2.27,
+                2.34
+              ],
+              "to": [
+                0.96,
+                2.42,
+                3.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#plate"
+                },
+                "east": {
+                  "texture": "#plate"
+                },
+                "south": {
+                  "texture": "#plate"
+                },
+                "west": {
+                  "texture": "#plate"
+                },
+                "up": {
+                  "texture": "#plate"
+                },
+                "down": {
+                  "texture": "#plate"
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-3-head--0.6",
+              "from": [
+                -0.74,
+                2.42,
+                2.49
+              ],
+              "to": [
+                -0.46,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            },
+            {
+              "name": "east-tube-edge-3-head-0.6",
+              "from": [
+                0.46,
+                2.42,
+                2.49
+              ],
+              "to": [
+                0.74,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "south-tube",
+      "from": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "to": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "children": [
+        {
+          "name": "south-tube-edge-0",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "south-tube-edge-0-socket",
+              "from": [
+                -2.0,
+                2.0,
+                2.3
+              ],
+              "to": [
+                2.27,
+                2.27,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "east": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "south": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "west": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "up": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "down": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-0-keeper",
+              "from": [
+                -0.96,
+                2.27,
+                2.34
+              ],
+              "to": [
+                0.96,
+                2.42,
+                3.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#plate"
+                },
+                "east": {
+                  "texture": "#plate"
+                },
+                "south": {
+                  "texture": "#plate"
+                },
+                "west": {
+                  "texture": "#plate"
+                },
+                "up": {
+                  "texture": "#plate"
+                },
+                "down": {
+                  "texture": "#plate"
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-0-head--0.6",
+              "from": [
+                -0.74,
+                2.42,
+                2.49
+              ],
+              "to": [
+                -0.46,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-0-head-0.6",
+              "from": [
+                0.46,
+                2.42,
+                2.49
+              ],
+              "to": [
+                0.74,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "south-tube-edge-1",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "children": [
+            {
+              "name": "south-tube-edge-1-socket",
+              "from": [
+                -2.0,
+                2.0,
+                2.3
+              ],
+              "to": [
+                2.27,
+                2.27,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "east": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "south": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "west": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "up": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "down": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-1-keeper",
+              "from": [
+                -0.96,
+                2.27,
+                2.34
+              ],
+              "to": [
+                0.96,
+                2.42,
+                3.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#plate"
+                },
+                "east": {
+                  "texture": "#plate"
+                },
+                "south": {
+                  "texture": "#plate"
+                },
+                "west": {
+                  "texture": "#plate"
+                },
+                "up": {
+                  "texture": "#plate"
+                },
+                "down": {
+                  "texture": "#plate"
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-1-head--0.6",
+              "from": [
+                -0.74,
+                2.42,
+                2.49
+              ],
+              "to": [
+                -0.46,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-1-head-0.6",
+              "from": [
+                0.46,
+                2.42,
+                2.49
+              ],
+              "to": [
+                0.74,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "south-tube-edge-2",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "children": [
+            {
+              "name": "south-tube-edge-2-socket",
+              "from": [
+                -2.0,
+                2.0,
+                2.3
+              ],
+              "to": [
+                2.27,
+                2.27,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "east": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "south": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "west": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "up": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "down": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-2-keeper",
+              "from": [
+                -0.96,
+                2.27,
+                2.34
+              ],
+              "to": [
+                0.96,
+                2.42,
+                3.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#plate"
+                },
+                "east": {
+                  "texture": "#plate"
+                },
+                "south": {
+                  "texture": "#plate"
+                },
+                "west": {
+                  "texture": "#plate"
+                },
+                "up": {
+                  "texture": "#plate"
+                },
+                "down": {
+                  "texture": "#plate"
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-2-head--0.6",
+              "from": [
+                -0.74,
+                2.42,
+                2.49
+              ],
+              "to": [
+                -0.46,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-2-head-0.6",
+              "from": [
+                0.46,
+                2.42,
+                2.49
+              ],
+              "to": [
+                0.74,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "south-tube-edge-3",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "children": [
+            {
+              "name": "south-tube-edge-3-socket",
+              "from": [
+                -2.0,
+                2.0,
+                2.3
+              ],
+              "to": [
+                2.27,
+                2.27,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "east": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "south": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "west": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "up": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                },
+                "down": {
+                  "texture": "#collar",
+                  "uv": [
+                    2.0,
+                    2.0,
+                    7.0,
+                    3.0
+                  ]
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-3-keeper",
+              "from": [
+                -0.96,
+                2.27,
+                2.34
+              ],
+              "to": [
+                0.96,
+                2.42,
+                3.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#plate"
+                },
+                "east": {
+                  "texture": "#plate"
+                },
+                "south": {
+                  "texture": "#plate"
+                },
+                "west": {
+                  "texture": "#plate"
+                },
+                "up": {
+                  "texture": "#plate"
+                },
+                "down": {
+                  "texture": "#plate"
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-3-head--0.6",
+              "from": [
+                -0.74,
+                2.42,
+                2.49
+              ],
+              "to": [
+                -0.46,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            },
+            {
+              "name": "south-tube-edge-3-head-0.6",
+              "from": [
+                0.46,
+                2.42,
+                2.49
+              ],
+              "to": [
+                0.74,
+                2.56,
+                2.81
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#journal"
+                },
+                "east": {
+                  "texture": "#journal"
+                },
+                "south": {
+                  "texture": "#journal"
+                },
+                "west": {
+                  "texture": "#journal"
+                },
+                "up": {
+                  "texture": "#journal"
+                },
+                "down": {
+                  "texture": "#journal"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

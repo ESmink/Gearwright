@@ -12,6 +12,7 @@ if ($null -eq $gamePath) {
     throw "Vintage Story was not found. Pass -VintageStoryPath or set VINTAGE_STORY."
 }
 
+Assert-GearwrightGameVersion $gamePath
 $dotnetMajor = Get-DotNetMajorVersion
 if ($null -eq $dotnetMajor -or $dotnetMajor -lt 10) {
     throw "The .NET 10 SDK is required."

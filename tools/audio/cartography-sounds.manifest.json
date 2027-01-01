@@ -1,295 +1,363 @@
 {
   "schemaVersion": 1,
-  "builderSha256": "ea2a653eeea3b90dc63f0cd5c8270e32fbb98a11b333a7066af20245212c65db",
-  "source": "Original Gearwright synthesis; no sampled recordings.",
+  "builderSha256": "dbe911ed5cafe4e25ed309498fd48de3efc0be8d542c4824030cd51ccd9804e2",
+  "source": "Gearwright composition using original Sound contacts and processed Vintage Story recordings.",
+  "materialSources": {
+    "train": {
+      "reference": "survival:sounds/effect/gearbox_turn.ogg",
+      "sha256": "a4b76bf14859ddaa2dd2f1d30cecba2a64cfa6decc4e5c6fb54a15efbdfb0316",
+      "seconds": 5.5
+    },
+    "shell": {
+      "reference": "survival:sounds/block/heavymetal-hit.ogg",
+      "sha256": "80b5c9ae213b86770eef5123f9753e4bff7703bc33fbdad551983a32e1b5099d",
+      "seconds": 2.468
+    },
+    "flank": {
+      "reference": "survival:sounds/effect/gears.ogg",
+      "sha256": "08f3d452c8c90353603acea00bcfed370669bdf2eb540dc4c0cd49683ffa9f84",
+      "seconds": 3.8757
+    },
+    "switch": {
+      "reference": "survival:sounds/effect/woodswitch.ogg",
+      "sha256": "614d93182f5af8b1d8f1ebf63caad2e025fa77673eb2bff0fd03557627cd1ff7",
+      "seconds": 0.3165
+    },
+    "block": {
+      "reference": "survival:sounds/block/wood-tool.ogg",
+      "sha256": "96c3a422d9e99a3b3ba12389c8a2ceb0fe83528150645122cb22ba0217307b90",
+      "seconds": 0.4359
+    },
+    "frame": {
+      "reference": "survival:sounds/block/planks.ogg",
+      "sha256": "b4ff04001c7fbb9d5fa1ac8ae3b66740a4b9a4214bd24df26d05bd49179426ea",
+      "seconds": 0.2772
+    },
+    "hide": {
+      "reference": "survival:sounds/block/leather.ogg",
+      "sha256": "a27beb7959dde17e8d88491c3b882221da7514ea9295d12423978db0b4286cf7",
+      "seconds": 0.4153
+    },
+    "press": {
+      "reference": "survival:sounds/held/bookclose1.ogg",
+      "sha256": "962b167525ca682b171f856e0f9d9f55d7997f0aa74653e8a6da0ef12405bb99",
+      "seconds": 0.5657
+    },
+    "catches": {
+      "reference": "gearwright:sources/workshop-catches.wav",
+      "sha256": "61934f8895f8bf4ffc29b182c81180c1ba5dbb606880af8fc38811d783404b18",
+      "seconds": 2.56
+    },
+    "paper": {
+      "reference": "survival:sounds/held/bookturn1.ogg",
+      "sha256": "ecaee973c690478ec3fcb00747dc017361619e13243ae637a3fa4678ee17ecbb",
+      "seconds": 0.3196
+    }
+  },
   "playback": "Finite contacts driven by authoritative rig displacement and boundary crossings; no loop.",
   "files": {
     "cartography-arm.ogg": {
       "kind": "informational",
-      "sha256": "9e0b43a876b3472e932be56c741ab09ec1b6f38626494b706fdecb3aa8b56a4f",
+      "sha256": "cb4bd915433e8329c4c94de386fc5f64a4eea90d1b768187f5a6bd68b1cbab78",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.12
       },
-      "decodedPeak": 0.154182,
-      "decodedRms": 0.029243,
+      "decodedPeak": 0.139074,
+      "decodedRms": 0.025809,
       "character": {
-        "energyAbove1800Hz": 0.007049,
-        "midbandFlatness": 0.076347,
-        "envelopeVariation": 0.619932,
-        "energyAbove6000Hz": 7e-06,
-        "peak50msRms": 0.044084
+        "toneShare": 0.069042,
+        "energyAbove1800Hz": 0.112711,
+        "midbandFlatness": 0.521505,
+        "envelopeVariation": 0.428643,
+        "energyAbove6000Hz": 8.7e-05,
+        "peak50msRms": 0.03712
       }
     },
     "cartography-arm-2.ogg": {
       "kind": "informational",
-      "sha256": "db94ead83ce860847e9eb98a95cdc556a42464f195d716e513514483df2f43ac",
+      "sha256": "1fcafca083438f35ecc04045a81974e461b65bc12ed9066a1d376d2b14a3b0b7",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.12
       },
-      "decodedPeak": 0.122057,
-      "decodedRms": 0.02704,
+      "decodedPeak": 0.158102,
+      "decodedRms": 0.02583,
       "character": {
-        "energyAbove1800Hz": 0.004196,
-        "midbandFlatness": 0.114352,
-        "envelopeVariation": 0.470808,
-        "energyAbove6000Hz": 6e-06,
-        "peak50msRms": 0.039387
+        "toneShare": 0.06373,
+        "energyAbove1800Hz": 0.053756,
+        "midbandFlatness": 0.466995,
+        "envelopeVariation": 0.532236,
+        "energyAbove6000Hz": 1e-05,
+        "peak50msRms": 0.038264
       }
     },
     "cartography-arm-3.ogg": {
       "kind": "informational",
-      "sha256": "9eb58de50933a4b0930a659be0bceb531bcdff6b08ac941f812bc8b5f4714eb5",
+      "sha256": "b735b238a8eb61fcd7ebbfef23cf6fa1dab52b8ee0648716e5415a893fa710ba",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.12
       },
-      "decodedPeak": 0.14381,
-      "decodedRms": 0.026811,
+      "decodedPeak": 0.160376,
+      "decodedRms": 0.026097,
       "character": {
-        "energyAbove1800Hz": 0.005185,
-        "midbandFlatness": 0.107208,
-        "envelopeVariation": 0.485106,
-        "energyAbove6000Hz": 8e-06,
-        "peak50msRms": 0.039218
+        "toneShare": 0.054264,
+        "energyAbove1800Hz": 0.115202,
+        "midbandFlatness": 0.577193,
+        "envelopeVariation": 0.563773,
+        "energyAbove6000Hz": 2.3e-05,
+        "peak50msRms": 0.038936
       }
     },
     "cartography-arm-4.ogg": {
       "kind": "informational",
-      "sha256": "705ac4debf2ffec8c4f95fc5b52d94040178a82068f6709288ff4b08ecec6bab",
+      "sha256": "43c94f87044961fb90441e14d13c0a190b1b2e67adc1d2b65df6859813ea585e",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.12
       },
-      "decodedPeak": 0.118311,
-      "decodedRms": 0.027262,
+      "decodedPeak": 0.143153,
+      "decodedRms": 0.025823,
       "character": {
-        "energyAbove1800Hz": 0.00218,
-        "midbandFlatness": 0.056426,
-        "envelopeVariation": 0.53419,
-        "energyAbove6000Hz": 7e-06,
-        "peak50msRms": 0.040382
+        "toneShare": 0.076425,
+        "energyAbove1800Hz": 0.085948,
+        "midbandFlatness": 0.335255,
+        "envelopeVariation": 0.54254,
+        "energyAbove6000Hz": 5.8e-05,
+        "peak50msRms": 0.038345
       }
     },
     "cartography-cam.ogg": {
       "kind": "informational",
-      "sha256": "5dd225f5e71397ed32808fe530245b82a06b3d750f8a1e04fea050cff3b038fc",
+      "sha256": "a439725af05f7dd1a09786ec98a476fcb4b99a1d75af4b24d264ccf4ae1fe2f8",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.1
       },
-      "decodedPeak": 0.162248,
-      "decodedRms": 0.032451,
+      "decodedPeak": 0.11463,
+      "decodedRms": 0.022926,
       "character": {
-        "energyAbove1800Hz": 0.001165,
-        "midbandFlatness": 0.098946,
-        "envelopeVariation": 0.514019,
-        "energyAbove6000Hz": 2e-06,
-        "peak50msRms": 0.043697
+        "toneShare": 0.06128,
+        "energyAbove1800Hz": 0.01395,
+        "midbandFlatness": 0.270407,
+        "envelopeVariation": 0.644297,
+        "energyAbove6000Hz": 9e-06,
+        "peak50msRms": 0.031689
       }
     },
     "cartography-cam-2.ogg": {
       "kind": "informational",
-      "sha256": "27791b183770306ff4e30668c9e11d62cc26e38c2f9a045a6c81d0dc9da3f94b",
+      "sha256": "650fc38f7ce0051e9c86de1a71076c16cb833bdceb45f9c8f47ed1caffa8ae27",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.1
       },
-      "decodedPeak": 0.15853,
-      "decodedRms": 0.032906,
+      "decodedPeak": 0.140548,
+      "decodedRms": 0.023212,
       "character": {
-        "energyAbove1800Hz": 0.00073,
-        "midbandFlatness": 0.104623,
-        "envelopeVariation": 0.629688,
-        "energyAbove6000Hz": 4e-06,
-        "peak50msRms": 0.045379
+        "toneShare": 0.057822,
+        "energyAbove1800Hz": 0.01063,
+        "midbandFlatness": 0.276949,
+        "envelopeVariation": 0.706129,
+        "energyAbove6000Hz": 1e-05,
+        "peak50msRms": 0.032351
       }
     },
     "cartography-cam-3.ogg": {
       "kind": "informational",
-      "sha256": "1bdc1d9ce25395f89986ce23e071443d655c53da3d2edb8f2981ec9ef0f91bd5",
+      "sha256": "72d915ec539e3f7b076bd416dbdbdeff169ef8f29268f4ec5af7e2caece8164f",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.1
       },
-      "decodedPeak": 0.148864,
-      "decodedRms": 0.029228,
+      "decodedPeak": 0.085572,
+      "decodedRms": 0.022933,
       "character": {
-        "energyAbove1800Hz": 0.00188,
-        "midbandFlatness": 0.119729,
-        "envelopeVariation": 0.475746,
-        "energyAbove6000Hz": 3e-06,
-        "peak50msRms": 0.03895
+        "toneShare": 0.046896,
+        "energyAbove1800Hz": 0.018938,
+        "midbandFlatness": 0.352577,
+        "envelopeVariation": 0.399912,
+        "energyAbove6000Hz": 1.1e-05,
+        "peak50msRms": 0.029809
       }
     },
     "cartography-cam-4.ogg": {
       "kind": "informational",
-      "sha256": "a75dfd2197b5a3adc233cee428ad60f116e18037fd370ecabe4c6cf9aa289267",
+      "sha256": "0d9fce54b1694e0b923fcbbe93799e8d243b0752ac341f94067fb6570ad28796",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.1
       },
-      "decodedPeak": 0.169199,
-      "decodedRms": 0.030311,
+      "decodedPeak": 0.121161,
+      "decodedRms": 0.022999,
       "character": {
-        "energyAbove1800Hz": 0.001373,
-        "midbandFlatness": 0.105584,
-        "envelopeVariation": 0.44393,
-        "energyAbove6000Hz": 2e-06,
-        "peak50msRms": 0.040003
+        "toneShare": 0.028642,
+        "energyAbove1800Hz": 0.052354,
+        "midbandFlatness": 0.405473,
+        "envelopeVariation": 0.629028,
+        "energyAbove6000Hz": 1e-05,
+        "peak50msRms": 0.031713
       }
     },
     "cartography-clutch.ogg": {
       "kind": "informational",
-      "sha256": "6282af7c43f5415198bbf4922f0296d398b81473ab0520652834a7b8ce882b42",
+      "sha256": "81876f728ec79613fedfe7a3339e32beae989b76d9a020f8ca2ce89b63841e56",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.09
       },
-      "decodedPeak": 0.141437,
-      "decodedRms": 0.037572,
+      "decodedPeak": 0.15832,
+      "decodedRms": 0.019042,
       "character": {
-        "energyAbove1800Hz": 0.000555,
-        "midbandFlatness": 0.1076,
+        "toneShare": 0.03788,
+        "energyAbove1800Hz": 0.089108,
+        "midbandFlatness": 0.502545,
         "envelopeVariation": 0.0,
-        "energyAbove6000Hz": 2e-06,
-        "peak50msRms": 0.050019
+        "energyAbove6000Hz": 0.000167,
+        "peak50msRms": 0.025424
       }
     },
     "cartography-clutch-2.ogg": {
       "kind": "informational",
-      "sha256": "003d259ede8e359a0de2129bde3d37d70c3ff935c945f8b422672cb6b3b95b2f",
+      "sha256": "d6c444d4372e0e58d8e00d4954da8b6356a092431bde45b48c7b66b0a09f7981",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.09
       },
-      "decodedPeak": 0.118968,
-      "decodedRms": 0.033527,
+      "decodedPeak": 0.103088,
+      "decodedRms": 0.019151,
       "character": {
-        "energyAbove1800Hz": 0.002368,
-        "midbandFlatness": 0.083141,
+        "toneShare": 0.032528,
+        "energyAbove1800Hz": 0.061047,
+        "midbandFlatness": 0.408143,
         "envelopeVariation": 0.0,
-        "energyAbove6000Hz": 3e-06,
-        "peak50msRms": 0.044347
+        "energyAbove6000Hz": 7.2e-05,
+        "peak50msRms": 0.025042
       }
     },
     "cartography-clutch-3.ogg": {
       "kind": "informational",
-      "sha256": "d51228fd32cce48a2a8ee48b2e0a03fd25463806c320f49487f16aff28cbecdb",
+      "sha256": "fe7d71f2e2022a21115b1f79f1b307baa38b899e80f6b45dd074c4cdb354742f",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.09
       },
-      "decodedPeak": 0.170905,
-      "decodedRms": 0.039597,
+      "decodedPeak": 0.138033,
+      "decodedRms": 0.019019,
       "character": {
-        "energyAbove1800Hz": 0.000616,
-        "midbandFlatness": 0.081016,
+        "toneShare": 0.062471,
+        "energyAbove1800Hz": 0.128037,
+        "midbandFlatness": 0.434721,
         "envelopeVariation": 0.0,
-        "energyAbove6000Hz": 1e-06,
-        "peak50msRms": 0.052305
+        "energyAbove6000Hz": 0.000108,
+        "peak50msRms": 0.025252
       }
     },
     "cartography-clutch-4.ogg": {
       "kind": "informational",
-      "sha256": "ee1940658711de9575858fbab0dead99b6ccaa1bff346f94cb774a92164f2b8f",
+      "sha256": "474b9569bb76fce3e57260eb061984d2101c4d75e69933795cfc095321dd50c8",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.09
       },
-      "decodedPeak": 0.135245,
-      "decodedRms": 0.033504,
+      "decodedPeak": 0.076639,
+      "decodedRms": 0.019132,
       "character": {
-        "energyAbove1800Hz": 0.001208,
-        "midbandFlatness": 0.092019,
+        "toneShare": 0.026519,
+        "energyAbove1800Hz": 0.038515,
+        "midbandFlatness": 0.318163,
         "envelopeVariation": 0.0,
-        "energyAbove6000Hz": 1e-06,
-        "peak50msRms": 0.044388
+        "energyAbove6000Hz": 1.6e-05,
+        "peak50msRms": 0.025542
       }
     },
     "cartography-stamp.ogg": {
       "kind": "informational",
-      "sha256": "51e0b227ab899547653dbcc6e0e82d1c69c76afa6731e8e8949c588075c75fd2",
+      "sha256": "256ae7125f04a4931205369d5a7ad2c9ee2da43892708947e9547259f831009c",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.2
       },
-      "decodedPeak": 0.461467,
-      "decodedRms": 0.071702,
+      "decodedPeak": 0.258233,
+      "decodedRms": 0.048076,
       "character": {
-        "energyAbove1800Hz": 0.000859,
-        "midbandFlatness": 0.226242,
-        "envelopeVariation": 1.021519,
-        "energyAbove6000Hz": 1e-06,
-        "peak50msRms": 0.135408
+        "toneShare": 0.127914,
+        "energyAbove1800Hz": 0.000756,
+        "midbandFlatness": 0.055676,
+        "envelopeVariation": 0.941292,
+        "energyAbove6000Hz": 0.0,
+        "peak50msRms": 0.082874
       }
     },
     "cartography-stamp-2.ogg": {
       "kind": "informational",
-      "sha256": "eac4c653d5ed8ad4b7a413672d286efe77ae1ed5bed5f02f8cd2a8a73b3e3515",
+      "sha256": "27e40b18379b6f615c149be56177da07adf424924d30745a9644b8e85dbc8e84",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.2
       },
-      "decodedPeak": 0.421016,
-      "decodedRms": 0.060336,
+      "decodedPeak": 0.259549,
+      "decodedRms": 0.048092,
       "character": {
-        "energyAbove1800Hz": 0.000773,
-        "midbandFlatness": 0.120895,
-        "envelopeVariation": 1.012264,
-        "energyAbove6000Hz": 1e-06,
-        "peak50msRms": 0.113812
+        "toneShare": 0.061005,
+        "energyAbove1800Hz": 0.000872,
+        "midbandFlatness": 0.047086,
+        "envelopeVariation": 0.915466,
+        "energyAbove6000Hz": 0.0,
+        "peak50msRms": 0.068985
       }
     },
     "cartography-stamp-3.ogg": {
       "kind": "informational",
-      "sha256": "78207f5b116a0c9b2192f0ee54fa1ccaf7490d5b3a2fc9473acd6c6f15626663",
+      "sha256": "b9e8f6891065d6a24d8b75888f42497f460cccde6929ef17d50379097905fa44",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.2
       },
-      "decodedPeak": 0.47945,
-      "decodedRms": 0.06727,
+      "decodedPeak": 0.309278,
+      "decodedRms": 0.047858,
       "character": {
-        "energyAbove1800Hz": 0.00074,
-        "midbandFlatness": 0.182676,
-        "envelopeVariation": 1.013387,
+        "toneShare": 0.083726,
+        "energyAbove1800Hz": 0.00089,
+        "midbandFlatness": 0.045422,
+        "envelopeVariation": 1.019984,
         "energyAbove6000Hz": 0.0,
-        "peak50msRms": 0.126461
+        "peak50msRms": 0.085617
       }
     },
     "cartography-stamp-4.ogg": {
       "kind": "informational",
-      "sha256": "be8aa1a77d2e6c991f33d2a16aaeeca6d215d16b06d5dbf58fdc4abeaad64eed",
+      "sha256": "d9b1185c9b04b83b91cc8a7fee51a97bdd34c585936e217b9f1e67850d589b69",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.2
       },
-      "decodedPeak": 0.409163,
-      "decodedRms": 0.060919,
+      "decodedPeak": 0.305064,
+      "decodedRms": 0.047396,
       "character": {
-        "energyAbove1800Hz": 0.00132,
-        "midbandFlatness": 0.132724,
-        "envelopeVariation": 1.072858,
+        "toneShare": 0.057499,
+        "energyAbove1800Hz": 0.00144,
+        "midbandFlatness": 0.085425,
+        "envelopeVariation": 1.010983,
         "energyAbove6000Hz": 0.0,
-        "peak50msRms": 0.116795
+        "peak50msRms": 0.086691
       }
     }
   }

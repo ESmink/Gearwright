@@ -1,0 +1,60 @@
+{
+  "code": "largeflywheel",
+  "class": "GearwrightLargeFlywheel",
+  "entityClass": "Generic",
+  "entityBehaviors": [{ "name": "GearwrightMPLargeFlywheel" }],
+  "variantgroups": [
+    { "code": "mount", "states": ["floor","hanging"] },
+    { "code": "rotation", "states": ["ns","we"] }
+  ],
+  "behaviors": [{
+    "name": "Multiblock",
+    "propertiesByType": {
+      "*-ns": { "sizex": 5, "sizey": 5, "sizez": 1, "cposition": { "x": 2, "y": 2, "z": 0 } },
+      "*-we": { "sizex": 1, "sizey": 5, "sizez": 5, "cposition": { "x": 0, "y": 2, "z": 2 } }
+    }
+  }],
+  "shapeByType": {
+    "*-floor-ns": { "base": "gearwright:block/large-flywheel-floor" },
+    "*-floor-we": { "base": "gearwright:block/large-flywheel-floor", "rotateY": 90 },
+    "*-hanging-ns": { "base": "gearwright:block/large-flywheel-hanging" },
+    "*-hanging-we": { "base": "gearwright:block/large-flywheel-hanging", "rotateY": 90 }
+  },
+  "shapeInventory": { "base": "gearwright:block/large-flywheel-floor" },
+  "textures": {
+    "oak": { "base": "gearwright:block/oiled-timber" },
+    "boards": { "base": "gearwright:block/planed-timber" },
+    "iron": { "base": "gearwright:block/forged-iron" },
+    "brass": { "base": "gearwright:block/brushed-brass" },
+    "copper": { "base": "gearwright:block/worked-copper" },
+    "stone": { "base": "game:block/stone/polishedrock/basalt" },
+    "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
+    "steel": { "base": "game:block/metal/sheet/steel1" },
+    "white": { "base": "game:block/clay/flintporcelain/fired" }
+  },
+  "attributes": {
+    "mechanicalPower": { "renderer": "generic" },
+    "handbook": {
+      "include": true, "groupBy": ["largeflywheel-*-*"],
+      "extraSections": [
+        { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-text-large-flywheel" },
+        { "title": "gearwright:handbook-title-operating-sounds", "text": "gearwright:handbook-audio-large-flywheel" }
+      ]
+    }
+  },
+  "creativeinventory": { "general": ["*-floor-ns"], "gearwright": ["*-floor-ns"] },
+  "blockmaterial": "Metal", "materialDensity": 2400, "resistance": 7,
+  "lightAbsorption": 0, "sidesolid": { "all": false }, "sideopaque": { "all": false },
+  "rainPermeable": true, "maxStackSize": 1,
+  "drops": [{ "type": "block", "code": "gearwright:largeflywheel-floor-ns" }],
+  "sounds": { "hit": "game:block/planks", "break": "game:block/planks", "place": "game:block/planks" },
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "guiTransform": {
+    "origin": { "x": 0.5, "y": 0.38, "z": 0.5 },
+    "translation": { "x": -0.5, "y": -1, "z": 0 },
+    "rotation": { "x": -10, "y": -23, "z": 0 },
+    "scale": 0.295
+  },
+  "tpHandTransform": { "translation": { "x": -0.8, "y": -0.7, "z": -0.5 }, "scale": 0.19 },
+  "groundTransform": { "translation": { "y": 0.15 }, "scale": 0.28 }
+}

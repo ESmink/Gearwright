@@ -8,13 +8,13 @@
   },
   "textures": {
     "brick": {
-      "base": "game:block/clay/brick/fire3"
+      "base": "gearwright:block/kiln-brick"
     },
     "oak": {
       "base": "game:block/wood/debarked/oak"
     },
     "iron": {
-      "base": "game:block/metal/sheet-plain/iron2"
+      "base": "gearwright:block/forged-iron"
     },
     "copper": {
       "base": "game:block/metal/sheet/copper1"

@@ -1,0 +1,10 @@
+{
+  "kind": "texture",
+  "output": "assets/gearwright/textures/block/creative-enamel.png",
+  "width": 32,
+  "height": 32,
+  "layers": [
+    {"source": "survival:textures/block/metal/sheet/silver1.png", "destination": [0,0,32,32], "mode": "stretch", "tint": "#FFFF39BA"},
+    {"source": "survival:textures/block/metal/plate/copper.png", "destination": [0,0,32,32], "mode": "stretch", "tint": "#FFFF21CA", "opacity": 0.2, "flipX": true}
+  ]
+}

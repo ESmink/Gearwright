@@ -231,6 +231,31 @@ public sealed class BlockEntityReciprocatingPump : BlockEntity, IHydraulicNetwor
     // piston back towards equilibrium. The shaft owns the bearing friction.
     public float SampleReciprocatingLoad(double angle, double travel, double seconds) => 0;
 
+    internal bool OutletFlowing { get; private set; }
+
+    // Both the roller's breakaway check and the moving piston must see
+    // the same load. A connected pipe alone is no proof that water moved.
+    private float ShaftTorque(double pressure, double angle) =>
+        UsesNetworkSolver && OutletFlowing && ContentPhase == PipeContentPhase.Liquid && pressure > 0
+            ? ReciprocatingPumpMath.DeliveryTorque(pressure, angle)
+            : ReciprocatingPumpMath.PressureTorque(pressure, angle);
+
+    internal float SampleStartTorque(double angle, double travel)
+    {
+        if (!UsesNetworkSolver || ContentPhase!=PipeContentPhase.Liquid || !HasContent ||
+            !ValidPipe(outputPipe, OutputFace)) return SampleReciprocatingTorque(angle,travel,.2);
+        // Look far enough ahead to find water again after a pressure recoil.
+        // At breakaway the piston works against the actual delivery pressure.
+        // Charging the full lookahead stroke to one pipe in a single step
+        // would treat a flowing riser as a sealed cap.
+        double end = angle+travel;
+        double volume = ReciprocatingPumpMath.ChamberVolumeLitres(end);
+        if (volume >= ReciprocatingPumpMath.ChamberVolumeLitres(angle))
+            return SampleReciprocatingTorque(angle,travel,.2);
+        double pressure = Math.Min(PressureAt(volume),Math.Max(0,TransferPressure(outputPipe,outputPressure)));
+        return ShaftTorque(pressure, end);
+    }
+
     public float SampleReciprocatingTorque(double angle, double travel, double seconds)
     {
         if (!canWrite) return 0;
@@ -244,7 +269,7 @@ public sealed class BlockEntityReciprocatingPump : BlockEntity, IHydraulicNetwor
             stroke == ReciprocatingPumpStroke.Stationary && CurrentStroke == ReciprocatingPumpStroke.Suction ? sourceSuction : 0;
         // The implicit valve exchange is committed by StepDrivenPump with the
         // chosen angle. Its receiver pressure includes every transferred litre.
-        return ReciprocatingPumpMath.PressureTorque(
+        return ShaftTorque(
             ReciprocatingPumpMath.ChamberPressureKPa(amountLitres - released, temperatureC, ContentPhase, volume, suction), endAngle);
     }
 
@@ -259,7 +284,7 @@ public sealed class BlockEntityReciprocatingPump : BlockEntity, IHydraulicNetwor
 
     public void StepReciprocatingDrive(double seconds) => StepDrivenPump(seconds);
 
-    internal void ClearTransferPorts() { inputPipe = null; outputPipe = null; SetSourceSuction(0); }
+    internal void ClearTransferPorts() { inputPipe = null; outputPipe = null; OutletFlowing = false; SetSourceSuction(0); }
 
     internal void SetSourceSuction(double suction)
     {
@@ -267,10 +292,10 @@ public sealed class BlockEntityReciprocatingPump : BlockEntity, IHydraulicNetwor
         chamberPressureKPa = PressureAt(chamberVolumeLitres);
     }
 
-    internal void SetTransferPort(BlockFacing face, BlockEntityFluidPipe pipe, double pressure)
+    internal void SetTransferPort(BlockFacing face, BlockEntityFluidPipe pipe, double pressure, bool draining = false)
     {
         if (face == InputFace) { inputPipe = pipe; inputPressure = pressure; }
-        if (face == OutputFace) { outputPipe = pipe; outputPressure = pressure; }
+        if (face == OutputFace) { outputPipe = pipe; outputPressure = pressure; OutletFlowing = draining; }
     }
 
     private bool ValidPipe(BlockEntityFluidPipe? pipe, BlockFacing face) => canWrite && pipe != null &&

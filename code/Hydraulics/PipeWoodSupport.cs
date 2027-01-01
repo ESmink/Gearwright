@@ -45,12 +45,14 @@ internal static class PipeWoodSupport
         {
             if (pipe.HasSupportEndpoint(face))
             {
-                float inner = pipe.GetAddon(face) is HydraulicFaceAddon.PipeNozzle or HydraulicFaceAddon.Sprinkler ? 4.5f : 5.5f;
+                bool wide = pipe.GetAddon(face) is HydraulicFaceAddon.PipeNozzle or HydraulicFaceAddon.Sprinkler;
+                float inner = wide ? 4.5f : 5.5f;
+                float front = wide ? .875f : 0f, back = wide ? 1.5f : 1f;
                 float outer = inner - 1;
-                AddFaceBox(boxes, face, outer, outer, 0, 16 - outer, inner, 1);
-                AddFaceBox(boxes, face, outer, 16 - inner, 0, 16 - outer, 16 - outer, 1);
-                AddFaceBox(boxes, face, outer, inner, 0, inner, 16 - inner, 1);
-                AddFaceBox(boxes, face, 16 - inner, inner, 0, 16 - outer, 16 - inner, 1);
+                AddFaceBox(boxes, face, outer, outer, front, 16 - outer, inner, back);
+                AddFaceBox(boxes, face, outer, 16 - inner, front, 16 - outer, 16 - outer, back);
+                AddFaceBox(boxes, face, outer, inner, front, inner, 16 - inner, back);
+                AddFaceBox(boxes, face, 16 - inner, inner, front, 16 - outer, 16 - inner, back);
             }
         }
         if (!pipe.HasSupportPlatform(accessor)) return;

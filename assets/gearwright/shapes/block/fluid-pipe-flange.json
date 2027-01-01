@@ -2,7 +2,8 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "copper": "game:block/metal/sheet/copper1"
+    "copper": "gearwright:block/worked-copper",
+    "journal": "game:block/metal/sheet/tinbronze1"
   },
   "elements": [
     {
@@ -54,22 +55,22 @@
       "group": "flange",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#journal"
         }
       }
     },
@@ -88,22 +89,22 @@
       "group": "flange",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#journal"
         }
       }
     },
@@ -122,22 +123,22 @@
       "group": "flange",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#journal"
         }
       }
     },
@@ -156,22 +157,22 @@
       "group": "flange",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#journal"
         }
       }
     },
@@ -190,22 +191,22 @@
       "group": "flange",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#journal"
         }
       }
     },
@@ -224,22 +225,22 @@
       "group": "flange",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#journal"
         }
       }
     },
@@ -258,22 +259,22 @@
       "group": "flange",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#journal"
         }
       }
     },
@@ -292,22 +293,22 @@
       "group": "flange",
       "faces": {
         "north": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#copper"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#copper"
+          "texture": "#journal"
         }
       }
     }

@@ -1,4 +1,4 @@
-"""Reproducible machine sounds: original mechanisms and installed-game irrigation textures."""
+"""Reproducible machine sounds: original layers and inspected Vintage Story recordings."""
 
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ import tempfile
 
 import numpy as np
 
+from workshop_foley import Bank, Performance, band, level
+
 
 ROOT = Path(__file__).resolve().parents[2]
 RATE = 24000
@@ -22,13 +24,26 @@ ACCEPTED_EVENTS = ('sender-work', 'receiver-work', 'router-turn', 'pressure-crea
                    'router-prepare', 'outlet-arrival')
 ACCEPTED_VARIED = ('sender-work', 'receiver-work', 'router-turn', 'router-prepare')
 CONTACTS = ('pump-valve', 'ratchet-pawl', 'ratchet-engage')
-LOOPS = ACCEPTED_LOOPS + ('flywheel', 'pump-mechanism', 'transmission-bearing')
-EVENTS = ACCEPTED_EVENTS + CONTACTS
-WORK_SECONDS = {'sender-work': 1.6, 'receiver-work': 1.6, 'router-turn': 1., 'router-prepare': .4,
+WORKSHOP = {'wash-stroke': .28, 'vat-stir': .42, 'comparator-drive': .19, 'comparator-brake': .35,
+            'bloom-door': .37, 'bloom-rake': .36, 'cast-gate': .25, 'cast-drop': .32,
+            'cast-pour': .83, 'burner-light': .78, 'rift-open': .85, 'rift-breach': 1.65}
+LOOPS = ACCEPTED_LOOPS + ('flywheel', 'pump-mechanism', 'transmission-bearing', 'hearth', 'steam-drive')
+STROKES = {'flywheel-hub': .21, 'bellows-link': .25, 'piston-return': .31}
+BASE_EVENTS = ACCEPTED_EVENTS + CONTACTS + tuple(WORKSHOP)
+EVENTS = BASE_EVENTS + tuple(STROKES)
+WORK_SECONDS = {**WORKSHOP, **STROKES, 'sender-work': 1.6, 'receiver-work': 1.6, 'router-turn': 1., 'router-prepare': .4,
                 'outlet-arrival': .9, 'pump-valve': .14, 'ratchet-pawl': .10, 'ratchet-engage': .40}
-VARIED_WORK = ACCEPTED_VARIED + CONTACTS
+VARIED_WORK = ACCEPTED_VARIED + CONTACTS + tuple(WORKSHOP) + tuple(STROKES)
 WORK_VARIATIONS = 4
-EVENT_ASSETS = EVENTS + tuple(f'{name}-{variant}' for name in VARIED_WORK for variant in range(2, WORK_VARIATIONS + 1))
+
+
+def recordings(family):
+    return tuple(family) + tuple(f'{base}-{i}' for base in family if base in VARIED_WORK
+                                 for i in range(2, WORK_VARIATIONS + 1))
+
+
+# Append new families after the existing variations to preserve recording seeds.
+EVENT_ASSETS = recordings(BASE_EVENTS) + recordings(STROKES)
 ACCEPTED_SEED_ORDER = ACCEPTED_LOOPS + ACCEPTED_EVENTS + tuple(
     f'{name}-{variant}' for name in ACCEPTED_VARIED for variant in range(2, WORK_VARIATIONS + 1))
 
@@ -57,7 +72,8 @@ def digest(path: Path) -> str:
 
 def builder_digest() -> str:
     # Source checkouts may use CRLF or LF; both represent the same generator.
-    sources = (Path(__file__), Path(__file__).with_name('water_sound_sources.py'))
+    sources = (Path(__file__), Path(__file__).with_name('water_sound_sources.py'),
+               Path(__file__).with_name('workshop_foley.py'))
     return hashlib.sha256('\n'.join(path.read_text(encoding='utf-8') for path in sources).encode('utf-8')).hexdigest()
 
 
@@ -100,128 +116,67 @@ def add(values: np.ndarray, event: np.ndarray, offset: int, *, wrap: bool = Fals
             values[start:end] += event[start - offset:end - offset]
 
 
-def contact(material: str, rng: np.random.Generator, strength: float = 1, seconds: float = .085) -> np.ndarray:
-    """Finite contact force, material modes, surface grain and a small rebound.
-
-    Higher modes decay first; the body outlasts the contact. This avoids both
-    identical electronic pips and a broad noise burst masking the material.
-    """
-    t = np.arange(round(seconds * RATE)) / RATE
-    modes = {
-        'iron': ((173, .032, .38), (286, .029, .56), (647, .021, .40), (1137, .016, .27),
-                 (1883, .010, .19), (2761, .007, .12), (3917, .004, .06)),
-        'brass': ((241, .025, .26), (417, .033, .52), (923, .024, .41), (1561, .018, .29),
-                  (2473, .011, .20), (3529, .006, .11), (4733, .004, .05)),
-        'wood': ((97, .034, .48), (143, .029, .72), (317, .019, .42), (563, .013, .29),
-                 (1021, .008, .16), (1763, .004, .08)),
-        'leather': ((61, .025, .66), (109, .021, .49), (197, .013, .26), (367, .008, .12),
-                    (811, .004, .06)),
-    }[material]
-    result = np.zeros(len(t))
-    size = rng.uniform(.93, 1.07)
-    for frequency, decay, gain in modes:
-        result += gain * rng.uniform(.8, 1.2) * np.sin(2 * np.pi * frequency * size * rng.uniform(.985, 1.015) * t) \
-            * np.exp(-t / (decay * rng.uniform(.85, 1.15)))
-    # A rounded finite force excites the object instead of an ideal impulse.
-    force = np.hanning(max(5, round(RATE * rng.uniform(.0005, .0009))))
-    force /= force.sum()
-    result = np.convolve(result, force, mode='full')[:len(t)]
-    grain = noise(seconds, rng, 380 if material != 'leather' else 90,
-                  3200 if material in ('iron', 'brass') else 1500)
-    result += grain * np.exp(-t / .006) * (.17 if material == 'wood' else .09)
-    rebound = round(rng.uniform(.006, .012) * RATE)
-    result[rebound:] += result[:-rebound].copy() * rng.uniform(.06, .14)
-    return soften(result * strength, .0012, .012)
-
-
-def surface_motion(seconds: float, rng: np.random.Generator, material: str, gain: float) -> np.ndarray:
-    """Quiet, irregular loaded motion underneath separately timed contacts."""
-    values = np.zeros(round(seconds * RATE))
-    offset = rng.uniform(.005, .015)
-    while offset < seconds:
-        add(values, contact(material, rng, rng.uniform(.035, .09), .04), round(offset * RATE))
-        offset += rng.uniform(.012, .038)
-    envelope = np.sin(np.linspace(0, np.pi, len(values))) ** .7
-    return soften(values * envelope * gain, .012, .025)
-
-
-def frame_stop(values: np.ndarray, rng: np.random.Generator, time: float, gain: float) -> None:
+def frame_stop(values: np.ndarray, take: Performance, time: float, gain: float) -> None:
     """Loaded wood frame, fitting contact, then a softer settling rebound."""
-    add(values, contact('wood', rng, gain, .09), round(time * RATE))
-    add(values, contact('iron', rng, gain * .22, .055), round((time + .007) * RATE))
-    add(values, contact('wood', rng, gain * .18, .045), round((time + .033) * RATE))
+    add(values, take.contact('wood', gain, .09), round(time * RATE))
+    add(values, take.contact('iron', gain * .22, .055), round((time + .007) * RATE))
+    add(values, take.contact('wood', gain * .18, .045), round((time + .033) * RATE))
 
 
-def gear_contacts(values: np.ndarray, rng: np.random.Generator, start: float, end: float,
+def gear_contacts(values: np.ndarray, take: Performance, start: float, end: float,
                   teeth: int, gain: float, eased: bool = True) -> None:
     # Teeth are spaced in angular/tray displacement. Invert the model's smooth
     # stroke so contacts accelerate and decelerate with the actual mechanism.
+    rng = take.rng
     positions = (np.arange(teeth) + rng.uniform(.25, .7)) / teeth
     if eased:
         curve = np.linspace(0, 1, 2001)
         positions = np.interp(positions, curve * curve * (3 - 2 * curve), curve)
     for index, position in enumerate(positions):
         time = np.clip(start + (end - start) * position + rng.uniform(-.003, .003), start, end - .025)
-        pulse = contact('iron', rng, gain * rng.uniform(.65, 1))
-        pulse += contact('brass', rng, gain * rng.uniform(.25, .45))
+        pulse = take.contact('iron', gain * rng.uniform(.65, 1))
+        pulse += take.contact('brass', gain * rng.uniform(.25, .45))
         add(values, pulse, round(time * RATE))
         # Rolling tooth faces end in a distinct contact. They remain well
         # below the contact, leaving space between teeth and frame stops.
-        add(values, surface_motion(.038, rng, 'brass', gain * .5), round((time - .016) * RATE))
+        add(values, take.motion(.038, 'brass', gain * .5), round((time - .016) * RATE))
         # Backlash and a loose frame give occasional secondary contacts.
         if index % 3 == 1:
-            add(values, contact('wood', rng, gain * .20, .055), round((time + .017) * RATE))
+            add(values, take.contact('wood', gain * .20, .055), round((time + .017) * RATE))
 
 
-def flex(values: np.ndarray, rng: np.random.Generator, start: float, end: float, gain: float) -> None:
-    """Irregular loaded gate releases; grain and changing body modes, with gaps."""
-    offset = start + rng.uniform(.015, .03)
-    while offset + .05 < end:
-        duration = rng.uniform(.035, .055)
-        t = np.arange(round(duration * RATE)) / RATE
-        frequency = rng.uniform(150, 280)
-        phase = 2 * np.pi * (frequency * t + rng.uniform(-.28, .28) * frequency * t ** 2 / duration)
-        chirr = (np.sin(phase) + .38 * np.sin(phase * 2.37) + .17 * np.sin(phase * 4.13))
-        chirr *= np.exp(-t / rng.uniform(.009, .017)) * gain * rng.uniform(.5, 1)
-        chirr += noise(duration, rng, 380, 2200) * gain * .14 * np.exp(-t / .009)
-        add(values, soften(chirr, .004, .012), round(offset * RATE))
-        offset += rng.uniform(.065, .14)
+def flex(values, take, start, end, gain):
+    """Fitting under strain with uneven slips, pressure and relaxation gaps."""
+    rng = take.rng
+    offset = start + rng.uniform(.002, .012)
+    while offset + .045 < end:
+        duration = min(end - offset, rng.uniform(.065, .21))
+        bend = take.cut('strain', duration, gain * rng.uniform(.17, .32), (.49, .72), (.58, 1.29),
+                        (.008, .028))
+        bend += take.motion(duration, 'iron', gain * 4)
+        add(values, bend, round(offset * RATE))
+        offset += duration + rng.uniform(.018, .10)
 
 
-def air_breath(seconds: float, rng: np.random.Generator, gain: float = 1) -> np.ndarray:
-    # Broad, low pressure resonances move through the breath. No constant
-    # high-frequency hiss or narrow sustained whistle.
-    count = round(seconds * RATE)
-    phase = np.linspace(0, 1, count)
-    body = noise(seconds, rng, rng.uniform(55, 90), rng.uniform(300, 430))
-    throat = noise(seconds, rng, 150, rng.uniform(550, 750))
-    edge = noise(seconds, rng, 380, rng.uniform(1050, 1450))
-    sweep = np.sin(np.pi * phase) ** rng.uniform(.8, 1.6)
-    envelope = np.sin(np.pi * phase) ** rng.uniform(1.1, 2.2)
-    opening = np.sin(np.pi * phase ** .7) ** 2
-    texture = body * (1 - .42 * sweep) + throat * .32 * sweep + edge * .065 * opening
-    texture *= drift(count, rng, max(5, round(seconds * 13)), .62, 1.08)
-    return soften(texture * envelope * gain, .04, .07)
-
-
-def water_drop(seconds: float, rng: np.random.Generator, enclosed: bool) -> np.ndarray:
-    """A small impact, several collapsing cavities and a scattered wet tail."""
-    t = np.arange(round(seconds * RATE)) / RATE
-    frequency = rng.uniform(280, 1050) if enclosed else rng.uniform(700, 2600)
-    phase = 2 * np.pi * frequency * (t + rng.uniform(.08, .30) * t ** 2 / seconds)
-    result = np.sin(phase) * np.exp(-t / (seconds * .12)) * (.24 if enclosed else .12)
-    result += np.sin(phase * 1.73) * np.exp(-t / (seconds * .08)) * .07
-    result += noise(seconds, rng, 160 if enclosed else 500, 1800 if enclosed else 4300) \
-        * np.exp(-t / (seconds * .18)) * .24
-    return soften(result, .0015, .009)
-
-
-def liquid_grain(seconds: float, rng: np.random.Generator) -> np.ndarray:
-    """Diffuse wet motion in a filled pipe, without a pitched cavity chirp."""
-    t = np.arange(round(seconds * RATE)) / RATE
-    result = noise(seconds, rng, 360, rng.uniform(1800, 2700))
-    result *= np.exp(-t / (seconds * .28))
-    return soften(result * .22, .002, .008)
+def air_breath(seconds, take, gain=1):
+    """A low-pressure swell with a moving bellows throat and valve edge."""
+    rng = take.rng
+    t = np.linspace(0, 1, round(seconds * RATE))
+    body = noise(seconds, rng, 70, rng.uniform(270, 430))
+    body *= drift(len(t), rng, max(5, round(seconds * 10)), .65, 1.12)
+    texture = np.zeros_like(body)
+    at = 0
+    while at < len(t):
+        span = min(seconds, rng.uniform(.45, 1.15))
+        clip = take.cut('air', span, 1., (.54, .85), edges=(.085, .125))
+        n = min(len(clip), len(t) - at)
+        texture[at:at+n] += clip[:n]
+        at += round(len(clip) * .68)
+    breath = (.60 * body + .43 * texture) * np.sin(np.pi * t ** rng.uniform(.65, 1.25)) ** 1.5
+    if seconds < .6:
+        # A brief valve opening cuts through the low body of a parcel launch.
+        breath += take.cut('expel', seconds, .19, (.47, .63), (.09, .32), (.018, .075))
+    return soften(breath * gain, .025, .055)
 
 
 def finish(values: np.ndarray, target: float, ceiling: float) -> np.ndarray:
@@ -237,13 +192,14 @@ def finish(values: np.ndarray, target: float, ceiling: float) -> np.ndarray:
     return values
 
 
-def dry_ratchet_contact(seconds: float, rng: np.random.Generator, heavy: bool = False) -> np.ndarray:
-    """Short, heavily damped seating contact; no oscillator or ringing tail."""
+def dry_ratchet_contact(seconds, take, heavy=False):
+    """Brief dry pawl edge, followed by pressure against the backing plate."""
     t = np.arange(round(seconds * RATE)) / RATE
-    body = noise(seconds, rng, 160 if heavy else 500, 1050 if heavy else 2300)
-    body *= np.exp(-t / (.019 if heavy else .0045))
-    edge = noise(seconds, rng, 1100, 3100) * np.exp(-t / .0025)
-    return soften(body + edge * .23, .0018, .01)
+    click = take.cut('train', seconds, .7, (.65, .90), edges=(.0015, .008))
+    seat = take.cut('switch', seconds, .55, (.57, .81), (0, .009), (.0015, .01))
+    if heavy:
+        seat += take.cut('slide', seconds, .32, (.50, .72), (0, .01))
+    return soften((click + seat) * np.exp(-t / (.023 if heavy else .005)), .0018, .01)
 
 
 def irrigator_layers(rng: np.random.Generator, sources: list[np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
@@ -321,171 +277,315 @@ def make_irrigation(name: str, rng: np.random.Generator, sources: list[np.ndarra
     return finish(values, .050, .35)
 
 
-def make_loop(name: str, seed: int, water_sources: list[np.ndarray] | None = None) -> np.ndarray:
-    rng = np.random.default_rng(seed)
-    if name in ('water-sprinkler', 'water-irrigator'):
-        if water_sources is None:
-            raise ValueError('Irrigation requires inspected installed game water sources')
-        return make_irrigation(name, rng, water_sources)
-    if name == 'transmission-bearing':
-        values = np.zeros(DURATION * RATE)
-        offset = 0.
-        while offset < DURATION:
-            seconds = rng.uniform(.18, .65)
-            gesture = noise(seconds, rng, 120, rng.uniform(650, 1000))
-            gesture *= np.sin(np.linspace(0, np.pi, len(gesture))) ** 1.7
-            gesture *= drift(len(gesture), rng, 11, .15, 1)
-            add(values, soften(gesture, .04, .07) * rng.uniform(.04, .1), round(offset * RATE), wrap=True)
-            offset += seconds + rng.uniform(.06, .35)
-        return finish(values, .028, .25)
-    if name in ('flywheel', 'pump-mechanism'):
-        values = np.zeros(DURATION * RATE)
-        # Low bearing detail only. Runtime supplies the stroke/valve/pawl
-        # contacts, so no fixed rhythm here competes with live motion.
-        offset = 0.
-        while offset < DURATION:
-            duration = rng.uniform(.3, .9)
-            if name == 'flywheel':
-                gesture = air_breath(duration, rng, rng.uniform(.035, .075))
-                gesture += surface_motion(duration, rng, 'wood', .5)
-            else:
-                gesture = surface_motion(duration, rng, 'leather', 1.0)
-                gesture += surface_motion(duration, rng, 'iron', .20)
-            add(values, gesture, round(offset * RATE), wrap=True)
-            add(values, contact('wood', rng, rng.uniform(.012, .03), .12), round(offset * RATE), wrap=True)
-            offset += duration * rng.uniform(.7, 1.4)
-        return finish(values, .041 if name == 'flywheel' else .036, .42)
-    if name in ('airflow', 'bellows'):
-        values = noise(DURATION, rng, 65, 350) * .012
-        # Nonperiodic overlapping breaths evolve in duration, timbre and
-        # pressure for all four minutes; this is source content, not pitch jitter.
-        offset = 0.
-        while offset < DURATION:
-            seconds = rng.uniform(1.2, 3.8) if name == 'airflow' else rng.uniform(.45, 1.2)
-            add(values, air_breath(seconds, rng, rng.uniform(.3, .75)), round(offset * RATE), wrap=True)
-            if name == 'bellows':
-                add(values, surface_motion(seconds * .7, rng, 'leather', .65), round(offset * RATE), wrap=True)
-                add(values, contact('wood', rng, rng.uniform(.045, .09), .12),
-                    round((offset + seconds * .65) * RATE), wrap=True)
-                add(values, contact('leather', rng, .09, .12),
-                    round((offset + seconds * .7) * RATE), wrap=True)
-            offset += seconds * rng.uniform(.58, .93)
-        target = .1 if name == 'airflow' else .11
-        ceiling = .48 if name == 'airflow' else .55
-        return finish(values, target, ceiling)
-    bands = {
-        'water-pipe': (280, 2100), 'water-outlet': (210, 2200),
-    }
-    low, high = bands[name]
-    values = noise(DURATION, rng, low, high) * .009
-    values *= drift(len(values), rng, 193, .3, 1.1)
-    # Each phrase has its own density, cavity size, splatter and decay. This
-    # gives continuous liquid detail without a static bed and loud bubble pips.
-    density = 65
+def recorded_bed(take, source, span, speed, density):
+    """Overlap independently selected passages around the full loop, including the seam."""
+    values = np.zeros(DURATION * RATE)
     offset = 0.
     while offset < DURATION:
-        duration = rng.uniform(.35, 1.8)
-        phrase_gain = rng.uniform(.35, 1.)
-        enclosed = name == 'water-pipe'
-        flow = noise(duration, rng, low, high) * .014 * phrase_gain
-        flow *= np.sin(np.linspace(0, np.pi, len(flow))) ** 1.3
-        add(values, flow, round(offset * RATE), wrap=True)
-        for _ in range(max(1, round(duration * density * rng.uniform(.5, 1.4)))):
-            time = offset + rng.uniform(0, duration)
-            drop_seconds = rng.uniform(.015, .045)
-            drop = liquid_grain(drop_seconds, rng) if enclosed else water_drop(drop_seconds, rng, False)
-            add(values, drop * phrase_gain * rng.uniform(.06, .28), round(time * RATE), wrap=True)
-        offset += duration * rng.uniform(.6, 1.0)
-    target = {'water-pipe': .050, 'water-outlet': .052}[name]
-    return finish(values, target, .55)
+        seconds = take.rng.uniform(*span)
+        grain = take.cut(source, seconds, take.rng.uniform(.65, 1.1), speed)
+        grain *= np.sin(np.linspace(0, np.pi, len(grain))) ** 1.35
+        add(values, grain, round(offset * RATE), wrap=True)
+        offset += seconds * take.rng.uniform(*density)
+    return level(values, 1.)
 
 
-def make_event(name: str, seed: int) -> np.ndarray:
+def make_loop(name, seed, bank, water_sources):
+    take = Performance(bank, seed)
+    rng = take.rng
+    if name in ('water-sprinkler', 'water-irrigator'):
+        # Preserve the accepted irrigation arrangement, including pour spacing.
+        # Tuck the upper spray edge back slightly at the same close listening level.
+        values = make_irrigation(name, rng, water_sources)
+        return level(.78 * values + .22 * band(values, 115, 1900), np.sqrt(np.mean(values ** 2)))
+    if name in ('water-pipe', 'water-outlet'):
+        pipe = name == 'water-pipe'
+        values = recorded_bed(take, 'stream', (1.4, 3.8), (.72, 1.02), (.32, .55))
+        values += recorded_bed(take, 'wash', (.4, 1.6), (.73, 1.07), (.5, .86)) * (.29 if pipe else .87)
+        if pipe:
+            values = band(values, 410, 1550)
+        else:
+            offset = 0.
+            while offset < DURATION:
+                splash = take.cut('splash', rng.uniform(.14, .48), rng.uniform(.18, .56),
+                                  (.78, 1), (.10, .47), (.04, .09))
+                add(values, splash, round(offset * RATE), wrap=True)
+                offset += rng.uniform(.61, 2.45)
+        values *= drift(len(values), rng, 119, .55, 1.1)
+        return finish(values, .05 if pipe else .052, .38)
+    if name == 'hearth':
+        values = recorded_bed(take, 'fire', (1.7, 4.1), (.62, .91), (.35, .61))
+        values += recorded_bed(take, 'ember', (.5, 2.7), (.63, .97), (.65, 1.4)) * .34
+        values *= drift(len(values), rng, 83, .46, 1.05)
+        return finish(values, .043, .30)
+    values = np.zeros(DURATION * RATE)
+    offset = 0.
+    while offset < DURATION:
+        if name in ('airflow', 'bellows', 'steam-drive'):
+            bellows = name == 'bellows'
+            seconds = rng.uniform(.7, 1.45) if bellows else rng.uniform(1.3, 3.8)
+            breath = air_breath(seconds, take, rng.uniform(.38, .74))
+            add(values, breath, round(offset * RATE), wrap=True)
+            if bellows or name == 'steam-drive':
+                span = min(seconds * .57, .81)
+                for at, source, gain in ((.01, 'fold', .063), (.51, 'expel', .096)):
+                    jet = take.cut(source, span, gain, (.56, .82), (.04, .14), (.055, .13))
+                    add(values, jet, round((offset + at * seconds) * RATE), wrap=True)
+            if bellows:
+                # The moving link now supplies its own timed frame contact.
+                add(values, take.motion(seconds * .68, 'leather', 5.2), round(offset * RATE), wrap=True)
+            offset += seconds * rng.uniform(.52, .78)
+        else:
+            # Bearings have no metronome. Live shaft travel supplies recurrent contacts.
+            duration = rng.uniform(.28, .85)
+            if name == 'transmission-bearing':
+                surface = take.motion(duration, 'iron', .7) + take.motion(duration, 'leather', .6)
+                gap = rng.uniform(.15, .41)
+            elif name == 'flywheel':
+                surface = take.motion(duration, 'wood', .8) + take.motion(duration, 'iron', .35)
+                gap = rng.uniform(-.13, .08)
+            elif name == 'pump-mechanism':
+                surface = take.motion(duration, 'leather', 1.) + take.motion(duration, 'iron', .35)
+                surface += take.motion(duration, 'wood', .22)
+                gap = rng.uniform(-.18, .045)
+            else:
+                raise ValueError(name)
+            # Take only the rolling part of the bearing. Restrain isolated
+            # impacts so a recorded knock cannot compete with live contacts.
+            surface = band(np.tanh(surface / .016), 95, 1050 if name == 'pump-mechanism' else 760)
+            rim = noise(duration, rng, 75, rng.uniform(340, 580))
+            rim *= np.sin(np.linspace(0, np.pi, len(rim))) ** 1.25
+            rim *= drift(len(rim), rng, 8, .45, 1)
+            if name == 'transmission-bearing':
+                gesture = surface + rim * .85
+            else:
+                # Blend different portions of the rolling teeth into the bearing.
+                # Keep the timber stops out of this bed, on live shaft motion.
+                roll = bank.gear('roll', rng.integers(4), .68, 1)
+                step = rng.uniform(.47, .76)
+                start = rng.uniform(0, len(roll) - len(surface) * step)
+                grit = np.interp(start + np.arange(len(surface)) * step, np.arange(len(roll)), roll)
+                grit *= np.sin(np.linspace(0, np.pi, len(grit))) ** 1.3
+                gesture = surface * .67 + rim * .35 + np.tanh(grit) * (.8 if name == 'flywheel' else .54)
+            soften(gesture, .034, .065)
+            add(values, gesture * rng.uniform(.64, 1), round(offset * RATE), wrap=True)
+            offset += duration + gap
+    target = {'airflow': .080, 'bellows': .094, 'steam-drive': .043, 'transmission-bearing': .028,
+              'flywheel': .055, 'pump-mechanism': .052}[name]
+    return finish(values, target, min(.49, target * 8))
+
+
+def workshop_event(name, take, values, seat):
+    """Finite contacts. Recurring strokes are scheduled from motion by the client."""
+    rng = take.rng
+
+    def put(at, clip):
+        add(values, clip, round(at * RATE))
+
+    def hit(at, material, gain, seconds=.09):
+        put(at, take.contact(material, gain, seconds))
+
+    if name == 'wash-stroke':
+        hit(.012, 'wood', .29)
+        put(.031, take.cut('grit', .12, .044, (.53, .78), (0, .04)))
+        put(.043, take.cut('wash', .215, .065, edges=(.02, .08)))
+        hit(.054, 'iron', .088)
+    elif name == 'vat-stir':
+        put(.018, take.cut('splash', .38, .046, (.53, .81), (.10, .38), (.055, .13)))
+        put(.046, take.cut('wash', .31, .058, (.54, .75), edges=(.032, .10)))
+        put(.063, take.cut('stream', .31, .045, (.58, .77), edges=(.048, .11)))
+        hit(.106, 'wood', .095)
+    elif name == 'comparator-drive':
+        put(.016, take.cut('train', .117, .041, (.74, .96), edges=(.009, .055)))
+        hit(.025, 'brass', .36)
+        hit(.109, 'wood', .085, .063)
+    elif name == 'comparator-brake':
+        put(.012, take.motion(.19, 'leather', 2.8))
+        hit(.117, 'iron', .42, .13)
+        seat(.109, 'throw', .14, .079)
+        frame_stop(values, take, .161, .28)
+    elif name == 'bloom-door':
+        put(.018, take.cut('wheel', .31, .06, (.39, .60), edges=(.018, .06)))
+        put(.148, take.cut('slide', .18, .065, (.42, .6), (0, .015)))
+        hit(.207, 'iron', .28)
+        seat(.186, 'bolt', .16, .089)
+    elif name == 'bloom-rake':
+        put(.012, take.cut('train', .29, .046, (.38, .58), edges=(.018, .048)))
+        put(.041, take.cut('stone', .21, .044, (.40, .65), (0, .033)))
+        hit(.203, 'iron', .32)
+    elif name == 'cast-gate':
+        put(.012, take.cut('slide', .135, .062, (.56, .85), (.005, .045)))
+        hit(.081, 'brass', .31)
+        seat(.074, 'latch', .11, .069)
+        hit(.102, 'wood', .16)
+    elif name == 'cast-drop':
+        put(.015, take.cut('shell', .24, .071, (.64, .87), (0, .013)))
+        hit(.096, 'iron', .24)
+        seat(.088, 'return', .15, .051)
+        hit(.167, 'wood', .11)
+    elif name == 'cast-pour':
+        put(.018, take.cut('pour', .74, .073, (.54, .82), (.15, .45), (.048, .17)))
+        put(.102, take.cut('fire', .68, .032, edges=(.067, .15)))
+    elif name == 'burner-light':
+        put(.032, air_breath(.46, take, .21))
+        put(.076, take.cut('fire', .66, .067, edges=(.032, .19)))
+        put(.136, take.cut('ember', .49, .028, edges=(.032, .14)))
+    elif name == 'rift-open':
+        put(.013, take.cut('wheel', .42, .046, (.36, .57), edges=(.038, .09)))
+        put(.037, air_breath(.69, take, .19)[::-1])
+        hit(.46, 'iron', .38, .15)
+        put(.48, take.cut('expel', .32, .064, (.37, .49), (.11, .38), (.03, .12)))
+    elif name == 'rift-breach':
+        put(.02, take.cut('shell', .62, .134, (.50, .64), (0, .009)))
+        put(.031, take.cut('stone', .43, .105, (.37, .52), (0, .03)))
+        put(.058, air_breath(1.36, take, .23))
+        for at in (.16, .30, .58, .77, 1.1, 1.36):
+            put(at + rng.uniform(-.03, .03), take.cut('grit', .18, .12 * np.exp(-2 * at),
+                                                       (.44, .77), (0, .07)))
+            hit(at, 'iron', .37 * np.exp(-2 * at), .19)
+    else:
+        raise ValueError(name)
+    # A ruptured ring must cut through the whole workshop at the game's
+    # normal warning volume. Keep the attack and the debris timing intact.
+    if name == 'rift-breach':
+        return soften(finish(values, .195, .72), .012, .032)
+    return soften(finish(values, .052, .48), .012, .032)
+
+
+def make_event(name: str, seed: int, bank: Bank) -> np.ndarray:
+    variant = 0 if name in EVENTS else int(name.rsplit('-', 1)[1]) - 1
     name = event_kind(name)
-    rng = np.random.default_rng(seed)
+    take = Performance(bank, seed)
+    rng = take.rng
     seconds = 1.8 if name.startswith('pressure-creak') else WORK_SECONDS[name]
     values = np.zeros(round(seconds * RATE))
+
+    def seat(at, group, duration, gain):
+        add(values, bank.catch(group, variant, duration, gain), round(at * RATE))
+
+    def gear(at, group, duration, gain):
+        add(values, bank.gear(group, variant, duration, gain), round(at * RATE))
+
+    if name in STROKES:
+        if name == 'flywheel-hub':
+            gear(.002, 'load', .20, .068)
+            gear(.016, 'roll', .18, .030)
+            add(values, take.motion(.19, 'wood', 1.7), 0)
+        elif name == 'bellows-link':
+            gear(.004, 'release', .23, .052)
+            add(values, take.contact('leather', .24, .16), round(.022 * RATE))
+            add(values, take.cut('fold', .22, .051, (.56, .82), (.04, .14), (.015, .07)), 0)
+        else:
+            gear(.012, 'roll', .19, .046)
+            seat(.005, 'bolt', .144, .068)
+            add(values, air_breath(.28, take, .22), round(.018 * RATE))
+        values = soften(finish(values, .082, .49), .009, .032)
+        # Correct the small DC shift from soft limiting an asymmetric impact,
+        # tapering the correction so both ends remain silent.
+        window = soften(np.ones_like(values), .009, .032)
+        return values - window * (values.sum() / window.sum())
+    if name in WORKSHOP:
+        return workshop_event(name, take, values, seat)
     if name == 'pump-valve':
-        add(values, contact('brass', rng, .19, .10), round(.008 * RATE))
-        add(values, contact('leather', rng, .16, .10), round(.019 * RATE))
-        add(values, contact('wood', rng, .05, .065), round(.046 * RATE))
-        add(values, surface_motion(.075, rng, 'leather', .40), round(.03 * RATE))
+        add(values, take.contact('brass', .19, .10), round(.008 * RATE))
+        seat(.012, 'latch', .075, .053)
+        gear(.004, 'load', .079, .062)
+        add(values, take.contact('leather', .16, .10), round(.019 * RATE))
+        add(values, take.contact('wood', .05, .065), round(.046 * RATE))
+        add(values, take.motion(.075, 'leather', .40), round(.03 * RATE))
     elif name == 'ratchet-pawl':
         # Three aligned pawls land as a single dry tick, not a ringing rattle.
         for delay, gain in ((.030, .18), (.0315, .10), (.033, .08)):
-            add(values, dry_ratchet_contact(.025, rng) * gain, round(delay * RATE))
+            add(values, dry_ratchet_contact(.025, take) * gain, round(delay * RATE))
     elif name == 'ratchet-engage':
-        add(values, dry_ratchet_contact(.14, rng, True) * .3, round(.023 * RATE))
-        add(values, dry_ratchet_contact(.04, rng) * .09, round(.037 * RATE))
-        add(values, dry_ratchet_contact(.07, rng, True) * .035, round(.093 * RATE))
+        add(values, dry_ratchet_contact(.14, take, True) * .3, round(.023 * RATE))
+        add(values, dry_ratchet_contact(.04, take) * .09, round(.037 * RATE))
+        add(values, dry_ratchet_contact(.07, take, True) * .035, round(.093 * RATE))
     elif name.startswith('pressure-creak'):
         # Loaded wall/fitting strain in two uneven phrases with an audible
         # relaxation gap, rather than evenly spaced pitched chirps.
         for start, duration, strength in ((.04, .58, .19), (.85, .77, .15)):
-            flex(values, rng, start, start + duration, strength)
-            add(values, surface_motion(duration, rng, 'iron', .65), round(start * RATE))
-            add(values, surface_motion(duration, rng, 'wood', .80), round(start * RATE))
-        frame_stop(values, rng, .65, .11)
-        frame_stop(values, rng, 1.65, .09)
+            flex(values, take, start, start + duration, strength)
+            add(values, take.motion(duration, 'iron', .65), round(start * RATE))
+            add(values, take.motion(duration, 'wood', .80), round(start * RATE))
+        frame_stop(values, take, .65, .11)
+        frame_stop(values, take, 1.65, .09)
     elif name == 'sender-work':
         # Approved rack lift: frames 0..150, air launch 180..240,
         # then empty tray return 250..360. Full cycle is 1.6 seconds.
         # 6.2-unit rack travel / (pi * .4 module) is roughly five contacts.
-        gear_contacts(values, rng, .02, 150 / 360 * seconds, 5, .24)
-        add(values, surface_motion(.56, rng, 'iron', .7), round(.045 * RATE))
-        add(values, surface_motion(.56, rng, 'wood', .5), round(.045 * RATE))
-        flex(values, rng, .12, .58, .035)
-        frame_stop(values, rng, .66, .22)
-        add(values, air_breath(60 / 360 * seconds, rng, .24), round(180 / 360 * seconds * RATE))
-        gear_contacts(values, rng, 250 / 360 * seconds, 1.50, 5, .15)
-        add(values, surface_motion(.34, rng, 'iron', .36), round(1.14 * RATE))
-        frame_stop(values, rng, 1.535, .18)
+        gear_contacts(values, take, .02, 150 / 360 * seconds, 5, .24)
+        gear(.03, 'roll', .59, .052)
+        gear(.618, 'load', .156, .069)
+        add(values, take.motion(.56, 'iron', .7), round(.045 * RATE))
+        add(values, take.motion(.56, 'wood', .5), round(.045 * RATE))
+        flex(values, take, .12, .58, .035)
+        frame_stop(values, take, .66, .22)
+        seat(.65, 'throw', .12, .044)
+        add(values, air_breath(60 / 360 * seconds, take, .24), round(180 / 360 * seconds * RATE))
+        gear_contacts(values, take, 250 / 360 * seconds, 1.50, 5, .15)
+        gear(1.13, 'roll', .37, .027)
+        add(values, take.motion(.34, 'iron', .36), round(1.14 * RATE))
+        frame_stop(values, take, 1.535, .18)
+        seat(1.514, 'return', .08, .022)
     elif name == 'receiver-work':
         # Cam opens the weighted gate through frame 110. Cargo arrives at
         # 115..145, falls at 145..190, and leather rollers feed it from 190.
-        gear_contacts(values, rng, .01, 1.50, 14, .09, False)
-        flex(values, rng, .03, 110 / 360 * seconds, .07)
-        add(values, surface_motion(.40, rng, 'iron', .50), round(.05 * RATE))
-        add(values, contact('iron', rng, .12), round(.48 * RATE))
-        add(values, air_breath(30 / 360 * seconds, rng, .12), round(115 / 360 * seconds * RATE))
-        frame_stop(values, rng, 190 / 360 * seconds, .26)
-        add(values, surface_motion(.65, rng, 'leather', 1.25), round(.86 * RATE))
+        gear_contacts(values, take, .01, 1.50, 14, .09, False)
+        gear(.047, 'roll', .42, .036)
+        gear(.802, 'release', .27, .066)
+        gear(.98, 'roll', .49, .028)
+        flex(values, take, .03, 110 / 360 * seconds, .07)
+        add(values, take.motion(.40, 'iron', .50), round(.05 * RATE))
+        add(values, take.contact('iron', .12), round(.48 * RATE))
+        seat(.46, 'return', .11, .028)
+        add(values, air_breath(30 / 360 * seconds, take, .12), round(115 / 360 * seconds * RATE))
+        frame_stop(values, take, 190 / 360 * seconds, .26)
+        add(values, take.motion(.65, 'leather', 1.25), round(.86 * RATE))
         for time in (.90, 1.08, 1.25, 1.43):
-            add(values, contact('leather', rng, rng.uniform(.12, .19), .12), round(time * RATE))
-        flex(values, rng, 235 / 360 * seconds, 1.50, .065)
-        frame_stop(values, rng, 1.535, .20)
+            add(values, take.contact('leather', rng.uniform(.12, .19), .12), round(time * RATE))
+        flex(values, take, 235 / 360 * seconds, 1.50, .065)
+        frame_stop(values, take, 1.535, .20)
+        seat(1.521, 'throw', .075, .038)
     elif name == 'router-turn':
         # One-second transit: catch, gate down, indexed carriage turn,
         # gate up, air launch. Same boundaries as PneumaticRouterMotion.
         catch = (.5 + 1.95 / 16) / 2
         close, launch = catch + .1, 1 - catch
         opening = launch - .1
-        add(values, air_breath(catch, rng, .11), 0)
-        frame_stop(values, rng, catch - .065, .20)
-        flex(values, rng, catch, close, .08)
-        add(values, contact('iron', rng, .13, .05), round((close - .045) * RATE))
-        gear_contacts(values, rng, close, opening - .025, 4, .16)
-        add(values, surface_motion(opening - close, rng, 'brass', .60), round(close * RATE))
-        add(values, contact('brass', rng, .15, .05), round((opening - .035) * RATE))
-        flex(values, rng, opening, launch, .07)
-        add(values, air_breath(1 - launch, rng, .16), round(launch * RATE))
+        add(values, air_breath(catch, take, .11), 0)
+        frame_stop(values, take, catch - .065, .20)
+        flex(values, take, catch, close, .08)
+        seat(close - .037, 'throw', .09, .033)
+        add(values, take.contact('iron', .13, .05), round((close - .045) * RATE))
+        gear_contacts(values, take, close, opening - .025, 4, .16)
+        gear(close, 'roll', opening - close, .066)
+        gear(opening - .035, 'release', .105, .053)
+        add(values, take.motion(opening - close, 'brass', .60), round(close * RATE))
+        add(values, take.contact('brass', .15, .05), round((opening - .035) * RATE))
+        flex(values, take, opening, launch, .07)
+        seat(launch - .07, 'return', .115, .025)
+        add(values, air_breath(1 - launch, take, .16), round(launch * RATE))
     elif name == 'router-prepare':
-        add(values, contact('iron', rng, .10, .045), round(.025 * RATE))
-        gear_contacts(values, rng, .1, .275, 4, .13)
-        add(values, surface_motion(.175, rng, 'brass', .55), round(.1 * RATE))
-        add(values, contact('brass', rng, .12, .05), round(.265 * RATE))
-        flex(values, rng, .31, .4, .06)
+        add(values, take.contact('iron', .10, .045), round(.025 * RATE))
+        seat(.018, 'latch', .083, .027)
+        gear_contacts(values, take, .1, .275, 4, .13)
+        gear(.095, 'roll', .18, .042)
+        gear(.234, 'load', .145, .046)
+        add(values, take.motion(.175, 'brass', .55), round(.1 * RATE))
+        add(values, take.contact('brass', .12, .05), round(.265 * RATE))
+        flex(values, take, .31, .4, .06)
     else:
         # An ordinary tube has no powered gate or tray: parcel slides into
         # the outlet chest and settles, rather than sounding like a receiver.
-        add(values, air_breath(.55, rng, .06), 0)
-        add(values, surface_motion(.39, rng, 'wood', .60), round(.10 * RATE))
+        add(values, air_breath(.55, take, .06), 0)
+        add(values, take.motion(.39, 'wood', .60), round(.10 * RATE))
         for offset, strength in ((.49, .25), (.63, .12), (.74, .045)):
-            frame_stop(values, rng, offset, strength)
+            frame_stop(values, take, offset, strength)
     if name in ('ratchet-pawl', 'ratchet-engage'):
-        return soften(finish(values, .045 if name == 'ratchet-pawl' else .040, .32), .003, .012)
-    values = soften(values, .025, .06)
-    target = .12 if name in ('pump-valve', 'ratchet-pawl') else .08
+        return soften(finish(values, .029 if name == 'ratchet-pawl' else .032, .27), .003, .012)
+    values = soften(values, .012, .032)
+    target = .085 if name == 'pump-valve' else .082 if name in ACCEPTED_VARIED else .067
     return soften(finish(values, target, .55), .004, .012)
 
 
@@ -543,6 +643,22 @@ def encode(path: Path, values: np.ndarray, codec: str) -> None:
             container.mux(packet)
 
 
+def tone_share(values):
+    """Energy-weighted share in the strongest mid/high bin per 40 ms frame.
+
+    Moving whistles escape whole-file spectra. Follow the strongest bin even
+    when it changes between frames. Ignore low impact and air pressure.
+    """
+    frames = np.lib.stride_tricks.sliding_window_view(values, RATE // 25)[::RATE // 50]
+    window = np.hanning(RATE // 25)
+    peaks = total = 0.
+    for offset in range(0, len(frames), 512):
+        power = abs(np.fft.rfft(frames[offset:offset+512] * window)) ** 2
+        peaks += power[:, 10:].max(axis=1).sum()
+        total += power.sum()
+    return float(peaks / max(total, 1e-12))
+
+
 def waveform_profile(values: np.ndarray) -> dict:
     frequencies = np.fft.rfftfreq(len(values), 1 / RATE)
     power = np.abs(np.fft.rfft(values)) ** 2
@@ -551,6 +667,7 @@ def waveform_profile(values: np.ndarray) -> dict:
     windows = values[:len(values) // block * block].reshape(-1, block)
     envelope = np.sqrt(np.mean(windows ** 2, axis=1))
     return {
+        'toneShare': round(tone_share(values), 6),
         'energyAbove1800Hz': round(float(power[frequencies > 1800].sum() / max(power.sum(), 1e-12)), 6),
         'midbandFlatness': round(float(np.exp(np.mean(np.log(middle + 1e-12))) / max(middle.mean(), 1e-12)), 6),
         'envelopeVariation': round(float(envelope.std() / max(envelope.mean(), 1e-12)), 6),
@@ -562,11 +679,15 @@ def waveform_profile(values: np.ndarray) -> dict:
 def check_character(name: str, profile: dict) -> None:
     if name == 'airflow' and (profile['energyAbove1800Hz'] > .01 or profile['envelopeVariation'] < .3):
         raise ValueError('Airflow needs quiet high frequencies and evolving breath pressure, rather than steady static')
-    if event_kind(name) in VARIED_WORK and event_kind(name) not in ('ratchet-pawl', 'ratchet-engage') and profile['midbandFlatness'] > .35:
-        raise ValueError(f'Mechanism contact resonances are obscured by broadband rubbing: {name}')
+    # Real metal and grit have much broader spectra than a bank of oscillators.
+    # Check sustained rubbing by its lack of dynamics and tonal pips separately.
+    if event_kind(name) in VARIED_WORK and profile['midbandFlatness'] > .35 and profile['envelopeVariation'] < .12:
+        raise ValueError(f'Missing contact dynamics: {name}')
+    if profile['toneShare'] > .18:
+        raise ValueError(f'Excessive narrow-band ringing: {name}')
     if profile['energyAbove6000Hz'] > .015:
         raise ValueError(f'Excessive bright hiss or sharp contact energy: {name}')
-    if profile['peak50msRms'] > .30:
+    if profile['peak50msRms'] > (.43 if event_kind(name) == 'rift-breach' else .30):
         raise ValueError(f'Excessive short-term loudness: {name}')
 
 
@@ -614,19 +735,20 @@ def verify(*, decode: bool = False) -> None:
         check_character(name[:-4], entry['character'])
         if decode:
             decoded_checks(path, name[:-4] in LOOPS)
-    print(f'Verified {len(LOOPS)} four-minute loops and {len(EVENT_ASSETS)} original work/contact recordings, including four variations per moving mechanism.')
+    print(f'Verified {len(LOOPS)} four-minute loops and {len(EVENT_ASSETS)} work/contact recordings, including four variations per moving mechanism.')
 
 
 def build(game_assets: Path) -> None:
     from water_sound_sources import load
     water_sources, water_provenance = load(game_assets)
+    bank = Bank(game_assets)
     codecs = vorbis_encoders()
     if not codecs:
         raise RuntimeError('PyAV has no available Vorbis encoder; no audio assets were written')
     OUTPUT.mkdir(parents=True, exist_ok=True)
     manifest = {'schemaVersion': 1, 'builderSha256': builder_digest(),
-                'provenance': 'Original deterministic mechanism synthesis; irrigation uses composed excerpts of installed Vintage Story water recordings. No third-party recordings were used.',
-                'irrigationSources': water_provenance,
+                'provenance': 'Gearwright compositions using original Sound contacts, pressure layers and processed Vintage Story recordings.',
+                'irrigationSources': water_provenance, 'materialSources': bank.provenance,
                 'files': {}}
     # Complete encoding and signal checks before replacing any runtime file.
     # An unavailable encoder or failed audit leaves the installed sources intact.
@@ -638,12 +760,14 @@ def build(game_assets: Path) -> None:
             loop = name in LOOPS
             # Keep catalogue seeds stable when adding unrelated machinery.
             seed = 8100 + ACCEPTED_SEED_ORDER.index(name) if name in ACCEPTED_SEED_ORDER else 8200 + index
-            values = make_loop(name, seed, water_sources) if loop else make_event(name, seed)
+            values = make_loop(name, seed, bank, water_sources) if loop else make_event(name, seed, bank)
             path = staging / (name + '.ogg')
             encode(path, values, codecs[0])
             stats = decoded_checks(path, loop)
-            constant = loop or event_kind(name) in ('pump-valve', 'ratchet-pawl')
-            manifest['files'][path.name] = {'kind': 'constant' if constant else 'informational',
+            base = event_kind(name)
+            constant = loop or base in STROKES or base in ('pump-valve', 'ratchet-pawl', 'wash-stroke', 'vat-stir', 'comparator-drive')
+            kind = 'warning' if base == 'rift-breach' else 'constant' if constant else 'informational'
+            manifest['files'][path.name] = {'kind': kind,
                 'sha256': digest(path), 'format': ogg_info(path), **stats}
             print(f'{path.name}: {manifest["files"][path.name]["format"]["seconds"]:.2f}s, peak {stats["decodedPeak"]:.3f}, '
                   f'flatness {stats["character"]["midbandFlatness"]:.3f}, envelope variation {stats["character"]["envelopeVariation"]:.3f}',

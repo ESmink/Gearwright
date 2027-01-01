@@ -146,23 +146,27 @@ internal static class JonasFixture
             check(!bench.Transfer(hand,false,true) && bench.Transfer(hand,true,true) &&
                 hand.Itemstack!.Item==pattern && hand.Itemstack!.Attributes.GetString("owner")=="retained",
                 "Installed pattern survives a cycle, reload and removal");
-            TestRig(check,logger,kind);
+            TestRig(check,logger,kind,false);
+            TestRig(check,logger,kind,true);
         }
     }
 
-    private static void TestRig(Action<bool,string> check, ILogger logger, string kind)
+    private static void TestRig(Action<bool,string> check, ILogger logger, string kind, bool mounted)
     {
         Shape Read(string file) => JsonConvert.DeserializeObject<Shape>(File.ReadAllText(
             Path.Combine(AppContext.BaseDirectory,"runtime-shapes","jonas",file+".json")))!;
         var source = Read("comparator-"+kind);
         var model = source.Clone();
-        ComparatorRenderer.MountWork(model,Read(kind+"01"),kind=="gearbox");
+        if (mounted) ComparatorRenderer.MountWork(model,Read(kind+"01"),kind=="gearbox");
         var frames = SteamCrankPose.Prepare(model,"prove");
         model.InitForAnimations(logger,"jonas-"+kind);
-        int samples = kind=="gearbox" ? 3 : 2;
+        // AnimationUtil builds these frames even when the mechanical pose
+        // controller will supply the final matrices itself.
+        model.Animations[0].GenerateAllFrames(model.Elements, model.JointsById);
+        int samples = !mounted ? 0 : kind=="gearbox" ? 3 : 2;
         check(frames.Length==97 && source.Animations[0].KeyFrames.Length==97 &&
             model.JointsById.Values.Count(j => j.Element.Name?.StartsWith("sample-")==true)==samples,
-            "All vanilla "+kind+" spindles mount on a private 97-pose rig");
+            $"The native animator initializes the {kind} rig with {samples} workpiece spindles");
         var pose = new SteamCrankPose(model,frames);
         float[] matrices = new float[(model.JointsById.Keys.Max()+1)*16], defaults = new float[matrices.Length];
         pose.Apply(0,matrices,defaults);

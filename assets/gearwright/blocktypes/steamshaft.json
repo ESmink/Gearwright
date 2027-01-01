@@ -24,10 +24,10 @@
   },
   "textures": {
     "oak": {
-      "base": "game:block/wood/debarked/oak"
+      "base": "gearwright:block/oiled-timber"
     },
     "iron": {
-      "base": "game:block/metal/sheet-plain/iron2"
+      "base": "gearwright:block/forged-iron"
     },
     "copper": {
       "base": "game:block/metal/sheet/copper1"

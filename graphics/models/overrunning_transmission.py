@@ -5,13 +5,14 @@ from __future__ import annotations
 import math
 from collections import OrderedDict
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ElementRef, Face, ModelPackage, Shape
 
 
 OAK_PLANKS = "game:block/wood/planks/oak1"
 PLAIN_OAK = "survival:block/wood/plainoak"
 STRIPPED_OAK = "survival:block/wood/debarked/oak"
-OAK_END = "survival:block/wood/treetrunk/debarked/oak"
+OAK_END = "game:block/wood/treetrunk/debarked/oak"
 TIN_BRONZE = "game:block/metal/sheet/tinbronze1"
 BRASS = "game:block/metal/sheet/brass1"
 
@@ -323,4 +324,4 @@ def build() -> ModelPackage:
             package.shape(_pawl_shape(index, angle, handedness), f"assets/gearwright/shapes/block/overrunning-transmission-pawl-{index}{suffix}.json")
             package.shape(_spring_shape(index, angle, handedness), f"assets/gearwright/shapes/block/overrunning-transmission-spring-{index}{suffix}.json")
     package.shape(_inventory_shape(), "assets/gearwright/shapes/block/overrunning-transmission-inventory.json")
-    return package
+    return finish_workshop(package)

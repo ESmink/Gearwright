@@ -40,6 +40,9 @@ public partial class BlockEntityFluidPipe : BlockEntityHydraulicNode
     // Server-only derived pressure, rebuilt from pump boundaries after loading.
     // Never seed powered extraction from an old gravity-amplified saved cache.
     internal double DrivenSuctionKPa { get; set; }
+    // Transient coverage since the last farmland pass. Only successful
+    // hydraulic steps that actually spent water contribute to this value.
+    internal double SprayPressureKPa { get; set; }
     public PipeContentPhase ContentPhase => CurrentContentCode != null && PipeContent.IsSteam(CurrentContentCode)
         ? PipeContentPhase.Gas
         : PipeContentPhase.Liquid;

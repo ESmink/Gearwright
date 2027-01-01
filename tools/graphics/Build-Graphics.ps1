@@ -38,4 +38,4 @@ $exitCode = Invoke-GearwrightPython $python $arguments
 if ($exitCode -ne 0) { throw "Python model compilation failed." }
 
 $modelCount = if ([string]::IsNullOrWhiteSpace($selector)) { @(Get-ChildItem (Join-Path $root "graphics\models") -Filter "*.py" -File).Count } else { 1 }
-Write-Host ("Built {0} texture recipe(s) and {1} Python model package(s)." -f $textureRecipes.Count, $modelCount) -ForegroundColor Green
+Write-Host ("Built {0} texture recipe(s) and {1} Python model package(s)." -f @($textureRecipes).Count, $modelCount) -ForegroundColor Green

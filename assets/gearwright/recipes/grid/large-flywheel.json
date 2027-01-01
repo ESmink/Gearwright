@@ -1,0 +1,14 @@
+{
+  "ingredientPattern": "IPI,LAW,IBI",
+  "ingredients": {
+    "I": { "type": "item", "code": "game:metalplate-iron", "quantity": 4 },
+    "P": { "type": "item", "code": "game:metalplate-steel", "quantity": 2 },
+    "L": { "type": "block", "code": "game:debarkedlog-oak-ud", "quantity": 8 },
+    "A": { "type": "block", "code": "game:woodenaxle-ud" },
+    "W": { "type": "item", "code": "game:metalplate-tinbronze", "quantity": 2 },
+    "B": { "type": "item", "code": "game:metalplate-brass" }
+  },
+  "width": 3,
+  "height": 3,
+  "output": { "type": "block", "code": "gearwright:largeflywheel-floor-ns" }
+}

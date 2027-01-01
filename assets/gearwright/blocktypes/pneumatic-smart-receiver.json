@@ -8,11 +8,14 @@
     "base": "gearwright:block/pneumatic-smart-receiver"
   },
   "textures": {
+    "burnished": { "base": "gearwright:block/worked-copper" },
+    "journal": { "base": "game:block/metal/sheet/tinbronze1" },
+    "shadow": { "base": "gearwright:block/inspection-shadow" },
     "brass": {
-      "base": "game:block/metal/sheet/brass1"
+      "base": "gearwright:block/brushed-brass"
     },
     "iron": {
-      "base": "game:block/metal/sheet-plain/iron2"
+      "base": "gearwright:block/forged-iron"
     },
     "gear-iron": {
       "base": "game:block/metal/plate/iron"

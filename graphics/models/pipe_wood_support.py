@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from collections import OrderedDict
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import FACES, Face, ModelPackage, Shape, UVRect
 
 ROTATIONS = {"north": (0, 0, 0), "east": (0, -90, 0), "south": (0, 180, 0),
@@ -53,19 +54,23 @@ def part(name: str) -> Shape:
                 wood(shape, f"x-rail-{a}-{b}", (1.5, a, b), (14.5, a + 1.5, b + 1.5))
                 wood(shape, f"z-rail-{a}-{b}", (a, b, 1.5), (a + 1.5, b + 1.5, 14.5))
     elif name in ("endpoint", "nozzle-endpoint"):
-        inner = 4.5 if name == "nozzle-endpoint" else 5.5
+        wide = name == "nozzle-endpoint"
+        inner = 4.5 if wide else 5.5
+        # Recess the wide collar between the rotor sweep (0–.75) and the lining (1.5).
+        front, back = (.875, 1.5) if wide else (0, 1)
+        depth, width = ((front + back) / 2, back - front) if wide else (.75, 1.2)
         outer = inner - 1
         for suffix, start, end in (
-            ("bottom", (outer, outer, 0), (16 - outer, inner, 1)),
-            ("top", (outer, 16 - inner, 0), (16 - outer, 16 - outer, 1)),
-            ("left", (outer, inner, 0), (inner, 16 - inner, 1)),
-            ("right", (16 - inner, inner, 0), (16 - outer, 16 - inner, 1)),
+            ("bottom", (outer, outer, front), (16 - outer, inner, back)),
+            ("top", (outer, 16 - inner, front), (16 - outer, 16 - outer, back)),
+            ("left", (outer, inner, front), (inner, 16 - inner, back)),
+            ("right", (16 - inner, inner, front), (16 - outer, 16 - inner, back)),
         ):
             wood(shape, "collar-" + suffix, start, end, group="endpoint-collar")
         for x, joint_x in ((.75, outer + .5), (15.25, 15.5 - outer)):
             for y, joint_y in ((.75, outer + .5), (15.25, 15.5 - outer)):
-                beam(shape, f"collar-knee-{x}-{y}", (x, y, .75), (joint_x, joint_y, .75),
-                     group="endpoint-brace")
+                beam(shape, f"collar-knee-{x}-{y}", (x, y, depth), (joint_x, joint_y, depth),
+                     width=width, group="endpoint-brace")
     elif name == "corners":
         # Keep the public shape code while replacing the four knees as requested.
         beam(shape, "diagonal-brace", (.75, .75, .75), (15.25, 15.25, .75),
@@ -112,7 +117,7 @@ def build() -> ModelPackage:
     package = ModelPackage("pipe_wood_support")
     for name in PARTS:
         package.shape(part(name), f"assets/gearwright/shapes/block/pipe-support-{name}.json")
-    return package
+    return finish_workshop(package)
 
 
 def append_part(target, source, prefix, *, offset=(0, 0, 0), face="north"):

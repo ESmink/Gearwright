@@ -7,7 +7,7 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AssemblyName>Gearwright</AssemblyName>
     <RootNamespace>Gearwright</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
 
@@ -56,7 +56,7 @@
 
   <Target Name="CheckVintageStoryPath" BeforeTargets="ResolveReferences"
           Condition="!Exists('$(VintageStoryPath)\VintagestoryAPI.dll') or !Exists('$(VintageStoryPath)\Mods\VSSurvivalMod.dll') or !Exists('$(VintageStoryPath)\Mods\VSEssentials.dll') or !Exists('$(VintageStoryPath)\Lib\0Harmony.dll')">
-    <Error Text="Vintage Story was not found. Set VINTAGE_STORY or pass /p:VintageStoryPath to a complete Vintage Story 1.22.3 installation." />
+    <Error Text="Vintage Story was not found. Set VINTAGE_STORY or pass /p:VintageStoryPath to a complete Vintage Story 1.22.8 installation." />
   </Target>
 
   <Target Name="PackageMod" DependsOnTargets="Build">

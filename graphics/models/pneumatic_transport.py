@@ -3,6 +3,7 @@ from dataclasses import replace
 from collections import OrderedDict
 import math
 import numpy as np
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage, Shape, Face, Vec3
 from graphics.review.pneumatic_direct_line import Canvas, TEXTURES, tube, ring_x, ring_y
 from graphics.review.pneumatic_sender import candidate_shape as sender
@@ -194,4 +195,4 @@ def build():
     for kind in ('straight', 'elbow', 'sender', 'receiver', 'accumulator',
                  'straight-terminal', 'elbow-terminal', 'sender-terminal', 'receiver-terminal'):
         package.shape(hardware(kind), f'assets/gearwright/shapes/block/pneumatic-{kind}.json')
-    return package
+    return finish_workshop(package)

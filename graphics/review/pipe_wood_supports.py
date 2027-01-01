@@ -23,22 +23,23 @@ PIPE_PARTS = build_pipe().outputs
 
 def _pipe(shape: Shape, prefix: str, offset=(0, 0, 0), connections=("west", "east"), sprinkler=False, nozzles=()):
     """Compose the existing pipe source without changing its cuboids or UVs."""
-    def part(suffix, name, rotation=(0, 0, 0)):
-        source = PIPE_PARTS[f"assets/gearwright/shapes/block/{suffix}.json"]
+    def part(suffix, name, rotation=(0, 0, 0), parts=PIPE_PARTS):
+        source = parts[f"assets/gearwright/shapes/block/{suffix}.json"]
         shape.textures.update(source.textures)
         parent = shape._element(
             prefix + name, offset, offset, pivot=True,
             rotation_origin=tuple(value + 8 for value in offset), rotation=rotation,
             group="pipe",
         )
+        refs = {None:parent}
         for element in source.elements:
-            shape._element(
+            refs[element.name] = shape._element(
                 prefix + name + "-" + element.name,
                 element.from_.values(), element.to.values(), faces=element.faces,
                 rotation_origin=element.rotation_origin.values() if element.rotation_origin else None,
                 rotation=element.rotation.values(), render_pass=element.render_pass,
                 shade=element.shade, gradient_shade=element.gradient_shade,
-                parent=parent, group="pipe",
+                parent=refs[element.parent], pivot=element.pivot, group="pipe",
             )
     part("fluid-pipe-center", "center")
     for face in FACES:
@@ -53,13 +54,9 @@ def _pipe(shape: Shape, prefix: str, offset=(0, 0, 0), connections=("west", "eas
             part("fluid-pipe-" + suffix, face, ROTATIONS[face])
     if sprinkler:
         from graphics.models.sprinkler import build
-        source = build().outputs["assets/gearwright/shapes/block/sprinkler-body.json"]
-        shape.textures.update(source.textures)
-        for element in source.elements:
-            shape._element(prefix + "sprinkler-" + element.name,
-                           element.from_.values(), element.to.values(), faces=element.faces,
-                           rotation_origin=element.rotation_origin.values() if element.rotation_origin else None,
-                           rotation=element.rotation.values(), group="pipe")
+        parts = build().outputs
+        part("sprinkler-body", "sprinkler", parts=parts)
+        part("sprinkler-rotor", "rotor", parts=parts)
 
 
 def candidate_shape(candidate: str, state: str) -> Shape:

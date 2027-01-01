@@ -34,15 +34,21 @@
   "shapeInventory": {
     "base": "gearwright:block/steam/engine-receiver"
   },
+  "guiTransform": {
+    "origin": { "x": 0.17, "y": 0.474, "z": -0.14 },
+    "translation": { "x": -1, "y": -2.3, "z": 0 },
+    "rotation": { "x": -18, "y": -115, "z": 0 },
+    "scale": 1.1
+  },
   "textures": {
     "oak": {
-      "base": "game:block/wood/debarked/oak"
+      "base": "gearwright:block/oiled-timber"
     },
     "iron": {
       "base": "game:block/metal/sheet-plain/iron2"
     },
     "copper": {
-      "base": "game:block/metal/sheet/copper1"
+      "base": "gearwright:block/worked-copper"
     },
     "bronze": {
       "base": "game:block/metal/sheet/tinbronze1"

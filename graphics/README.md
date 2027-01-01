@@ -4,6 +4,40 @@ Gearwright model authoring uses Python 3.11 or newer. Use the `python` command; 
 
 The PowerShell wrappers discover Python in this order: `-PythonPath`, `GEARWRIGHT_PYTHON`, `python` on `PATH`, then `py -3` on Windows. A missing interpreter or library produces one direct error. Set up dependencies outside the repository from `tools/graphics/requirements.txt`.
 
+## Workshop materials
+
+Use the six recipes in `graphics/recipes/` for the common surfaces. Keep the shapes and contact faces specific to the machine. Apply `graphics.models.parts.workshop_finish.finish` once, after assembling the inventory pose and splitting the moving meshes. Match the texture aliases on the block or item that supplies the atlas. The renderer can look up a different atlas from the one used by a standalone shape.
+
+| Surface | Where it belongs |
+| --- | --- |
+| Oiled timber | Frames, shaft beds and posts. Run the grain along the member. Keep a cut end distinct from a long face. |
+| Planed timber | Worktops, guides, handles and other surfaces worn smooth by use. |
+| Worked copper | Pipe walls, vessel jackets and the rift ring. Place tarnish in joints and use plate on rolled or rubbed edges. |
+| Forged iron | Grates, straps, fire doors and parts carrying a load. Keep the specified steel on pressure fittings. |
+| Brushed brass | Instrument rims and small hardware. Leave bronze bearings, gear teeth and steel springs in their own materials. |
+| Kiln brick | Furnace and firebox walls. Align courses across adjoining pieces, including the lintel and jambs. |
+
+Keep dynamic plank species, rock choices, liquids, glass and temporal gears intact. Let the moving parts tell the player what the machine is doing. The pale marks travel with the rift ring, for example. Both the ring and its facing lose the same sectors when it breaks.
+
+### Inspect the whole workshop
+
+Run these commands from the repository root after building the graphics. The gallery reads the compiled shapes, the mounted pipe assemblies and the offscreen rift preview. The last check needs a working OpenGL 3.3 context. The CPU photoshoot alone cannot show the live shader.
+
+```powershell
+. 'tools/Common.ps1'
+$game = Find-VintageStoryInstall ''
+$env:PYTHONPATH = 'tools/graphics'
+python -m gearwright_graphics.cli inventory --root . > 'generated/model-pass-inventory.json'
+python 'tools/graphics/audit_workshop.py' --inventory 'generated/model-pass-inventory.json' --vintage-story $game
+python -m graphics.review.waterworks --vintage-story $game
+python -m graphics.review.rift_support --vintage-story $game
+python -m graphics.review.rift_window --vintage-story $game
+python 'tools/graphics/check_rift_window.py' --scene 'generated/rift-window-review/current/B/fixed-render-shop'
+python -m graphics.review.workshop_finishes --inventory 'generated/model-pass-inventory.json' --vintage-story $game
+```
+
+Open `generated/workshop-finishes-review/current/index.html` for the gallery. The full audit under `generated/photoshoot/whole-workshop/index.html` has six views per visible shape and five poses per clip. The offscreen scene uses the real shaders over a fixed view. Confirm the result in a running world when checking the game’s camera, depth pass and graphics settings.
+
 ## Daily loop
 
 Find and inspect source textures before authoring:

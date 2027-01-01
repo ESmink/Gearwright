@@ -1,0 +1,10 @@
+{
+  "ingredientPattern": "P,B,P",
+  "ingredients": {
+    "P": { "type": "item", "code": "game:paper-parchment" },
+    "B": { "type": "item", "code": "game:metalplate-brass" }
+  },
+  "width": 1,
+  "height": 3,
+  "output": { "type": "item", "code": "gearwright:tuningcylinder-lastturn" }
+}

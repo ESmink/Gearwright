@@ -1,4 +1,5 @@
 using System;
+using Gearwright.Audio;
 using Gearwright.Rendering;
 using Gearwright.Steam;
 using Vintagestory.API.Client;
@@ -18,9 +19,15 @@ internal sealed class ShakingTableRenderer : BlockEntityRenderer
     private BEBehaviorMPBase? drive;
     private long nextDriveCheck;
     private double turns;
+    private StrokeCrossing stroke;
+    private readonly LocalMachineContacts wash;
 
     internal ShakingTableRenderer(ShakingTable table, ICoreClientAPI client) : base(table, client)
-    { this.table = table; this.client = client; }
+    {
+        this.table = table;
+        this.client = client;
+        wash = new(client, table.Pos, "wash-stroke");
+    }
     public override double RenderOrder => .49;
     public override int RenderRange => 48;
     protected override void RenderFrame(float dt, EnumRenderStage stage)
@@ -34,18 +41,22 @@ internal sealed class ShakingTableRenderer : BlockEntityRenderer
             views[index]!.Value.Anim.renderer.ShouldRender = true;
             visible = index;
             nextDriveCheck = 0;
+            stroke = default;
         }
         if (client.World.ElapsedMilliseconds >= nextDriveCheck)
         {
             nextDriveCheck = client.World.ElapsedMilliseconds + 300;
             drive = table.Shaft();
         }
+        wash.Update(dt);
         if (drive?.Network is { Valid: true } && drive.AxisSign is { Length: 3 } axis)
         {
             // Reflecting across the shaft leaves its world rotation axis unchanged.
             var rear = table.Table.Aisle.Opposite.Normali;
             turns = drive.AngleRad * (axis[0]*rear.X + axis[2]*rear.Z) / Math.Tau;
+            if (stroke.Advance(dt, table.Writable && table.Washing, turns, .25)) wash.Trigger();
         }
+        else stroke = default;
         var (anim, pose) = views[index]!.Value;
         pose.Apply(turns, anim.animator.TransformationMatrices, anim.animator.TransformationMatricesDefaultPose);
     }
@@ -67,6 +78,7 @@ internal sealed class ShakingTableRenderer : BlockEntityRenderer
     }
     protected override void DisposeResources()
     {
+        wash.Dispose();
         foreach (var view in views)
             if (view is { } v) { v.Anim.renderer.ShouldRender = false; v.Anim.Dispose(); }
     }

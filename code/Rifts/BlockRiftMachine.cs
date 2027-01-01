@@ -9,7 +9,8 @@ namespace Gearwright.Rifts;
 
 public sealed class BlockRiftMachine : Block, IMultiBlockColSelBoxes
 {
-    internal bool Generator => Code.Path.StartsWith("rift-generator-", StringComparison.Ordinal);
+    internal bool Creative => Code.Path.StartsWith("creative-rift-", StringComparison.Ordinal);
+    internal bool Generator => Creative || Code.Path.StartsWith("rift-generator-", StringComparison.Ordinal);
     internal BlockFacing Front => BlockFacing.FromCode(Variant["facing"]);
     internal Vec3i[] Cells => Generator ? CartographyTableGeometry.Cells(Front.Index) : [new(), new(0,1,0)];
     private Cuboidf[] Boxes(bool upper)
@@ -27,13 +28,15 @@ public sealed class BlockRiftMachine : Block, IMultiBlockColSelBoxes
     {
         double x = player.Entity.Pos.X - selection.Position.X - .5, z = player.Entity.Pos.Z - selection.Position.Z - .5;
         string front = Math.Abs(x) > Math.Abs(z) ? (x > 0 ? "east" : "west") : (z > 0 ? "south" : "north");
-        var code = new AssetLocation(Code.Domain, (Generator ? "rift-generator-" : "rift-stabilizer-") + front);
+        var code = new AssetLocation(Code.Domain, (Creative ? "creative-rift-" : Generator ? "rift-generator-" : "rift-stabilizer-") + front);
         return world.GetBlock(code) is BlockRiftMachine block && block.CanPlaceBlock(world, player, selection, ref failure) &&
             block.DoPlaceBlock(world, player, selection, stack);
     }
 
     public override bool CanPlaceBlock(IWorldAccessor world, IPlayer player, BlockSelection selection, ref string failure)
     {
+        if (Creative && player?.WorldData?.CurrentGameMode != EnumGameMode.Creative)
+        { failure = "gearwright-creative-only"; return false; }
         if (selection.Position.dimension != 0) { failure = "gearwright-rift-dimension"; return false; }
         foreach (var cell in Cells)
         {

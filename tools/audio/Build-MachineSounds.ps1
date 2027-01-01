@@ -1,13 +1,19 @@
 param([switch]$Verify, [string]$VintageStoryPath = '')
 
 $ErrorActionPreference = 'Stop'
-$soundScript = Join-Path $PSScriptRoot 'machine_sound_assets.py'
 if ($Verify) {
-    & python $soundScript '--verify'
+    $soundArgs = @('--verify')
 } else {
     . (Join-Path $PSScriptRoot '../Common.ps1')
     $soundGamePath = Find-VintageStoryInstall -RequestedPath $VintageStoryPath
-    if (-not $soundGamePath) { throw 'Installed Vintage Story water sources are required to build irrigation audio.' }
-    & python $soundScript '--build' '--game-assets' (Join-Path $soundGamePath 'assets')
+    if (-not $soundGamePath) { throw 'Installed Vintage Story recordings are required to build the machine audio.' }
+    $soundArgs = @('--build', '--game-assets', (Join-Path $soundGamePath 'assets'))
 }
-if ($LASTEXITCODE -ne 0) { throw 'Machine sound asset generation or verification failed.' }
+foreach ($family in 'machine', 'cartography', 'worldspike') {
+    & python (Join-Path $PSScriptRoot ($family + '_sound_assets.py')) @soundArgs
+    if ($LASTEXITCODE -ne 0) { throw "Sound generation or verification failed for $family." }
+}
+[string[]]$bellArgs = @()
+if (-not $Verify) { $bellArgs = @('--build') }
+& python (Join-Path $PSScriptRoot 'flywheel_bell.py') @bellArgs
+if ($LASTEXITCODE -ne 0) { throw 'Flywheel bell generation or verification failed.' }

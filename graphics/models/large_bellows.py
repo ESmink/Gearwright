@@ -3,6 +3,7 @@
 Only Gearwright attachment geometry is emitted. The body stays a game asset.
 """
 from dataclasses import replace
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage, Vec3
 from graphics.review.large_bellows import candidate_shape
 from graphics.models.parts.large_bellows_motion import TOP_ROCKER, TOP_OUTPUT, LOWER_OUTPUT
@@ -52,4 +53,4 @@ def build():
     package = ModelPackage('large_bellows')
     for top in (False, True):
         package.shape(mechanism(top), f'assets/gearwright/shapes/block/large-bellows-{("top" if top else "bottom")}.json')
-    return package
+    return finish_workshop(package)

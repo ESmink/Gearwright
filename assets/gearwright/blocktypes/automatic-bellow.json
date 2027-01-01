@@ -10,6 +10,7 @@
     { "code": "side", "states": ["north", "east", "south", "west"] }
   ],
   "behaviors": [{ "name": "UnstableFalling" }],
+  "shapeInventory": { "base": "game:block/wood/mechanics/bellowslarge" },
   "shapeByType": {
     "*-north": { "base": "game:block/wood/mechanics/bellowslarge", "rotateY": 270 },
     "*-east": { "base": "game:block/wood/mechanics/bellowslarge", "rotateY": 180 },
@@ -56,7 +57,12 @@
   "heldTpIdleAnimation": "holdunderarm",
   "heldRightReadyAnimation": "heldblockready",
   "heldTpUseAnimation": "twohandplaceblock",
-  "guiTransform": { "scale": 1.39 },
+  "guiTransform": {
+    "origin": { "x": 0.89, "y": 0.064, "z": 0.5 },
+    "translation": { "x": -1.7, "y": 2.8, "z": 0 },
+    "rotation": { "x": -18, "y": -28, "z": 0 },
+    "scale": 0.74
+  },
   "tpHandTransform": {
     "translation": { "x": -1.6, "y": -0.65, "z": -0.75 },
     "rotation": { "x": 3, "y": -101, "z": 88 },

@@ -21,8 +21,46 @@ internal static class MechanicalAudioFixture
         check(MachineMotionAudio.Speed(.3, 1) == 0 && MachineMotionAudio.Gain(double.NaN) == 0 &&
             MachineMotionAudio.Speed(double.NaN, .1f) == 0,
             "Long frames and malformed motion rebase audio instead of replaying missed work");
-        Contacts(check); Pump(check); Transmission(check);
+        Contacts(check); Shaft(check); Pump(check); Transmission(check); Workshop(check);
         OverrunningTransmissionFixture.Run(check);
+    }
+
+    private static void Workshop(Action<bool, string> check)
+    {
+        var stroke = new StrokeCrossing();
+        check(!stroke.Advance(.05f, true, .20, .25) && stroke.Advance(.05f, true, .26, .25) &&
+            !stroke.Advance(.05f, true, .26, .25) && !stroke.Advance(.05f, true, .23, .25),
+            "The washing deck sounds on reversal and rejects a stall or chatter about the same reversal");
+        check(!stroke.Advance(.1f, false, .82, .25) && !stroke.Advance(.1f, true, .80, .25) &&
+            stroke.Advance(.1f, true, .72, .25) && !stroke.Advance(.4f, true, .20, .25) &&
+            !stroke.Advance(.1f, true, .26, .25),
+            "Dry work and long frames rebase the deck without losing reverse crossings");
+        stroke = default;
+        check(!stroke.Advance(.05f, true, .96, 0) && stroke.Advance(.05f, true, .01, 0) &&
+            !stroke.Advance(.05f, false, .56, 0) && !stroke.Advance(.05f, true, double.NaN, 0),
+            "The paddle pair crosses the shaft wrap once and stays quiet without active stirring");
+        int seats = 0, gears = 0;
+        for (int i = 1; i <= 960; i++)
+        {
+            var cue = ComparatorAudio.Crossings((i - 1) / 960d, i / 960d, .02f);
+            if (cue.Seat) seats++;
+            if (cue.Gear) gears++;
+        }
+        check(seats == 2 && gears == 17 && ComparatorAudio.SpindleTurns(86) == 3 &&
+            ComparatorAudio.Crossings(.12, .12, .05f) == default &&
+            ComparatorAudio.Crossings(.12, .90, .05f) == default &&
+            ComparatorAudio.Crossings(.12, .13, .5f) == default,
+            "Comparator follows three spindle turns, merging the final gear contact with brake release and skipping late work");
+        var rig = new AudioRig();
+        using var wash = new LocalMachineContacts(rig.Api, new BlockPos(0, 0, 0), "wash-stroke");
+        wash.UpdateAtDistance(.1f, 2.1);
+        wash.Trigger();
+        wash.UpdateAtDistance(.1f, 1);
+        check(rig.Voices.Count == 0, "Entering range never replays missed wash strokes");
+        wash.Trigger();
+        wash.UpdateAtDistance(.1f, 2);
+        check(rig.Started.Count == 1 && rig.Started[0].Disposed && rig.Started[0].Parameters.Range == 2,
+            "Only the next wash stroke sounds and leaving two blocks releases it");
     }
 
     private static void Contacts(Action<bool, string> check)
@@ -57,6 +95,42 @@ internal static class MechanicalAudioFixture
         check(rig.Voices.Count - initial == 9, "Disposal releases a contact source budget for waiting machinery");
         foreach (var source in sources) source.Dispose();
         check(rig.Voices.All(v => v.Disposed), "Unloaded machines release all loop and contact resources");
+    }
+
+    private static void Shaft(Action<bool, string> check)
+    {
+        foreach (var (loop, cue, offset) in new[] {
+            ("flywheel", "flywheel-hub", 0d), ("bellows", "bellows-link", 0d),
+            ("steam-drive", "piston-return", .25)
+        })
+        {
+            var rig = new AudioRig();
+            var drive = new object();
+            using var sound = new ShaftMotionSound(rig.Api, new BlockPos(0, 0, 0), loop, cue, offset);
+            void Step(double turns, double distance = 1.5, float dt = .1f) =>
+                sound.UpdateAtDistance(dt, drive, (turns + offset) * Math.Tau, .8, distance);
+            Step(-.02);
+            Step(-.02);
+            check(rig.Voices.Count == 0, cue + " has no idle or initial contact");
+            Step(.02);
+            Step(.12);
+            Step(.23);
+            Step(.12);
+            Step(-.02);
+            var strokes = rig.Started.Where(v => v.Cue.StartsWith(cue)).ToArray();
+            check(strokes.Length == 2 && strokes[0] != strokes[1] &&
+                strokes.All(v => v.MaximumGain > .15f && v.Parameters.Range == 2) &&
+                rig.Started.Single(v => v.Cue == loop).MaximumGain > .06f,
+                cue + " follows forward and reverse travel at head height over a softer running layer");
+            Step(-.02);
+            Step(.02, dt: .5f);
+            drive = new object();
+            Step(-.02);
+            Step(.02, 2);
+            Step(.03);
+            check(rig.Started.Count(v => v.Cue.StartsWith(cue)) == 2 && rig.Voices.All(v => v.Disposed),
+                cue + " skips stalls, long frames, reconnects and travel outside two blocks");
+        }
     }
 
     private static void Pump(Action<bool, string> check)

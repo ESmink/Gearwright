@@ -347,9 +347,11 @@ public sealed partial class HydraulicNetworkSystem : ModSystem
         double[] strongestFlow = new double[count];
         BlockFacing?[] flowDirections = new BlockFacing?[count];
         double[] lastConsumerHours = pipes.Select(pipe => pipe.LastSimulationTotalHours).ToArray();
+        double[]? spray = null;
         bool boundaryMismatch = false;
         bool gasContainerBlocked = false;
 
+        double now = sapi.World.Calendar.TotalHours;
         for (int i = 0; i < count; i++)
         {
             BlockEntityFluidPipe pipe = pipes[i];
@@ -361,6 +363,21 @@ public sealed partial class HydraulicNetworkSystem : ModSystem
                 ? pipe.ContentTemperatureC
                 : PipeContent.DefaultTemperatureC(contentCode);
             energies[i] = amounts[i] * temperatures[i];
+
+            // Debit spray before the solve so the rest of the line can
+            // replenish each head. A one-second lump can exhaust all the
+            // compressed water and make a flowing pump appear stalled.
+            if (!pipe.HasSprinkler) continue;
+            double elapsed = lastConsumerHours[i] < 0 ? 0 : Math.Clamp(now - lastConsumerHours[i], 0, MaximumCatchUpHours);
+            lastConsumerHours[i] = now;
+            if (phase != PipeContentPhase.Liquid || amounts[i] <= EmptyEpsilonLitres) continue;
+            double pressure = HydraulicMath.StoredPressure(amounts[i], temperatures[i], phase, pipe.DrivenSuctionKPa);
+            double consumed = Math.Min(amounts[i], HydraulicMath.LitresPerDayPerConsumer(pressure) * elapsed / 24);
+            if (consumed <= 0) continue;
+            (spray ??= new double[count])[i] = pressure;
+            RemoveAmount(i, consumed, amounts, energies, temperatures);
+            RecordFlow(i, consumed / Math.Max(SimulationStepSeconds, elapsed * 3600), BlockFacing.DOWN,
+                throughputs, strongestFlow, flowDirections);
         }
 
         if (!SolvePressureFlow(pipes, pipeByPosition, reciprocatingPorts, creativeSources,
@@ -370,29 +387,23 @@ public sealed partial class HydraulicNetworkSystem : ModSystem
             PauseComponent(component, "flow-solving");
             return;
         }
-        double now = sapi.World.Calendar.TotalHours;
         if (runConsumers)
         {
             for (int i = 0; i < count; i++)
             {
                 BlockEntityFluidPipe pipe = pipes[i];
-                bool sprinkler = pipe.HasSprinkler;
-                bool irrigator = pipe is BlockEntityIrrigatorPipe;
-                if (!sprinkler && !irrigator) continue;
+                if (pipe is not BlockEntityIrrigatorPipe || pipe.HasSprinkler) continue;
                 double elapsed = pipe.LastSimulationTotalHours < 0
                     ? 0
                     : Math.Clamp(now - pipe.LastSimulationTotalHours, 0, MaximumCatchUpHours);
                 lastConsumerHours[i] = now;
                 if (phase != PipeContentPhase.Liquid || amounts[i] <= EmptyEpsilonLitres) continue;
-                double litresPerDay = sprinkler
-                    ? HydraulicMath.LitresPerDayPerConsumer(stepPressures[i])
-                    : HydraulicMath.IrrigatorLitresPerDay(stepPressures[i]);
+                double litresPerDay = HydraulicMath.IrrigatorLitresPerDay(stepPressures[i]);
                 double wanted = litresPerDay * elapsed / 24;
                 double consumed = Math.Min(wanted, amounts[i]);
                 if (consumed <= EmptyEpsilonLitres) continue;
                 RemoveAmount(i, consumed, amounts, energies, temperatures);
-                if (sprinkler) ApplySprinkler(pipe, contentCode, stepPressures[i]);
-                else ApplyIrrigator((BlockEntityIrrigatorPipe)pipe, contentCode, stepPressures[i]);
+                ApplyIrrigator((BlockEntityIrrigatorPipe)pipe, contentCode, stepPressures[i]);
                 RecordFlow(i, consumed / Math.Max(SimulationStepSeconds, elapsed * 3600), BlockFacing.DOWN,
                     throughputs, strongestFlow, flowDirections);
             }
@@ -415,9 +426,19 @@ public sealed partial class HydraulicNetworkSystem : ModSystem
                 amounts[i] = 0;
                 temperatures[i] = PipeContent.DefaultTemperatureC(contentCode);
             }
-            // Commit this derived cache only after every pipe has read the
-            // previous step. Baseline bias and gravity never seed driven suction.
-            stepPressures[i] = HydraulicMath.StoredPressure(amounts[i], temperatures[i], phase, pipes[i].DrivenSuctionKPa);
+            // Scan farmland once per second even though the heads draw on
+            // every hydraulic step. Keep coverage through a brief intake stroke.
+            var pipe = pipes[i];
+            if (pipe.SprayPressureKPa > 0 && (!pipe.HasSprinkler || !contentCode.Equals(pipe.CurrentContentCode)))
+                pipe.SprayPressureKPa = 0;
+            if (spray != null) pipe.SprayPressureKPa = Math.Max(pipe.SprayPressureKPa, spray[i]);
+            if (runConsumers && pipe.SprayPressureKPa > 0)
+            {
+                ApplySprinkler(pipe, contentCode, pipe.SprayPressureKPa);
+                pipe.SprayPressureKPa = 0;
+            }
+            // Commit the pressure cache after the shared solve and consumption.
+            stepPressures[i] = HydraulicMath.StoredPressure(amounts[i], temperatures[i], phase, pipe.DrivenSuctionKPa);
             pipes[i].ApplySimulationState(
                 networkEmpty ? null : contentCode,
                 // A dry, known-content run still carries suction to its source.
@@ -535,6 +556,7 @@ public sealed partial class HydraulicNetworkSystem : ModSystem
             if (node is BlockEntityFluidPipe pipe)
             {
                 pipe.DrivenSuctionKPa = 0;
+                pipe.SprayPressureKPa = 0;
                 pipe.ApplySimulationState(
                     pipe.CurrentContentCode, pipe.ContentAmountLitres, pipe.ContentTemperatureC,
                     pipe.CurrentPressure, status, null, 0, noNozzleFlow, pipe.LastSimulationTotalHours);

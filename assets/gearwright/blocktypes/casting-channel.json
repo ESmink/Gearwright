@@ -62,7 +62,7 @@
       "base": "game:block/clay/brick/fire3"
     },
     "iron": {
-      "base": "game:block/metal/sheet-plain/iron2"
+      "base": "gearwright:block/forged-iron"
     },
     "bronze": {
       "base": "game:block/metal/sheet/tinbronze1"
@@ -87,7 +87,7 @@
     "handbook": {
       "include": true,
       "groupBy": [
-        "casting-channel-{style}-*"
+        "casting-channel-*"
       ],
       "extraSections": [
         {
@@ -99,10 +99,10 @@
   },
   "creativeinventory": {
     "general": [
-      "*-north"
+      "*-gutter-north"
     ],
     "gearwright": [
-      "*-north"
+      "*-gutter-north"
     ]
   },
   "blockmaterial": "Ceramic",
@@ -138,7 +138,7 @@
     "*-fork-*": [
       {
         "type": "block",
-        "code": "gearwright:casting-channel-fork-north"
+        "code": "gearwright:casting-channel-gutter-north"
       }
     ]
   }

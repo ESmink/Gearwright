@@ -25,8 +25,9 @@
   },
   "shapeInventory": { "base": "gearwright:block/cartography-table-inventory" },
   "textures": {
-    "oak": { "base": "game:block/wood/planks/oak1" },
-    "brass": { "base": "game:block/metal/plate/brass" },
+    "planed": { "base": "gearwright:block/planed-timber" },
+    "oak": { "base": "gearwright:block/oiled-timber" },
+    "brass": { "base": "gearwright:block/brushed-brass" },
     "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
     "temporal": { "base": "game:item/resource/temporalgear" },
     "chart": { "base": "game:item/lore/item-paper-blank" },
@@ -60,9 +61,10 @@
   },
   "heldTpIdleAnimation": "holdbothhandslarge",
   "guiTransform": {
-    "translation": { "x": -0.25, "y": -0.25, "z": 0 },
-    "rotation": { "x": -15, "y": -30, "z": 0 },
-    "scale": 0.6
+    "origin": { "x": 1, "y": 0.92, "z": 0.51 },
+    "translation": { "x": -1.1, "y": -2.5, "z": 0 },
+    "rotation": { "x": -16, "y": -30, "z": 0 },
+    "scale": 0.7
   },
   "tpHandTransform": {
     "translation": { "x": -0.5, "y": -0.5, "z": -0.2 },

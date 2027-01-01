@@ -1,0 +1,27 @@
+[
+  {
+    "ingredientPattern": "SIS,ALA,OBO",
+    "ingredients": {
+      "A": { "type": "block", "code": "game:woodenaxle-ud" },
+      "O": { "type": "block", "code": "game:debarkedlog-oak-ud" },
+      "I": { "type": "item", "code": "game:metalplate-iron" },
+      "B": { "type": "item", "code": "game:metalplate-tinbronze" },
+      "S": { "type": "item", "code": "game:stone-basalt" },
+      "L": { "type": "item", "code": "game:leather-normal-plain", "quantity": 2 }
+    },
+    "width": 3, "height": 3,
+    "output": { "type": "block", "code": "gearwright:timberdrive-roller-north" }
+  },
+  {
+    "ingredientPattern": "LLL,ABA,OIO",
+    "ingredients": {
+      "A": { "type": "block", "code": "game:woodenaxle-ud" },
+      "O": { "type": "block", "code": "game:debarkedlog-oak-ud" },
+      "I": { "type": "item", "code": "game:metalplate-iron" },
+      "B": { "type": "item", "code": "game:metalplate-tinbronze" },
+      "L": { "type": "item", "code": "game:leather-normal-plain" }
+    },
+    "width": 3, "height": 3,
+    "output": { "type": "block", "code": "gearwright:timberdrive-belt-north" }
+  }
+]

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Gearwright.Audio;
 using Gearwright.Cartography;
 using Gearwright.Hydraulics;
 using Gearwright.Mechanics;
@@ -21,9 +22,12 @@ public sealed class RiftMachine : BlockEntity, IHydraulicNetworkNode
     private readonly HashSet<BlockPos> work = new();
     private RiftWorkshopSystem? workshop;
     private RiftMachineRenderer? renderer;
+    private WorkshopCue fieldCue;
     private ITreeAttribute? frozen;
     private BlockRiftMachine Machine => (BlockRiftMachine)Block;
     internal bool Generator => Machine.Generator;
+    internal bool Creative => Machine.Creative;
+    internal double Opening => Creative ? frozen == null && !State.Broken ? 1 : 0 : State.Fraction;
     internal BlockFacing Front => Machine.Front;
     internal Vec3d Aperture => CartographyTableGeometry.Transform(Front.Index, new(18.25/16,18.25/16,6.35/16)).Add(Pos.X,Pos.Y,Pos.Z);
     internal RiftState State { get; private set; } = new();
@@ -31,7 +35,8 @@ public sealed class RiftMachine : BlockEntity, IHydraulicNetworkNode
     internal int Forks { get; private set; }
     internal int Consumers { get; private set; }
     internal bool Running => Rpm != 0 && frozen == null;
-    internal bool Supplying => Running && State.Open && Forks >= RiftState.Required && Math.Abs(Rpm) >= RiftState.MinimumRpm;
+    internal bool Supplying => Creative ? Opening > 0 && Assembled() :
+        Running && State.Open && Forks >= RiftState.Required && Math.Abs(Rpm) >= RiftState.MinimumRpm;
     public BlockPos Position => Pos;
 
     public RiftMachine() => load = new(this, .04f);
@@ -88,25 +93,34 @@ public sealed class RiftMachine : BlockEntity, IHydraulicNetworkNode
         MarkDirty(changed);
     }
 
-    private float ShaftSpeed()
+    internal BEBehaviorMPBase? Shaft()
     {
         var at = Pos.AddCopy(Front.Opposite);
         var access = Api.World.BlockAccessor;
-        if (Assembled() && Accessible(at) && access.GetBlock(at) is BlockAxle axle && axle.IsOrientedTo(Front) &&
-            access.GetBlockEntity(at)?.GetBehavior<BEBehaviorMPBase>() is { Network: { Valid: true, fullyLoaded: true } net } drive &&
-            net.nodes.TryGetValue(at, out var node) && ReferenceEquals(node,drive) &&
+        return Accessible(at) && access.GetBlock(at) is BlockAxle axle && axle.IsOrientedTo(Front)
+            ? access.GetBlockEntity(at)?.GetBehavior<BEBehaviorMPBase>() : null;
+    }
+
+    private float ShaftSpeed()
+    {
+        if (Assembled() && Shaft() is { Network: { Valid: true, fullyLoaded: true } net } drive &&
+            net.nodes.TryGetValue(Pos.AddCopy(Front.Opposite), out var node) && ReferenceEquals(node,drive) &&
             float.IsFinite(net.Speed) && float.IsFinite(drive.GearedRatio) && load.Attach(net))
         {
             load.GearedRatio = Math.Abs(drive.GearedRatio);
             var rear = Front.Opposite.Normali;
             int sign = drive.AxisSign is { Length: 3 } a && a[0]*rear.X + a[2]*rear.Z < 0 ? -1 : 1;
-            return (float)(net.Speed * (double)drive.GearedRatio * sign * 300 / Math.Tau);
+            return (float)(net.Speed * (double)drive.GearedRatio * sign *
+                (drive.IsRotationReversed() ? -1 : 1) * 300 / Math.Tau);
         }
         load.LeaveNetwork();
         return 0;
     }
 
-    internal void Draw(BlockPos consumer) => work.Add(consumer.Copy());
+    internal void Draw(BlockPos consumer)
+    {
+        if (!Creative) work.Add(consumer.Copy());
+    }
 
     internal void Drive(float seconds, int count)
     {
@@ -114,7 +128,9 @@ public sealed class RiftMachine : BlockEntity, IHydraulicNetworkNode
         var before = (Rpm, Forks, Consumers, State.Turns, State.Shortage);
         Rpm = ShaftSpeed();
         Forks = count;
+        bool wasOpen = State.Open;
         if (State.Advance(Rpm, count, seconds)) { Breach(); return; }
+        if (!wasOpen && State.Open) fieldCue.Play(Api.World, Pos.UpCopy(), "rift-open", 3000);
         Consumers = Supplying ? work.Count : 0;
         work.Clear();
         load.WorkResistance = Consumers * .04f;
@@ -124,7 +140,7 @@ public sealed class RiftMachine : BlockEntity, IHydraulicNetworkNode
     internal bool InterceptBreak()
     {
         if (frozen != null) return true;
-        if (!Generator || State.Turns <= 0) return false;
+        if (Creative || !Generator || State.Turns <= 0) return false;
         if (Api.Side == EnumAppSide.Server && State.BreakOpen()) Breach();
         return true;
     }
@@ -134,6 +150,7 @@ public sealed class RiftMachine : BlockEntity, IHydraulicNetworkNode
         Disconnect();
         MarkDirty(true);
         workshop!.Breach(this);
+        fieldCue.Play(Api.World, Pos.UpCopy(), "rift-breach");
     }
 
     private void Disconnect()
@@ -188,6 +205,7 @@ public sealed class RiftMachine : BlockEntity, IHydraulicNetworkNode
             return;
         }
         if (State.Broken) { text.AppendLine(Lang.Get("gearwright:rift-wreck")); return; }
+        if (Creative) { text.AppendLine(Lang.Get("gearwright:rift-creative")); return; }
         text.AppendLine(Lang.Get("gearwright:rift-drive", Math.Abs(Rpm), State.Fraction * 100, Forks));
         var status = Supplying ? "live" : Math.Abs(Rpm) < RiftState.MinimumRpm ? State.Turns > 0 ? "closing" : "idle" :
             State.Open ? "danger" : "forming";

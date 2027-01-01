@@ -169,7 +169,9 @@ public sealed class JonasComparator : FoundryEntity
     {
         if (!Writable) { text.AppendLine(Lang.Get("gearwright:jonas-readonly")); return; }
         if (Pattern.Length>0) text.AppendLine(Lang.Get("gearwright:item-jonas-pattern-"+Pattern));
-        text.AppendLine(Lang.Get("gearwright:jonas-"+status,(int)(Progress*100)));
+        text.AppendLine(status=="blank"
+            ? Lang.Get("gearwright:jonas-blank", Lang.Get("gearwright:item-jonas-blank-"+Pattern))
+            : Lang.Get("gearwright:jonas-"+status,(int)(Progress*100)));
     }
     public override bool OnTesselation(ITerrainMeshPool pool,ITesselatorAPI tess) =>
         renderer!=null && Pattern.Length!=0;

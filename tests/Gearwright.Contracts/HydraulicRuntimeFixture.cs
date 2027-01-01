@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using Gearwright.Hydraulics;
 using Gearwright.Mechanics;
+using Gearwright.Rifts;
+using Vintagestory.API.Util;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -36,9 +38,10 @@ internal static class HydraulicRuntimeFixture
             _ => null
         });
         var calendar = Stub.Create<IGameCalendar>((_, _) => null);
+        var claims = Stub.Create<ILandClaimAPI>((m,_)=>m.Name=="TryAccess" ? true : null);
         var world = Stub.Create<IServerWorldAccessor>((method, _) => method.Name switch
         {
-            "get_BlockAccessor" => accessor, "get_Logger" => logger,
+            "get_BlockAccessor" => accessor, "get_Logger" => logger, "get_Claims" => claims,
             "get_Calendar" => calendar, "get_ElapsedMilliseconds" => now, "GetItem" => water, _ => null
         });
         var events = Stub.Create<IServerEventAPI>((method, args) =>
@@ -77,6 +80,40 @@ internal static class HydraulicRuntimeFixture
         }
         try
         {
+            var steamSource = new BlockEntityCreativeFluidPump { Api=api,Pos=new(0,1,0) };
+            PumpRuntimeFixture.Set(steamSource,"Block",new BlockCreativeFluidPump { Code=new("gearwright:creative-fluid-pump") });
+            var player = Stub.Create<IServerPlayer>((_,_)=>null);
+            void Configure(double pressure) => steamSource.OnReceivedClientPacket(player,2101,
+                SerializerUtil.Serialize(new BlockEntityCreativeFluidPump.CreativePumpPacket {
+                    ContentCode=HydraulicCodes.Steam, Pressure=pressure }));
+            Configure(100);
+            Configure(double.NaN);
+            var steamSave = new TreeAttribute();
+            steamSource.ToTreeAttributes(steamSave);
+            steamSource.FromTreeAttributes(steamSave,world);
+            check(PipeContent.IsSteam(steamSource.GetOffer().ContentCode) && steamSource.GetOffer().Pressure==100 &&
+                steamSource.ConfiguredTemperatureC==100,"The creative steam setting survives a reload and ignores invalid pressure");
+            entities[steamSource.Pos]=steamSource;
+            system.Register(steamSource);
+            var steamLine = Pipe(1,1,0,"",BlockFacing.WEST,BlockFacing.EAST);
+            var fork = new RiftMachine { Api=api,Pos=new(2,1,0) };
+            var forkBlock = new BlockRiftMachine { Code=new("gearwright:rift-stabilizer-east"),
+                Variant=new(new Dictionary<string,string>{{"facing","east"}}) };
+            PumpRuntimeFixture.Set(fork,"Block",forkBlock);
+            entities[fork.Pos] = fork;
+            blocks[fork.Pos]=forkBlock;
+            blocks[fork.Pos.UpCopy()]=new BlockMultiblock { OffsetInv=new Vec3i(0,-1,0) };
+            for (int i=0;i<200;i++) Step();
+            double supplied = steamLine.ContentAmountLitres;
+            fork.FeedSteam(.25f);
+            check(PipeContent.IsSteam(steamLine.CurrentContentCode) && Math.Abs(steamLine.ContentTemperatureC-100)<.01 &&
+                fork.Running && Math.Abs(supplied-steamLine.ContentAmountLitres-.0625)<1e-6,
+                "A creative source sends 100 C steam through a copper pipe to a working stabilizer");
+            Configure(0);
+            check(steamSource.GetOffer().Pressure==0,"Zero pressure switches off the creative steam supply");
+            system.Unregister(steamSource);
+            Clear();
+
             var upper = Pipe(0, 1, 8, "game:waterportion", BlockFacing.DOWN);
             var lower = Pipe(0, 0, 2, "game:waterportion", BlockFacing.UP);
             Step();

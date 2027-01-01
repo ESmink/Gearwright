@@ -234,7 +234,14 @@ public sealed partial class HydraulicNetworkSystem
             pipes[i].DrivenSuctionKPa = suction[i];
         }
         foreach (var port in ports)
-            port.Pump.SetTransferPort(port.PumpFace, pipes[port.PipeIndex], pressures[port.PipeIndex]);
+        {
+            // A pressure stroke can pause while the full receiver feeds the
+            // rest of the line. Count only a measured drop in its inventory,
+            // never the pump's own delivery or a cached throughput reading.
+            int i = port.PipeIndex;
+            port.Pump.SetTransferPort(port.PumpFace, pipes[i], pressures[i],
+                amounts[i] < pipes[i].ContentAmountLitres - .001*SimulationStepSeconds);
+        }
         return true;
     }
 }

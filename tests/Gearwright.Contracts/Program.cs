@@ -30,7 +30,9 @@ internal static class Program
         }
         if (args.Contains("--foundry")) { FoundryFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Contains("--bloomery")) { BloomeryFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--hydraulics")) { HydraulicRuntimeFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Contains("--rift")) { RiftFixture.Run(Check); return failures == 0 ? 0 : 1; }
+        if (args.Contains("--reserve")) { ShaftReserveFixture.Run(Check); PumpRuntimeFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Contains("--vat")) { ProcessVatFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Contains("--wash")) { ShakingTableFixture.Run(Check); return failures == 0 ? 0 : 1; }
         if (args.Contains("--steam")) { SteamWorkshopFixture.Run(Check); return failures == 0 ? 0 : 1; }
@@ -68,6 +70,7 @@ internal static class Program
         PlacementPreviewFixture.Run(Check);
         BloomeryFixture.Run(Check);
         RiftFixture.Run(Check);
+        ShaftReserveFixture.Run(Check);
         LiquidFuelBurnerFixture.Run(Check);
         SteamWorkshopFixture.Run(Check);
         ModelPoseFixture.Run(Check);

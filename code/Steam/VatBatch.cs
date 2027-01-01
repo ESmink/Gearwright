@@ -5,33 +5,34 @@ using Vintagestory.API.Datastructures;
 namespace Gearwright.Steam;
 
 // Liquid quantities use the base game's 100 portions per litre.
-internal sealed record VatRecipe(string Surface, int Ingredients, int Water, int Turns, bool Heated,
+internal sealed record VatRecipe(string Surface, int Ingredients, int Turns, bool Heated,
     int RestHours, string Product, int Yield, bool Liquid = false)
 {
     internal static VatRecipe? For(string code)
     {
-        if (code == "game:rot") return new("mash", 16, 400, 12, true, 48, "gearwright:fertilizer-mash", 4);
+        if (code == "game:rot") return new("mash", 16, 12, true, 48, "gearwright:fertilizer-mash", 4);
         if (code.StartsWith("game:pressedmash-", StringComparison.Ordinal))
-            return new("mash", 8, 400, 12, true, 48, "gearwright:fertilizer-mash", 2);
-        if (code == "game:flaxfibers") return new("pulp", 16, 800, 24, true, 0, "game:pulp-linen", 4);
+            return new("mash", 8, 12, true, 48, "gearwright:fertilizer-mash", 2);
+        if (code == "game:flaxfibers") return new("pulp", 16, 24, true, 0, "game:pulp-linen", 4);
         if (code == "game:grain-sunflower") return Biofuel("grain", 12);
         if (code == "game:grain-flax") return Biofuel("grain", 8);
         if (code == "game:vegetable-parsnip") return Biofuel("pulp", 12);
         if (code is "game:grain-spelt" or "game:grain-rye" or "game:grain-rice" or "game:grain-amaranth")
-            return new("grain", 10, 1000, 20, true, 168, "game:ciderportion-" + code["game:grain-".Length..], 200, true);
+            return new("grain", 10, 20, true, 168, "game:ciderportion-" + code["game:grain-".Length..], 200, true);
         if (!code.StartsWith("game:fruit-", StringComparison.Ordinal)) return null;
         string fruit = code["game:fruit-".Length..];
         if (fruit is "redapple" or "yellowapple" or "pinkapple") fruit = "apple";
-        return new("fruit", 8, 0, 10, false, 168, "game:ciderportion-" + fruit, 200, true);
+        return new("fruit", 8, 10, false, 168, "game:ciderportion-" + fruit, 200, true);
     }
 
     private static VatRecipe Biofuel(string surface, int ingredients) =>
-        new(surface, ingredients, 400, 16, true, 0, LiquidFuelBurner.Biofuel, 200, true);
+        new(surface, ingredients, 16, true, 0, LiquidFuelBurner.Biofuel, 200, true);
 }
 
 internal sealed class VatBatch
 {
     internal const string Key = "gearwrightProcessVat";
+    private const int CurrentSchema = 2;
     private ITreeAttribute template = new TreeAttribute();
     public string Ingredient { get; private set; } = "";
     public ITreeAttribute Attributes { get; private set; } = new TreeAttribute();
@@ -41,12 +42,11 @@ internal sealed class VatBatch
     public double Turns { get; private set; }
     public double RestUntil { get; private set; } = -1;
     public int Remaining { get; private set; }
-    public bool Full => Recipe != null && Count == Recipe.Ingredients && Water == Recipe.Water;
+    public bool Full => Recipe != null && Count == Recipe.Ingredients;
     public bool Locked => RestUntil >= 0 || Remaining > 0;
     public bool Empty => Count == 0 && Water == 0 && Remaining == 0;
     public double FillFraction => Recipe == null ? 0 : Remaining > 0 ? (double)Remaining / Recipe.Yield :
-        Recipe.Water == 0 ? (double)Count / Recipe.Ingredients :
-        ((double)Count / Recipe.Ingredients + (double)Water / Recipe.Water) / 2;
+        (double)Count / Recipe.Ingredients;
 
     public void Store(ItemStack supplied, VatRecipe recipe)
     {
@@ -55,7 +55,7 @@ internal sealed class VatBatch
         Recipe = recipe;
         Count = supplied.StackSize;
     }
-    public void ChangeWater(int portions) { Water += portions; Turns = 0; }
+    public void DrainWater(int portions) => Water -= portions;
     public void RemoveIngredients(int amount)
     {
         Count -= amount;
@@ -75,7 +75,7 @@ internal sealed class VatBatch
         if (RestUntil < 0 || !double.IsFinite(now) || now < RestUntil) return;
         Remaining = Recipe!.Yield;
         RestUntil = -1;
-        Count = Water = 0;
+        Count = 0;
         Turns = 0;
         Attributes = new TreeAttribute();
     }
@@ -93,7 +93,7 @@ internal sealed class VatBatch
     public ITreeAttribute Write()
     {
         var doc = template.Clone();
-        doc.SetInt("schemaVersion", 1);
+        doc.SetInt("schemaVersion", CurrentSchema);
         doc.SetString("ingredient", Ingredient);
         doc["ingredientAttributes"] = Attributes.Clone();
         doc.SetInt("count", Count);
@@ -106,7 +106,7 @@ internal sealed class VatBatch
     public static VatBatch? Read(IAttribute? source, IWorldAccessor world)
     {
         if (source == null) return new();
-        if (source is not ITreeAttribute doc || doc["schemaVersion"] is not IntAttribute { value: 1 } ||
+        if (source is not ITreeAttribute doc || doc["schemaVersion"] is not IntAttribute { value: 1 or CurrentSchema } schema ||
             doc["ingredient"] is not StringAttribute name || name.value == null ||
             doc["ingredientAttributes"] is not ITreeAttribute attributes || doc["count"] is not IntAttribute count ||
             doc["water"] is not IntAttribute { value: >= 0 and <= 1000 } water ||
@@ -116,13 +116,32 @@ internal sealed class VatBatch
         var recipe = VatRecipe.For(name.value);
         var batch = new VatBatch { template = doc.Clone(), Ingredient = name.value, Attributes = attributes.Clone(),
             Recipe = recipe, Count = count.value, Water = water.value, Turns = turns.value, RestUntil = rest.value, Remaining = output.value };
+        if (schema.value == 1 && !batch.MigrateFromOne()) return null;
         if (name.value == "") return batch.Count == 0 && batch.Turns == 0 && !batch.Locked ? batch : null;
         if (recipe == null || world.GetItem(new AssetLocation(name.value)) == null || world.GetItem(new AssetLocation(recipe.Product)) == null ||
-            batch.Count < 0 || batch.Count > recipe.Ingredients || batch.Water > recipe.Water || batch.Turns > recipe.Turns) return null;
-        if (batch.Remaining > 0) return batch.Remaining <= recipe.Yield && batch.Count == 0 && batch.Water == 0 &&
+            batch.Count < 0 || batch.Count > recipe.Ingredients || batch.Turns > recipe.Turns) return null;
+        if (batch.Remaining > 0) return batch.Remaining <= recipe.Yield && batch.Count == 0 &&
             batch.Turns == 0 && batch.RestUntil == -1 ? batch : null;
         if (batch.Count == 0 || (batch.Turns > 0 && !batch.Full) ||
             (batch.RestUntil >= 0) != (batch.Turns == recipe.Turns) || (batch.RestUntil >= 0 && recipe.RestHours == 0)) return null;
         return batch;
+    }
+
+    // Schema one required the exact water charge before the first turn.
+    // Validate that contract before keeping any water as a recoverable
+    // balance. The new recipe never spends it, even on an already resting batch.
+    private bool MigrateFromOne()
+    {
+        if (Recipe != null)
+        {
+            int charge = Recipe.Product switch {
+                LiquidFuelBurner.Biofuel or "gearwright:fertilizer-mash" => 400,
+                "game:pulp-linen" => 800,
+                _ => Recipe.Heated ? 1000 : 0
+            };
+            if (Water > charge || (Turns > 0 && Water != charge) || (Remaining > 0 && Water != 0)) return false;
+        }
+        template.SetInt("schemaVersion", 2);
+        return true;
     }
 }

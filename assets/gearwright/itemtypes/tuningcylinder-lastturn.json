@@ -1,0 +1,44 @@
+{
+  "code": "tuningcylinder-lastturn",
+  "maxstacksize": 1,
+  "creativeinventory": { "general": ["*"], "items": ["*"], "gearwright": ["*"] },
+  "shape": { "base": "game:block/machine/resonator-cylinder" },
+  "textures": { "color": { "base": "gearwright:block/brushed-brass" } },
+  "attributes": {
+    "isPlayableDisc": true,
+    "musicTrack": "gearwright:music/the-last-turn.ogg",
+    "scrollrackable": true,
+    "onscrollrackTransform": {
+      "translation": { "x": -0.52, "y": -0.28, "z": 0.5 },
+      "rotation": { "x": -47, "y": 5, "z": -95 },
+      "origin": { "x": 0.5, "y": 0.2, "z": 0.5 }
+    },
+    "handbook": {
+      "include": true,
+      "extraSections": [
+        { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-last-turn" }
+      ]
+    }
+  },
+  "behaviors": [
+    { "name": "GroundStorable", "properties": {
+      "layout": "Quadrants", "collisionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.125, "z2": 1 }
+    } }
+  ],
+  "guiTransform": {
+    "translation": { "x": 2, "y": 0, "z": 0 },
+    "rotation": { "x": 147, "y": -14, "z": -31 },
+    "origin": { "x": 0.5, "y": 0.3, "z": 0.5 },
+    "scale": 2.39
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.1, "y": -0.7, "z": -0.7 },
+    "rotation": { "x": 95, "y": -1, "z": -76 },
+    "scale": 0.65
+  },
+  "groundTransform": {
+    "rotation": { "x": 90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0.5, "z": 0.58 },
+    "scale": 4.1
+  }
+}

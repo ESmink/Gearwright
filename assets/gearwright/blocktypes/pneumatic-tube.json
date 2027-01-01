@@ -5,8 +5,10 @@
   "drawtype": "json",
   "shape": { "base": "gearwright:block/pneumatic-straight" },
   "textures": {
-    "copper": { "base": "game:block/metal/sheet/copper1" },
-    "brass": { "base": "game:block/metal/sheet/brass1" },
+    "journal": { "base": "game:block/metal/sheet/tinbronze1" },
+    "shadow": { "base": "gearwright:block/inspection-shadow" },
+    "copper": { "base": "gearwright:block/worked-copper" },
+    "brass": { "base": "gearwright:block/brushed-brass" },
     "glass": { "base": "gearwright:block/inspection-glass" }
   },
   "creativeinventory": { "general": ["*"], "gearwright": ["*"] },

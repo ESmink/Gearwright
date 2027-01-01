@@ -2,13 +2,13 @@
 
 Gearwright is a Vintage Story code mod for gear-driven workshop machinery, material handling, and limited automation. Steam systems move heat rather than serving as compact power generators.
 
-Gearwright targets Vintage Story 1.22.3. Available equipment includes fluid pipes and fittings, irrigation, shaft-driven pumps and bellows, a Small Flywheel, an Overrunning Transmission, and pneumatic item transport with accumulators, glass tubes, senders, receivers and filtering routers. The Potter's Profile Tool is a creative placeholder; the old Gravity Drain is deprecated.
+Gearwright targets Vintage Story 1.22.8. Available equipment includes fluid pipes and fittings, irrigation, shaft-driven pumps and bellows, a Small Flywheel, an Overrunning Transmission, and pneumatic item transport with accumulators, glass tubes, senders, receivers and filtering routers. The Potter's Profile Tool is a creative placeholder; the old Gravity Drain is deprecated.
 
 See the [equipment catalogue](https://github.com/ESmink/Gearwright/wiki/Items-and-Blocks) and [pneumatic transport guide](https://github.com/ESmink/Gearwright/wiki/Pneumatic-Item-Transport) for player instructions. The sections below cover development and releases.
 
 ## Development requirements
 
-- Vintage Story 1.22.3 with `VintagestoryAPI.dll`
+- Vintage Story 1.22.8 with `VintagestoryAPI.dll`
 - .NET 10 SDK
 - PowerShell
 - Python 3.11 or newer on the `python` command, with NumPy 2.x, Pillow 10-12, and PySide6 Essentials for graphics development
@@ -37,8 +37,8 @@ The `indev` tag and release are replaced in place, so they always point to the n
 Before releasing, update the version in `modinfo.json`, `Gearwright.csproj`, and `GearwrightModSystem.ModVersion`, update `CHANGELOG.md`, then run the full checks and commit the result. Create and push the tag:
 
 ```powershell
-git tag -a v0.1.0 -m "Gearwright 0.1.0"
-git push origin v0.1.0
+git tag -a v0.2.0 -m "Gearwright 0.2.0"
+git push origin v0.2.0
 ```
 
 GitHub Actions runs on Windows and downloads the matching official Windows Vintage Story server ZIP. It verifies that the SDK includes native SQLite, runs the project checks and compatibility contracts, builds the mod with the committed runtime graphics, verifies the zip contents, writes a SHA-256 checksum, and attaches both files to a GitHub Release. Local completion checks still rebuild graphics from the full game installation.

@@ -13,6 +13,7 @@ from __future__ import annotations
 from collections import OrderedDict
 import math
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import Animation, ElementRef, Keyframe, ModelPackage, ReviewScene, Shape, Vec3
 from graphics.review.lateral_motion_system import (
     SINGLE_CRANK_THROW,
@@ -260,4 +261,4 @@ def build() -> ModelPackage:
     )
     for phase in (0, 90, 180, 270):
         package.add_scene(_direct_pose_scene(phase))
-    return package
+    return finish_workshop(package)

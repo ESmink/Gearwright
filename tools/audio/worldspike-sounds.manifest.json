@@ -1,295 +1,368 @@
 {
   "schemaVersion": 1,
-  "builderSha256": "b75d820448723f6fff5a0bb9c547a1ebd363ef08feb2462273f8b6909a459751",
-  "source": "Original Gearwright synthesis; no sampled recordings.",
+  "builderSha256": "705a6fe5495a53e55c662264eaf01734bdb670f42894e48c251c59337ccb68b5",
+  "source": "Gearwright composition using original Sound contacts and processed Vintage Story recordings.",
+  "materialSources": {
+    "hide": {
+      "reference": "survival:sounds/block/leather.ogg",
+      "sha256": "a27beb7959dde17e8d88491c3b882221da7514ea9295d12423978db0b4286cf7",
+      "seconds": 0.4153
+    },
+    "press": {
+      "reference": "survival:sounds/held/bookclose1.ogg",
+      "sha256": "962b167525ca682b171f856e0f9d9f55d7997f0aa74653e8a6da0ef12405bb99",
+      "seconds": 0.5657
+    },
+    "flank": {
+      "reference": "survival:sounds/effect/gears.ogg",
+      "sha256": "08f3d452c8c90353603acea00bcfed370669bdf2eb540dc4c0cd49683ffa9f84",
+      "seconds": 3.8757
+    },
+    "switch": {
+      "reference": "survival:sounds/effect/woodswitch.ogg",
+      "sha256": "614d93182f5af8b1d8f1ebf63caad2e025fa77673eb2bff0fd03557627cd1ff7",
+      "seconds": 0.3165
+    },
+    "block": {
+      "reference": "survival:sounds/block/wood-tool.ogg",
+      "sha256": "96c3a422d9e99a3b3ba12389c8a2ceb0fe83528150645122cb22ba0217307b90",
+      "seconds": 0.4359
+    },
+    "frame": {
+      "reference": "survival:sounds/block/planks.ogg",
+      "sha256": "b4ff04001c7fbb9d5fa1ac8ae3b66740a4b9a4214bd24df26d05bd49179426ea",
+      "seconds": 0.2772
+    },
+    "train": {
+      "reference": "survival:sounds/effect/gearbox_turn.ogg",
+      "sha256": "a4b76bf14859ddaa2dd2f1d30cecba2a64cfa6decc4e5c6fb54a15efbdfb0316",
+      "seconds": 5.5
+    },
+    "shell": {
+      "reference": "survival:sounds/block/heavymetal-hit.ogg",
+      "sha256": "80b5c9ae213b86770eef5123f9753e4bff7703bc33fbdad551983a32e1b5099d",
+      "seconds": 2.468
+    },
+    "catches": {
+      "reference": "gearwright:sources/workshop-catches.wav",
+      "sha256": "61934f8895f8bf4ffc29b182c81180c1ba5dbb606880af8fc38811d783404b18",
+      "seconds": 2.56
+    },
+    "stone": {
+      "reference": "survival:sounds/effect/stonecrush.ogg",
+      "sha256": "cac3fa79f775a4e0b76ea780b43a5ab3237426547ad8aa1952c2fc524a6bf46f",
+      "seconds": 0.3686
+    },
+    "grit": {
+      "reference": "survival:sounds/block/gravel.ogg",
+      "sha256": "fac7204a7190baac4ca6f7e3c47d0d12199966844c99581d13b60b9a09750beb",
+      "seconds": 0.3637
+    }
+  },
   "playback": "Finite cues; hoist follows authoritative displacement and stops on stall. No looping bed.",
   "files": {
     "worldspike-selector.ogg": {
       "kind": "informational",
-      "sha256": "92899fc933f8258834e941c5208864ef26ce36c63378a92f1c18d29384807683",
+      "sha256": "05c8a87986b2f650347747b561775c9e6131a6a2bf378fcde17a8d36f09c34ad",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.18
       },
-      "decodedPeak": 0.127821,
-      "decodedRms": 0.029187,
+      "decodedPeak": 0.237952,
+      "decodedRms": 0.028969,
       "character": {
-        "energyAbove1800Hz": 0.000899,
-        "midbandFlatness": 0.102323,
-        "envelopeVariation": 0.535957,
-        "energyAbove6000Hz": 2e-06,
-        "peak50msRms": 0.042911
+        "toneShare": 0.096124,
+        "energyAbove1800Hz": 0.033852,
+        "midbandFlatness": 0.379944,
+        "envelopeVariation": 0.677521,
+        "energyAbove6000Hz": 3e-06,
+        "peak50msRms": 0.047767
       }
     },
     "worldspike-selector-2.ogg": {
       "kind": "informational",
-      "sha256": "316dd6f3e37629bd81be7d838416cbced744fecdb7661ca4006ba7a903f7089a",
+      "sha256": "a43e7d44924d6452ec03938faec2ba8f24a4a469b5e20891dfee9dc1807ff267",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.18
       },
-      "decodedPeak": 0.124074,
-      "decodedRms": 0.024897,
+      "decodedPeak": 0.191556,
+      "decodedRms": 0.028553,
       "character": {
-        "energyAbove1800Hz": 0.001238,
-        "midbandFlatness": 0.087515,
-        "envelopeVariation": 0.569993,
-        "energyAbove6000Hz": 3e-06,
-        "peak50msRms": 0.03872
+        "toneShare": 0.050719,
+        "energyAbove1800Hz": 0.015233,
+        "midbandFlatness": 0.324782,
+        "envelopeVariation": 0.671339,
+        "energyAbove6000Hz": 8e-06,
+        "peak50msRms": 0.045934
       }
     },
     "worldspike-selector-3.ogg": {
       "kind": "informational",
-      "sha256": "86e0e59417392aa64df7071045f73f4e8cfe71563bcb6d530ffc9d7aa326e0dd",
+      "sha256": "eeee274b7ba6ed2e3fb4c128bd279f7096dfd02f897ab6362c51ae5706168487",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.18
       },
-      "decodedPeak": 0.120298,
-      "decodedRms": 0.025168,
+      "decodedPeak": 0.185765,
+      "decodedRms": 0.028916,
       "character": {
-        "energyAbove1800Hz": 0.001789,
-        "midbandFlatness": 0.108436,
-        "envelopeVariation": 0.529532,
-        "energyAbove6000Hz": 3e-06,
-        "peak50msRms": 0.037319
+        "toneShare": 0.036327,
+        "energyAbove1800Hz": 0.02877,
+        "midbandFlatness": 0.374032,
+        "envelopeVariation": 0.63041,
+        "energyAbove6000Hz": 6e-06,
+        "peak50msRms": 0.043814
       }
     },
     "worldspike-selector-4.ogg": {
       "kind": "informational",
-      "sha256": "3c23f76491180a42d5ee882c37013081d2571de5ef033aa3f3e98f01fe37d7e7",
+      "sha256": "40e37b3f5df1c1b2c181aaca3c91e4ef652a4fa10690132f1ce507c583f9d2c5",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.18
       },
-      "decodedPeak": 0.134557,
-      "decodedRms": 0.028154,
+      "decodedPeak": 0.15331,
+      "decodedRms": 0.029069,
       "character": {
-        "energyAbove1800Hz": 0.000863,
-        "midbandFlatness": 0.082715,
-        "envelopeVariation": 0.593287,
-        "energyAbove6000Hz": 2e-06,
-        "peak50msRms": 0.042377
+        "toneShare": 0.073099,
+        "energyAbove1800Hz": 0.031394,
+        "midbandFlatness": 0.327869,
+        "envelopeVariation": 0.633927,
+        "energyAbove6000Hz": 5e-06,
+        "peak50msRms": 0.045277
       }
     },
     "worldspike-hoist.ogg": {
       "kind": "informational",
-      "sha256": "4c1f6578ba29fbc89ed9735a9f6211c8c3d9bd4e45dadb044c03ec1bf678cece",
+      "sha256": "da28c165bae1e758568c4950e5b4d1a93a66b5915bf1fb2520163426c19d53b7",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.32
       },
-      "decodedPeak": 0.13922,
-      "decodedRms": 0.017566,
+      "decodedPeak": 0.21827,
+      "decodedRms": 0.021937,
       "character": {
-        "energyAbove1800Hz": 0.001152,
-        "midbandFlatness": 0.083392,
-        "envelopeVariation": 1.087233,
-        "energyAbove6000Hz": 2e-06,
-        "peak50msRms": 0.040405
+        "toneShare": 0.089045,
+        "energyAbove1800Hz": 0.046531,
+        "midbandFlatness": 0.412382,
+        "envelopeVariation": 1.232876,
+        "energyAbove6000Hz": 1.6e-05,
+        "peak50msRms": 0.051975
       }
     },
     "worldspike-hoist-2.ogg": {
       "kind": "informational",
-      "sha256": "ae18728306893300f46666f8c58eefe1a467053ab0784e71523a3e673756bb42",
+      "sha256": "c5855111d1189be5287a6ef0cb63c629cae52e52db36fc2d6e27811c33306095",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.32
       },
-      "decodedPeak": 0.110599,
-      "decodedRms": 0.014875,
+      "decodedPeak": 0.232936,
+      "decodedRms": 0.021974,
       "character": {
-        "energyAbove1800Hz": 0.001998,
-        "midbandFlatness": 0.110628,
-        "envelopeVariation": 1.068422,
-        "energyAbove6000Hz": 2e-06,
-        "peak50msRms": 0.033952
+        "toneShare": 0.073574,
+        "energyAbove1800Hz": 0.072812,
+        "midbandFlatness": 0.44255,
+        "envelopeVariation": 1.149121,
+        "energyAbove6000Hz": 1.1e-05,
+        "peak50msRms": 0.049715
       }
     },
     "worldspike-hoist-3.ogg": {
       "kind": "informational",
-      "sha256": "57ed0cb17fe08cfc22d4800cf64212504774242fd6935212292dda00ea977dec",
+      "sha256": "b8c73b91301115e6198227b7fdb4651af8ce9fb3ee43df323b17c5581fe3b60a",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.32
       },
-      "decodedPeak": 0.134079,
-      "decodedRms": 0.018531,
+      "decodedPeak": 0.232556,
+      "decodedRms": 0.022189,
       "character": {
-        "energyAbove1800Hz": 0.000947,
-        "midbandFlatness": 0.10288,
-        "envelopeVariation": 1.165049,
-        "energyAbove6000Hz": 1e-06,
-        "peak50msRms": 0.043535
+        "toneShare": 0.091288,
+        "energyAbove1800Hz": 0.044257,
+        "midbandFlatness": 0.317,
+        "envelopeVariation": 1.212696,
+        "energyAbove6000Hz": 1.5e-05,
+        "peak50msRms": 0.052299
       }
     },
     "worldspike-hoist-4.ogg": {
       "kind": "informational",
-      "sha256": "86607d96702407261c6f78038616f27adfe22dd05be7d0f9141c6e541b7a4416",
+      "sha256": "8ae328463516422825b5eaecb6d3363f07070cc52c7b6a213e8418c8a8acfc01",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.32
       },
-      "decodedPeak": 0.120397,
-      "decodedRms": 0.01554,
+      "decodedPeak": 0.22416,
+      "decodedRms": 0.022058,
       "character": {
-        "energyAbove1800Hz": 0.001276,
-        "midbandFlatness": 0.141194,
-        "envelopeVariation": 1.112656,
-        "energyAbove6000Hz": 1e-06,
-        "peak50msRms": 0.035806
+        "toneShare": 0.102559,
+        "energyAbove1800Hz": 0.035683,
+        "midbandFlatness": 0.442199,
+        "envelopeVariation": 1.144595,
+        "energyAbove6000Hz": 9e-06,
+        "peak50msRms": 0.050087
       }
     },
     "worldspike-release.ogg": {
       "kind": "informational",
-      "sha256": "895204c83e4b0b03ea8aaea4d52087931f86b070e7cb789a21c58710e9e2bf2d",
+      "sha256": "559e65ccc4d43ea06c0dbde79ec76cdc860d91a5d6ab5d5de13cce797e4b33b6",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.65
       },
-      "decodedPeak": 0.146276,
-      "decodedRms": 0.01872,
+      "decodedPeak": 0.250911,
+      "decodedRms": 0.024744,
       "character": {
-        "energyAbove1800Hz": 0.001064,
-        "midbandFlatness": 0.119707,
-        "envelopeVariation": 0.879865,
-        "energyAbove6000Hz": 3e-06,
-        "peak50msRms": 0.040906
+        "toneShare": 0.082694,
+        "energyAbove1800Hz": 0.062921,
+        "midbandFlatness": 0.398044,
+        "envelopeVariation": 0.881751,
+        "energyAbove6000Hz": 4.6e-05,
+        "peak50msRms": 0.043105
       }
     },
     "worldspike-release-2.ogg": {
       "kind": "informational",
-      "sha256": "cb01afdb6fca73803c2700a6bd0d7b3826d1e6d180fcbd2f734f27a2455e89ae",
+      "sha256": "0efc9977c455361a3f3496fa84f2184bc434ca4fa16ba2458c36a7bd0e6633d8",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.65
       },
-      "decodedPeak": 0.138883,
-      "decodedRms": 0.01859,
+      "decodedPeak": 0.22792,
+      "decodedRms": 0.024924,
       "character": {
-        "energyAbove1800Hz": 0.001002,
-        "midbandFlatness": 0.113573,
-        "envelopeVariation": 0.903683,
-        "energyAbove6000Hz": 3e-06,
-        "peak50msRms": 0.038331
+        "toneShare": 0.077225,
+        "energyAbove1800Hz": 0.048812,
+        "midbandFlatness": 0.318226,
+        "envelopeVariation": 0.880435,
+        "energyAbove6000Hz": 1.9e-05,
+        "peak50msRms": 0.04381
       }
     },
     "worldspike-release-3.ogg": {
       "kind": "informational",
-      "sha256": "d984c287f5edb5fd5637c2e5c0239c532ea39c75cd7f2f9c9c63660903a0ef11",
+      "sha256": "bdce1dbae636dc736875b3995a652cda8cacf71f0a87f939c1448eb6934e597a",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.65
       },
-      "decodedPeak": 0.12251,
-      "decodedRms": 0.018186,
+      "decodedPeak": 0.204422,
+      "decodedRms": 0.025136,
       "character": {
-        "energyAbove1800Hz": 0.001755,
-        "midbandFlatness": 0.112552,
-        "envelopeVariation": 0.883657,
-        "energyAbove6000Hz": 3e-06,
-        "peak50msRms": 0.035771
+        "toneShare": 0.074273,
+        "energyAbove1800Hz": 0.073891,
+        "midbandFlatness": 0.356926,
+        "envelopeVariation": 0.882725,
+        "energyAbove6000Hz": 2.6e-05,
+        "peak50msRms": 0.043537
       }
     },
     "worldspike-release-4.ogg": {
       "kind": "informational",
-      "sha256": "32ce844b4f4c6389cd3d855ce1ca646f92866fa0655ffcf485252a28f5cabea0",
+      "sha256": "4f7ffe553a895b68e33ec5e8c58daca2b8a9f5f63d9610ada135be6cdc230c2d",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 0.65
       },
-      "decodedPeak": 0.138601,
-      "decodedRms": 0.019721,
+      "decodedPeak": 0.205697,
+      "decodedRms": 0.02503,
       "character": {
-        "energyAbove1800Hz": 0.001394,
-        "midbandFlatness": 0.099067,
-        "envelopeVariation": 0.889828,
-        "energyAbove6000Hz": 2e-06,
-        "peak50msRms": 0.040519
+        "toneShare": 0.074436,
+        "energyAbove1800Hz": 0.070385,
+        "midbandFlatness": 0.417115,
+        "envelopeVariation": 0.903302,
+        "energyAbove6000Hz": 2.2e-05,
+        "peak50msRms": 0.04522
       }
     },
     "worldspike-impact.ogg": {
       "kind": "informational",
-      "sha256": "79e600419dfacf313290718d073b0da24292c89e5cfe74b0b2b7f0e27041f100",
+      "sha256": "c0b9c321c7cead12e6a975710467381ce0cc1adea68ad4238072286169e0148e",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 1.8
       },
-      "decodedPeak": 0.65428,
-      "decodedRms": 0.054927,
+      "decodedPeak": 0.560955,
+      "decodedRms": 0.05534,
       "character": {
-        "energyAbove1800Hz": 0.000218,
-        "midbandFlatness": 0.023327,
-        "envelopeVariation": 1.767445,
-        "energyAbove6000Hz": 1e-06,
-        "peak50msRms": 0.225487
+        "toneShare": 0.042336,
+        "energyAbove1800Hz": 0.009541,
+        "midbandFlatness": 0.206798,
+        "envelopeVariation": 1.644984,
+        "energyAbove6000Hz": 3e-06,
+        "peak50msRms": 0.169376
       }
     },
     "worldspike-impact-2.ogg": {
       "kind": "informational",
-      "sha256": "4d092aec97293614260dd4fd44bf9feaef1987d043dd119ace2c5c8f33dbf4f1",
+      "sha256": "43607e0ebeb8885037c8a85cc61fcb698ae92bcac58f41229e52b4b6e78df36c",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 1.8
       },
-      "decodedPeak": 0.521136,
-      "decodedRms": 0.049063,
+      "decodedPeak": 0.599756,
+      "decodedRms": 0.055133,
       "character": {
-        "energyAbove1800Hz": 0.000185,
-        "midbandFlatness": 0.023604,
-        "envelopeVariation": 1.690785,
-        "energyAbove6000Hz": 0.0,
-        "peak50msRms": 0.187776
+        "toneShare": 0.038604,
+        "energyAbove1800Hz": 0.006773,
+        "midbandFlatness": 0.242943,
+        "envelopeVariation": 1.726145,
+        "energyAbove6000Hz": 5e-06,
+        "peak50msRms": 0.199495
       }
     },
     "worldspike-impact-3.ogg": {
       "kind": "informational",
-      "sha256": "a3f138a8c9a36b8a5bab3983f2be210c785b343858a97c8ceee81d05c23487b9",
+      "sha256": "3811adbd99a1da934755e55eea72bd958691ec51d44d69d0f1f34bc198ecc696",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 1.8
       },
-      "decodedPeak": 0.616976,
-      "decodedRms": 0.051055,
+      "decodedPeak": 0.609771,
+      "decodedRms": 0.054329,
       "character": {
-        "energyAbove1800Hz": 0.000245,
-        "midbandFlatness": 0.018668,
-        "envelopeVariation": 1.688979,
-        "energyAbove6000Hz": 0.0,
-        "peak50msRms": 0.189384
+        "toneShare": 0.050706,
+        "energyAbove1800Hz": 0.011426,
+        "midbandFlatness": 0.203393,
+        "envelopeVariation": 1.55837,
+        "energyAbove6000Hz": 6e-06,
+        "peak50msRms": 0.166401
       }
     },
     "worldspike-impact-4.ogg": {
       "kind": "informational",
-      "sha256": "85fca06cce405194f10c5c67412bbc454a69704b639ca626896c2701c6f1ee7e",
+      "sha256": "ee03977dd5b1ec8e6eb49f8f3e80e16e4ae942349f88dcac272bf466824520dd",
       "format": {
         "sampleRate": 24000,
         "channels": 1,
         "seconds": 1.8
       },
-      "decodedPeak": 0.526287,
-      "decodedRms": 0.048956,
+      "decodedPeak": 0.582686,
+      "decodedRms": 0.055443,
       "character": {
-        "energyAbove1800Hz": 0.000229,
-        "midbandFlatness": 0.019456,
-        "envelopeVariation": 1.591686,
-        "energyAbove6000Hz": 0.0,
-        "peak50msRms": 0.160003
+        "toneShare": 0.025543,
+        "energyAbove1800Hz": 0.008372,
+        "midbandFlatness": 0.288433,
+        "envelopeVariation": 1.655035,
+        "energyAbove6000Hz": 7e-06,
+        "peak50msRms": 0.194085
       }
     }
   }

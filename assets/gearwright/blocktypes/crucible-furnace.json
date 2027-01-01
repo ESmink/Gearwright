@@ -29,6 +29,7 @@
     }
   ],
   "drawtype": "json",
+  "shapeInventory": { "base": "gearwright:block/foundry/tower" },
   "shapeByType": {
     "*-north": {
       "base": "gearwright:block/foundry/tower"
@@ -48,10 +49,10 @@
   },
   "textures": {
     "brick": {
-      "base": "game:block/clay/brick/fire3"
+      "base": "gearwright:block/kiln-brick"
     },
     "iron": {
-      "base": "game:block/metal/sheet-plain/iron2"
+      "base": "gearwright:block/forged-iron"
     },
     "bronze": {
       "base": "game:block/metal/sheet/tinbronze1"
@@ -70,6 +71,9 @@
     },
     "hot": {
       "base": "game:block/fire-orange"
+    },
+    "ember": {
+      "base": "game:block/coal/ember"
     }
   },
   "attributes": {
@@ -124,11 +128,9 @@
     }
   ],
   "guiTransform": {
-    "translation": {
-      "x": 0,
-      "y": -4,
-      "z": 0
-    },
-    "scale": 0.56
+    "origin": { "x": 0.589, "y": 1, "z": 0.466 },
+    "translation": { "x": 1.15, "y": -1.6, "z": 0 },
+    "rotation": { "x": -16, "y": -32, "z": 0 },
+    "scale": 0.7
   }
 }

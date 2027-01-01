@@ -1,0 +1,11 @@
+{
+  "kind": "texture",
+  "output": "assets/gearwright/textures/block/kiln-brick.png",
+  "width": 32,
+  "height": 32,
+  "layers": [
+    {"source": "survival:textures/block/clay/refractory/tier1/side.png", "destination": [0,0,32,32], "mode": "stretch"},
+    {"source": "survival:textures/block/clay/refractory/tier1/top.png", "destination": [0,0,32,32], "mode": "stretch", "opacity": 0.28, "flipX": true},
+    {"source": "survival:textures/block/stone/polishedrock/basalt.png", "destination": [0,0,32,32], "mode": "stretch", "opacity": 0.12}
+  ]
+}

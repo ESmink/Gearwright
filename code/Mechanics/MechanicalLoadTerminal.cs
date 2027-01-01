@@ -1,10 +1,11 @@
+using System;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent.Mechanics;
 
 namespace Gearwright.Mechanics;
 
-/// <summary>A passive endpoint attached to one live shaft network.</summary>
+/// <summary>A load or drive endpoint attached to one live shaft network.</summary>
 internal sealed class MechanicalLoadTerminal : IMechanicalPowerNode
 {
     private readonly BlockEntity owner;
@@ -18,6 +19,9 @@ internal sealed class MechanicalLoadTerminal : IMechanicalPowerNode
 
     public MechanicalNetwork? Network { get; private set; }
     public float WorkResistance { get; set; }
+    private float driveTorque, braking;
+    internal float SampledTorque { get; private set; }
+    internal float SampledBrake { get; private set; }
     public float GearedRatio { get; set; } = 1;
     public float OverheatValue { get; set; }
 
@@ -25,8 +29,29 @@ internal sealed class MechanicalLoadTerminal : IMechanicalPowerNode
 
     public float GetTorque(long tick, float speed, out float resistance)
     {
-        resistance = shaftResistance + WorkResistance;
-        return 0;
+        // ServerTick may run between two clutch ticks. Keep the contribution
+        // actually included in the network totals, not the next pending one.
+        SampledTorque = driveTorque;
+        SampledBrake = braking;
+        resistance = shaftResistance + WorkResistance + braking;
+        return driveTorque;
+    }
+
+    // Vanilla treats torque opposed to the current rotation as a direction
+    // change, not as braking. Reflect that part as resistance on the donor.
+    internal void SetTransfer(float torque)
+    {
+        driveTorque = braking = 0;
+        if (Network is not { Valid:true } net || !float.IsFinite(torque) || torque==0) return;
+        if (torque*net.Speed < 0 && Math.Abs(net.Speed)>1e-6f)
+            braking = Math.Abs(torque);
+        else
+        {
+            // Vanilla floors a stopped shaft at +/- 1e-6. Clear that residual
+            // sign or a restart in the other direction can never take hold.
+            if (torque*net.Speed<0) net.Speed = 0;
+            driveTorque = torque;
+        }
     }
 
     public bool Attach(MechanicalNetwork desired)
@@ -50,6 +75,8 @@ internal sealed class MechanicalLoadTerminal : IMechanicalPowerNode
 
     public void LeaveNetwork()
     {
+        driveTorque = braking = 0;
+        SampledTorque = SampledBrake = 0;
         MechanicalNetwork? previous = Network;
         Network = null;
         BlockPos? position = owner.Pos;

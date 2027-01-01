@@ -1,5 +1,6 @@
 """Runtime pieces of the approved B kettle, radiator, hotplate and oscillating engine."""
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage
 from graphics.models.parts import modular_steam_engine as modular
 from graphics.models.parts.boiler_service import fitting, hearth, pointer, shell, wall
@@ -65,4 +66,4 @@ def build():
                 name = f"cylinder-{stroke}-{bore}-{finish}"
                 emit(name, modular.assemble(name,(modular.Cylinder(radius,width,finish),),component="cylinder"))
     emit("engine-receiver", modular.assemble("engine-receiver", (), component="receiver"))
-    return package
+    return finish_workshop(package)

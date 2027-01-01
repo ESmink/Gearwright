@@ -2,10 +2,10 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "brick": "game:block/clay/brick/fire3",
-    "oak": "game:block/wood/debarked/oak",
-    "iron": "game:block/metal/sheet-plain/iron2",
-    "copper": "game:block/metal/sheet/copper1",
+    "brick": "gearwright:block/kiln-brick",
+    "oak": "gearwright:block/oiled-timber",
+    "iron": "gearwright:block/forged-iron",
+    "copper": "gearwright:block/worked-copper",
     "bronze": "game:block/metal/sheet/tinbronze1",
     "coal": "game:block/coal/charcoal",
     "ember": "game:block/coal/ember",
@@ -36,197 +36,101 @@
       ],
       "children": [
         {
-          "name": "outlet-ribbon-0",
+          "name": "outlet-lip",
           "from": [
-            -0.89,
-            5.12,
-            -10.0
-          ],
-          "to": [
-            0.89,
-            5.33,
+            0,
+            5.54,
             -8.0
           ],
-          "faces": {
-            "north": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "east": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "south": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "west": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "up": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "down": {
-              "texture": "#hot",
-              "glow": 180
-            }
-          }
-        },
-        {
-          "name": "outlet-ribbon-1",
-          "from": [
-            -0.89,
-            4.69,
-            -12.0
-          ],
           "to": [
-            0.89,
-            4.9,
-            -10.0
+            0,
+            5.54,
+            -8.0
           ],
-          "faces": {
-            "north": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "east": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "south": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "west": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "up": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "down": {
-              "texture": "#hot",
-              "glow": 180
+          "rotationOrigin": [
+            0,
+            5.54,
+            -8.0
+          ],
+          "rotationX": -9.0,
+          "children": [
+            {
+              "name": "outlet-lip-stream",
+              "from": [
+                -0.9,
+                0,
+                -5.8
+              ],
+              "to": [
+                0.9,
+                0.32,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#hot",
+                  "glow": 235
+                },
+                "east": {
+                  "texture": "#hot",
+                  "glow": 235
+                },
+                "south": {
+                  "texture": "#hot",
+                  "glow": 235
+                },
+                "west": {
+                  "texture": "#hot",
+                  "glow": 235
+                },
+                "up": {
+                  "texture": "#hot",
+                  "glow": 235
+                },
+                "down": {
+                  "texture": "#hot",
+                  "glow": 235
+                }
+              }
             }
-          }
-        },
-        {
-          "name": "outlet-ribbon-2",
-          "from": [
-            -0.89,
-            4.26,
-            -14.0
-          ],
-          "to": [
-            0.89,
-            4.47,
-            -12.0
-          ],
-          "faces": {
-            "north": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "east": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "south": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "west": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "up": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "down": {
-              "texture": "#hot",
-              "glow": 180
-            }
-          }
-        },
-        {
-          "name": "outlet-ribbon-3",
-          "from": [
-            -0.89,
-            3.83,
-            -16.0
-          ],
-          "to": [
-            0.89,
-            4.04,
-            -14.0
-          ],
-          "faces": {
-            "north": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "east": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "south": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "west": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "up": {
-              "texture": "#hot",
-              "glow": 180
-            },
-            "down": {
-              "texture": "#hot",
-              "glow": 180
-            }
-          }
+          ]
         },
         {
           "name": "outlet-fall",
           "from": [
-            -0.52,
-            1.55,
-            -16.16
+            -0.47,
+            1.0,
+            -13.89
           ],
           "to": [
-            0.52,
-            3.99,
-            -15.8
+            0.57,
+            4.89,
+            -13.52
           ],
           "faces": {
             "north": {
               "texture": "#hot",
-              "glow": 180
+              "glow": 245
             },
             "east": {
               "texture": "#hot",
-              "glow": 180
+              "glow": 245
             },
             "south": {
               "texture": "#hot",
-              "glow": 180
+              "glow": 245
             },
             "west": {
               "texture": "#hot",
-              "glow": 180
+              "glow": 245
             },
             "up": {
               "texture": "#hot",
-              "glow": 180
+              "glow": 245
             },
             "down": {
               "texture": "#hot",
-              "glow": 180
+              "glow": 245
             }
           }
         }

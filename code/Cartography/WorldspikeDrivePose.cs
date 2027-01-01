@@ -14,10 +14,10 @@ internal sealed class WorldspikeDrivePose
     private bool sampled;
     internal bool PassedWormTooth { get; private set; }
 
-    internal double Read(BEBehaviorMPBase? drive, BlockFacing localX)
+    internal double Read(BEBehaviorMPBase? drive, BlockFacing localX, int networkSign = 0)
     {
         PassedWormTooth = false;
-        if (drive?.AxisSign is not { Length: 3 } axis)
+        if (drive?.AxisSign is not { Length: 3 } axis || networkSign != 0 && drive.Network?.Valid != true)
         {
             previousDrive = null;
             return angle;
@@ -25,9 +25,10 @@ internal sealed class WorldspikeDrivePose
         int sign = axis[0] * localX.Normali.X + axis[2] * localX.Normali.Z;
         var network = drive.Network;
         double raw = network?.AngleRad ?? 0;
-        double ratio = sign * drive.GearedRatio * (drive.IsRotationReversed() ? -1 : 1);
+        double ratio = networkSign == 0 ? sign * drive.GearedRatio * (drive.IsRotationReversed() ? -1 : 1)
+            : networkSign * Math.Abs(drive.GearedRatio);
         double offset = drive is BEBehaviorMPLateralCrank crank ? crank.PhaseOffsetRadians : 0;
-        double phase = sign * (drive.AngleRad + offset);
+        double phase = networkSign == 0 ? sign * (drive.AngleRad + offset) : raw * ratio + sign * offset;
         if (sign == 0 || !double.IsFinite(phase) || !double.IsFinite(raw) || !double.IsFinite(ratio)) return angle;
 
         // AngleRad is wrapped by the game. Network travel disambiguates even several

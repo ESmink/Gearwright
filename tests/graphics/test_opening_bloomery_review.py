@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT/"tools/graphics"))
 
+from gearwright_graphics.compiler import compile_shape
+from graphics.models import opening_bloomery as runtime
 from graphics.review import opening_bloomery as hearth
 
 
@@ -20,6 +22,16 @@ def nodes(elements):
 
 
 class OpeningBloomeryTests(unittest.TestCase):
+    def test_strap_stands_proud_of_posts_and_rear_collar_clears_the_upper_band(self):
+        for hot in (False, True):
+            parts = {p["name"]: p for p in compile_shape(runtime.model(hot))["elements"]}
+            for z in ("2.38", "14.1"):
+                left = parts[f"stile-{z}-0"]["from"][0]
+                right = parts[f"stile-{z}-1"]["to"][0]
+                self.assertLess(parts["strap-left"]["from"][0], left - .05)
+                self.assertGreater(parts["strap-right"]["to"][0], right + .05)
+            self.assertGreater(parts["fuel-collar"]["to"][2], parts["girdle-back"]["to"][2] + .05)
+
     def test_single_managed_review_and_no_runtime_files(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(hearth, "render"):
             repo = Path(temp).resolve()

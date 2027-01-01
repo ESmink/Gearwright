@@ -17,7 +17,8 @@ public abstract class BlockEntityHydraulicPump : BlockEntityHydraulicNode
         base.GetBlockInfo(forPlayer, dsc);
         PumpOffer offer = GetOffer();
         dsc.AppendLine(Lang.Get("gearwright:pump-pressure", offer.Pressure));
-        if (offer.Pressure > 0) dsc.AppendLine(Lang.Get("gearwright:pipe-content", offer.ContentCode));
+        if (offer.Pressure > 0) dsc.AppendLine(Lang.Get("gearwright:pipe-content",
+            PipeContent.IsSteam(offer.ContentCode) ? Lang.Get("gearwright:creative-pump-steam") : offer.ContentCode.ToString()));
         dsc.AppendLine(Lang.Get("gearwright:hydraulic-status-" + offer.StatusCode));
         if (NetworkStatusCode != offer.StatusCode)
         {

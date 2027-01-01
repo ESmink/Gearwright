@@ -169,6 +169,12 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(expected["elements"], count(document["elements"]))
             self.assertEqual(expected["textureWidth"], document["textureWidth"])
             self.assertEqual(expected["textureHeight"], document["textureHeight"])
+            for element in _walk_elements(document["elements"]):
+                for side, face in element.get("faces", {}).items():
+                    texture = face.get("texture", "")
+                    if face.get("enabled", True) and texture.startswith("#"):
+                        self.assertIn(texture[1:], document["textures"],
+                                      f"{relative} / {element['name']} / {side}")
 
     def test_python_definitions_preserve_accepted_runtime_model_semantics(self):
         fixture = json.loads((ROOT / "tests/graphics/fixtures/legacy-model-semantics.json").read_text())

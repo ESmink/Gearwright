@@ -2,10 +2,13 @@
   "textureWidth": 32,
   "textureHeight": 32,
   "textures": {
-    "copper": "game:block/metal/sheet/copper1",
-    "brass": "game:block/metal/ingot/brass",
+    "copper": "gearwright:block/worked-copper",
+    "brass": "gearwright:block/brushed-brass",
     "glass": "gearwright:block/inspection-glass",
-    "shadow": "gearwright:block/inspection-shadow"
+    "shadow": "gearwright:block/inspection-shadow",
+    "collar": "game:block/metal/tarnished/copper",
+    "enamel": "game:block/clay/flintporcelain/fired",
+    "graphite": "gearwright:block/forged-iron"
   },
   "textureSizes": {
     "copper": [
@@ -41,70 +44,22 @@
       "group": "body-shell",
       "faces": {
         "north": {
-          "texture": "#copper",
-          "uv": [
-            12.0,
-            24.0,
-            20.0,
-            32.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#copper",
-          "uv": [
-            12.0,
-            16.0,
-            20.0,
-            24.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#copper",
-          "uv": [
-            12.0,
-            8.0,
-            20.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#copper",
-          "uv": [
-            12.0,
-            0,
-            20.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#copper",
-          "uv": [
-            20.0,
-            8.0,
-            28.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#copper",
-          "uv": [
-            12.0,
-            16.0,
-            4.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         }
       }
     },
@@ -1599,70 +1554,22 @@
       "group": "body-shell",
       "faces": {
         "north": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            24.0,
-            20.0,
-            32.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         },
         "east": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            20.0,
-            24.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         },
         "south": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            8.0,
-            20.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         },
         "west": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            0,
-            20.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         },
         "up": {
-          "texture": "#brass",
-          "uv": [
-            20.0,
-            8.0,
-            28.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         },
         "down": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            4.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#collar"
         }
       }
     },
@@ -1845,70 +1752,22 @@
       "group": "body-shell",
       "faces": {
         "north": {
-          "texture": "#shadow",
-          "uv": [
-            1.5,
-            3.0,
-            2.5,
-            4.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#enamel"
         },
         "east": {
-          "texture": "#shadow",
-          "uv": [
-            1.5,
-            2.0,
-            2.5,
-            3.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#enamel"
         },
         "south": {
-          "texture": "#shadow",
-          "uv": [
-            1.5,
-            1.0,
-            2.5,
-            2.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#enamel"
         },
         "west": {
-          "texture": "#shadow",
-          "uv": [
-            1.5,
-            0,
-            2.5,
-            1.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#enamel"
         },
         "up": {
-          "texture": "#shadow",
-          "uv": [
-            2.5,
-            1.0,
-            3.5,
-            2.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#enamel"
         },
         "down": {
-          "texture": "#shadow",
-          "uv": [
-            1.5,
-            2.0,
-            0.5,
-            1.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#enamel"
         }
       }
     },
@@ -2261,70 +2120,22 @@
       "group": "body-shell",
       "faces": {
         "north": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            24.0,
-            20.0,
-            32.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "east": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            20.0,
-            24.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "south": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            8.0,
-            20.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "west": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            0,
-            20.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "up": {
-          "texture": "#brass",
-          "uv": [
-            20.0,
-            8.0,
-            28.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "down": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            4.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         }
       }
     },
@@ -2349,70 +2160,22 @@
       "group": "body-shell",
       "faces": {
         "north": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            24.0,
-            20.0,
-            32.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "east": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            20.0,
-            24.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "south": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            8.0,
-            20.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "west": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            0,
-            20.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "up": {
-          "texture": "#brass",
-          "uv": [
-            20.0,
-            8.0,
-            28.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "down": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            4.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         }
       }
     },
@@ -2437,70 +2200,22 @@
       "group": "body-shell",
       "faces": {
         "north": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            24.0,
-            20.0,
-            32.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "east": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            20.0,
-            24.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "south": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            8.0,
-            20.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "west": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            0,
-            20.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "up": {
-          "texture": "#brass",
-          "uv": [
-            20.0,
-            8.0,
-            28.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "down": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            4.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         }
       }
     },
@@ -2519,70 +2234,22 @@
       "group": "body-shell",
       "faces": {
         "north": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            24.0,
-            20.0,
-            32.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "east": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            20.0,
-            24.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "south": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            8.0,
-            20.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "west": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            0,
-            20.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "up": {
-          "texture": "#brass",
-          "uv": [
-            20.0,
-            8.0,
-            28.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "down": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            4.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         }
       }
     },
@@ -2607,70 +2274,22 @@
       "group": "body-shell",
       "faces": {
         "north": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            24.0,
-            20.0,
-            32.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "east": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            20.0,
-            24.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "south": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            8.0,
-            20.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "west": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            0,
-            20.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "up": {
-          "texture": "#brass",
-          "uv": [
-            20.0,
-            8.0,
-            28.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "down": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            4.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         }
       }
     },
@@ -2695,70 +2314,22 @@
       "group": "body-shell",
       "faces": {
         "north": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            24.0,
-            20.0,
-            32.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "east": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            20.0,
-            24.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "south": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            8.0,
-            20.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "west": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            0,
-            20.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "up": {
-          "texture": "#brass",
-          "uv": [
-            20.0,
-            8.0,
-            28.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "down": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            4.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         }
       }
     },
@@ -2783,70 +2354,22 @@
       "group": "body-shell",
       "faces": {
         "north": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            24.0,
-            20.0,
-            32.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "east": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            20.0,
-            24.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "south": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            8.0,
-            20.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "west": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            0,
-            20.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "up": {
-          "texture": "#brass",
-          "uv": [
-            20.0,
-            8.0,
-            28.0,
-            16.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         },
         "down": {
-          "texture": "#brass",
-          "uv": [
-            12.0,
-            16.0,
-            4.0,
-            8.0
-          ],
-          "autoUv": false,
-          "rotation": 270
+          "texture": "#graphite"
         }
       }
     },

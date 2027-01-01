@@ -1,0 +1,54 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brick": "gearwright:block/kiln-brick",
+    "oak": "gearwright:block/oiled-timber",
+    "iron": "gearwright:block/forged-iron",
+    "copper": "gearwright:block/worked-copper",
+    "bronze": "game:block/metal/sheet/tinbronze1",
+    "coal": "game:block/coal/charcoal",
+    "ember": "game:block/coal/ember",
+    "porcelain": "game:block/clay/flintporcelain/fired",
+    "refractory": "game:block/clay/refractory/tier1/side",
+    "fireclay": "game:block/clay/fireclay",
+    "steel": "game:block/metal/sheet/steel1",
+    "lining": "game:block/clay/hardened/fire",
+    "hot": "game:block/fire-orange"
+  },
+  "elements": [
+    {
+      "name": "end",
+      "from": [
+        5.05,
+        5.55,
+        5.05
+      ],
+      "to": [
+        10.16,
+        7.14,
+        5.84
+      ],
+      "faces": {
+        "north": {
+          "texture": "#refractory"
+        },
+        "east": {
+          "texture": "#refractory"
+        },
+        "south": {
+          "texture": "#refractory"
+        },
+        "west": {
+          "texture": "#refractory"
+        },
+        "up": {
+          "texture": "#refractory"
+        },
+        "down": {
+          "texture": "#refractory"
+        }
+      }
+    }
+  ]
+}

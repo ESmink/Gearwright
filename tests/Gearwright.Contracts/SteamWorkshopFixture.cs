@@ -136,57 +136,9 @@ internal static class SteamWorkshopFixture
 
     private static void CheckRenderedShaft(Action<bool,string> check,SteamMachine owner,SteamEngineDrive drive,MechanicalNetwork network)
     {
-        var log = Stub.Create<ILogger>((_,_)=>null);
-        var chunk = Stub.Create<IWorldChunk>((_,_)=>null);
-        var access = Stub.Create<IBlockAccessor>((m,a)=>m.Name switch {
-            "GetChunkAtBlockPos"=>chunk,"GetBlockEntity"=>owner.Pos.Equals(a![0]) ? owner : null,_=>null
-        });
-        var world = Stub.Create<IClientWorldAccessor>((m,_)=>m.Name switch {
-            "get_BlockAccessor"=>access,"get_Logger"=>log,_=>null
-        });
-        AnimationUtil? native = null;
-        var events = Stub.Create<IClientEventAPI>((m,a)=> {
-            if (m.Name=="RegisterRenderer" && a![0] is AnimationUtil util) native=util;
-            return null;
-        });
-        var tex = new TextureAtlasPosition {atlasTextureId=1,x2=1,y2=1};
-        var atlas = Stub.Create<ITexPositionSource>((m,_)=>m.Name switch {
-            "get_Item"=>tex,"get_AtlasSize"=>new Size2i(256,256),_=>null
-        });
-        MeshData? mesh = null;
-        var tess = Stub.Create<ITesselatorAPI>((m,a)=> {
-            if (m.Name=="TesselateShape")
-                a![2] = mesh = CartographyMeshFixture.Tesselate((TesselationMetaData)a[0]!, (Shape)a[1]!);
-            return m.Name=="GetTextureSource" ? atlas : null;
-        });
-        var render = Stub.Create<IRenderAPI>((m,_)=>m.Name=="UploadMultiTextureMesh" ?
-            new MultiTextureMeshRef([],[]) : null);
-        var assets = Stub.Create<IAssetManager>((m,a)=> {
-            if (m.Name!="TryGet") return null;
-            var path=Path.Combine(AppContext.BaseDirectory,"runtime-shapes","steam",Path.GetFileName(((AssetLocation)a![0]!).Path));
-            var shape=Newtonsoft.Json.JsonConvert.DeserializeObject<Shape>(File.ReadAllText(path));
-            return Stub.Create<IAsset>((method,_)=>method.Name=="ToObject" ? shape : null);
-        });
-        var cache = new Dictionary<string,object>();
-        var api = Stub.Create<ICoreClientAPI>((m,_)=>m.Name switch {
-            "get_World"=>world,"get_Event"=>events,"get_Render"=>render,"get_Tesselator"=>tess,
-            "get_Assets"=>assets,"get_ObjectCache"=>cache,"get_Side"=>EnumAppSide.Client,_=>null
-        });
-        int previous = Vintagestory.API.Config.RuntimeEnv.MainThreadId;
-        Vintagestory.API.Config.RuntimeEnv.MainThreadId = Environment.CurrentManagedThreadId;
-        try
-        {
-            using var renderer = new SteamEngineRenderer(drive,api);
-            network.AngleRad=0;
-            renderer.OnRenderFrame(.016f,EnumRenderStage.Opaque);
-            var rest=(float[])native!.animator.Matrices.Clone();
-            network.AngleRad=1.2f;
-            renderer.OnRenderFrame(.016f,EnumRenderStage.Opaque);
-            check(native.renderer.ShouldRender && mesh!.CustomInts.Values.Take(mesh.VerticesCount).Any(j=>j>0) &&
-                !rest.SequenceEqual(native.animator.Matrices),
-                "The live metal shaft renderer uploads skinned vertices and changes the matrices used by the native draw pass");
-        }
-        finally { Vintagestory.API.Config.RuntimeEnv.MainThreadId=previous; }
+        network.AngleRad=0;
+        AnimatedMeshFixture.Verify(owner,api=>new SteamEngineRenderer(drive,api),()=>network.AngleRad=1.2f,
+            "metal shaft",check);
     }
 
     private static void CheckModularEngine(Action<bool,string> check)

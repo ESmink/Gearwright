@@ -18,9 +18,10 @@
   },
   "shapeInventory": { "base": "gearwright:block/overrunning-transmission-inventory" },
   "textures": {
-    "oakplanks": { "base": "game:block/wood/planks/oak1" },
-    "plainoak": { "base": "game:block/wood/plainoak" },
-    "strippedoak": { "base": "game:block/wood/debarked/oak" },
+    "springsteel": { "base": "game:block/metal/sheet/steel1" },
+    "oakplanks": { "base": "gearwright:block/oiled-timber" },
+    "plainoak": { "base": "gearwright:block/oiled-timber" },
+    "strippedoak": { "base": "gearwright:block/oiled-timber" },
     "oakend": { "base": "game:block/wood/treetrunk/debarked/oak" },
     "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
     "brass": { "base": "game:block/metal/sheet/brass1" }

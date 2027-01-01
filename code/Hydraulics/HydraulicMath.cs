@@ -38,6 +38,11 @@ public static class HydraulicMath
     public const double ReferenceTemperatureKelvin = 293.15;
     public const double WaterHeadKPaPerBlock = 9.80665;
     public const double LiquidFullnessPressureKPa = 2;
+    // Let a charged line hold a small reserve between pump strokes. Each
+    // 10 L pipe takes another 0.04 L per 100 kPa, up to 0.30 L. Beyond
+    // that, further compression meets the full stiffness of the liquid.
+    internal const double PipeStiffnessKPa = 25000;
+    internal const double PipeFlexKPa = 750;
     public const double EmptyPipeSuctionKPa = 0.35;
     public const double PressurePropagationLossKPa = 0.2;
     public const double PipeConductanceLitresPerSecondPerKPa = 8;
@@ -145,8 +150,12 @@ public static class HydraulicMath
     {
         if (phase == PipeContentPhase.Gas) return GasGaugePressure(amount, temperature);
         double fill = Math.Max(0, amount) / PipeCapacityLitres;
-        if (fill > 1) return LiquidFullnessPressureKPa +
-            (fill - 1) * ReciprocatingPumpMath.LiquidCompressionStiffnessKPa;
+        if (fill > 1)
+        {
+            double strain = fill - 1;
+            return LiquidFullnessPressureKPa + Math.Min(PipeFlexKPa, strain * PipeStiffnessKPa) +
+                Math.Max(0, strain - PipeFlexKPa / PipeStiffnessKPa) * ReciprocatingPumpMath.LiquidCompressionStiffnessKPa;
+        }
         return LiquidBasePressure(fill) + Math.Clamp(suction, -AmbientPressureKPa, 0) * (1 - fill) * (1 - fill);
     }
 

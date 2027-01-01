@@ -199,7 +199,7 @@ public sealed class BEBehaviorMPControlledTransmission : BEBehaviorMPTransmissio
             // from Vanilla discovery, so bootstrap that shaft's own network
             // from the valid neighbour instead. The controlled transmission's
             // false connector and empty exits still stop propagation here.
-            network = neighbour.CreateJoinAndDiscoverNetwork(face.Opposite);
+            network = neighbour.CreateJoinAndDiscoverNetwork(face);
         }
         if (network?.Valid != true) return default;
 

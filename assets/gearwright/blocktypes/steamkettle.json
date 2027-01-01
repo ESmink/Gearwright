@@ -16,6 +16,7 @@
     "base": "gearwright:block/steam/kettle-{finish}-1-1"
   },
   "textures": {
+    "enamel": { "base": "game:block/clay/flintporcelain/fired" },
     "brick": {
       "base": "game:block/clay/brick/fire3"
     },
@@ -23,10 +24,10 @@
       "base": "game:block/wood/debarked/oak"
     },
     "iron": {
-      "base": "game:block/metal/sheet-plain/iron2"
+      "base": "gearwright:block/forged-iron"
     },
     "copper": {
-      "base": "game:block/metal/sheet/copper1"
+      "base": "gearwright:block/worked-copper"
     },
     "bronze": {
       "base": "game:block/metal/sheet/tinbronze1"

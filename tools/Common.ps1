@@ -33,6 +33,19 @@ function Find-VintageStoryInstall {
     return $null
 }
 
+function Assert-GearwrightGameVersion {
+    param([Parameter(Mandatory)][string]$Path)
+    # The API reports the minor release. The engine includes the patch level.
+    $metadata = Get-Content -Raw -LiteralPath (Join-Path (Get-GearwrightRoot) 'modinfo.json') | ConvertFrom-Json
+    $required = [version]$metadata.dependencies.game
+    $engine = Join-Path $Path 'VintagestoryLib.dll'
+    $actual = [Reflection.AssemblyName]::GetAssemblyName($engine).Version
+    if ($actual -lt $required) {
+        throw "Vintage Story $required or newer is required. Found $actual."
+    }
+    Write-Host "Vintage Story engine $actual meets the declared minimum $required."
+}
+
 function Find-VintageStoryData {
     param([AllowNull()][AllowEmptyString()][string]$RequestedPath)
 

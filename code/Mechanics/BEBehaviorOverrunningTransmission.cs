@@ -97,7 +97,7 @@ public sealed class BEBehaviorMPOverrunningTransmission : BlockEntityBehavior
         base.GetBlockInfo(forPlayer, sb);
         sb.AppendLine(Lang.Get(
             "gearwright:overrunning-input-face",
-            Lang.Get("direction-" + InputFace.Code)));
+            Lang.Get("game:facing-" + InputFace.Code)));
 
         if (!TryGetRotorState(out _))
         {
@@ -212,7 +212,7 @@ public sealed class BEBehaviorMPOverrunningTransmission : BlockEntityBehavior
         {
             // The boundary is invisible to Vanilla discovery. Bootstrap a lone
             // adjacent shaft on its own side instead of discovering through us.
-            network = neighbour.CreateJoinAndDiscoverNetwork(face.Opposite);
+            network = neighbour.CreateJoinAndDiscoverNetwork(face);
         }
         if (network?.Valid != true) return default;
 

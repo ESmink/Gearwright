@@ -1,5 +1,6 @@
 """Raised twin liquid-fuel rails tiled beneath the boiler's original upper grate."""
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage
 from graphics.models.parts.boiler_service import hearth, wall
 from graphics.models.parts.steam_consumers import hole, panel
@@ -93,4 +94,4 @@ def build():
     for name in ("base", "base-front", "base-back", "base-middle", "inlet", "inventory",
                  *(f"{ends}-{state}" for ends in ENDS for state in ("cold", "lit"))):
         package.shape(piece(name), f"assets/gearwright/shapes/block/steam/burner-{name}.json")
-    return package
+    return finish_workshop(package)

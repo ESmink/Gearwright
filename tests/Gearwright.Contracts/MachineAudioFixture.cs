@@ -1,19 +1,179 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Gearwright.Audio;
+using Gearwright.Mechanics;
 using Gearwright.Pneumatics;
+using Newtonsoft.Json.Linq;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
+using Vintagestory.GameContent;
 using static Gearwright.Contracts.PumpRuntimeFixture;
 
 namespace Gearwright.Contracts;
 
 internal static class MachineAudioFixture
 {
+    private sealed class MusicRoll(int value) : Random
+    {
+        internal int Calls;
+        public override int Next(int maximum)
+        {
+            if (maximum != 10) throw new InvalidOperationException("Workshop music should have a one in ten chance");
+            Calls++;
+            return value;
+        }
+    }
+
+    private static void WorkshopMusic(Action<bool, string> check)
+    {
+        string folder = Path.Combine(AppContext.BaseDirectory, "runtime-music");
+        var config = JObject.Parse(File.ReadAllText(Path.Combine(folder, "musicconfig.json")));
+        var parser = new Newtonsoft.Json.JsonSerializer { TypeNameHandling = Newtonsoft.Json.TypeNameHandling.All };
+        parser.Converters.Add(new AssetLocationJsonParser("gearwright"));
+        var entry = config["tracks"]!.Single();
+        check((string?)entry["$type"] == typeof(WorkshopMusicTrack).FullName + ", Gearwright",
+            "The native music configuration names the public track in the mod assembly");
+        // The fixture compiles the runtime sources directly into Gearwright.Contracts.
+        entry["$type"] = typeof(WorkshopMusicTrack).AssemblyQualifiedName;
+        var track = (WorkshopMusicTrack)entry.ToObject<IMusicTrack>(parser)!;
+        var player = new BlockPos(100, 100, 100);
+        var machine = new BlockSmallFlywheel();
+        var area = new List<(Block Block, BlockPos Position)>
+        {
+            (machine, player.AddCopy(1, 0, 0)), (machine, player.AddCopy(3, 0, 0)),
+            (new Block { Code = new AssetLocation("game:woodenaxle-ew") }, player.AddCopy(6, 0, 0)),
+            (new Block { Code = new AssetLocation("game:mpmultiblockwood") }, player.AddCopy(-2, 0, 0)),
+            (new Block { Code = new AssetLocation("other:spurgear-east") }, player.AddCopy(-3, 0, 0)),
+            (new BlockPneumaticTransport { Code = new AssetLocation("gearwright:pneumatic-tube") }, player.AddCopy(-1, 0, 0)),
+            (machine, player.AddCopy(-8, 1, 0)), (machine, new BlockPos(100, 100, 101, 1))
+        };
+        int searches = 0;
+        var blocks = Stub.Create<IBlockAccessor>((method, args) =>
+        {
+            if (method.Name != "SearchBlocks") throw new InvalidOperationException(method.Name);
+            searches++;
+            check(player.AddCopy(-8).Equals(args![0]) && player.AddCopy(8).Equals(args[1]),
+                "Workshop music bounds its search around the listener");
+            var visit = (ActionConsumable<Block, BlockPos>)args[2]!;
+            foreach (var entry in area)
+                if (!visit(entry.Block, entry.Position)) break;
+            return null;
+        });
+        var hit = new MusicRoll(0);
+        var miss = new MusicRoll(1);
+        check(!track.TryWorkshop(blocks, player, 0, hit) && !track.TryWorkshop(blocks, player, 1_000, hit)
+            && searches == 1 && hit.Calls == 0, "Tubes and distant machines do not count or cause per-second searches");
+        area.Add((new Block { Code = new AssetLocation("game:spurgear-east") }, player.AddCopy(8, 0, 0)));
+        check(track.TryWorkshop(blocks, player, 15_000, hit) && hit.Calls == 1,
+            "Three machines along one wall can include an ordinary gear at the edge of the radius");
+        track = (WorkshopMusicTrack)entry.ToObject<IMusicTrack>(parser)!;
+        hit.Calls = 0;
+        area[^1] = (new BlockPneumaticTransport { Code = new AssetLocation("gearwright:pneumatic-sender") },
+            player.AddCopy(0, 0, -8));
+        check(!track.TryWorkshop(blocks, player, 30_000, miss) && miss.Calls == 1 &&
+            !track.TryWorkshop(blocks, player, 329_999, hit) && searches == 3 && hit.Calls == 0,
+            "A missed song selection leaves five minutes for other music or silence");
+        area[0] = (new Block { Code = new AssetLocation("game:angledgears-ns") }, player.AddCopy(1, 0, 0));
+        area[1] = (new Block { Code = new AssetLocation("game:largegear3") }, player.AddCopy(3, 0, 0));
+        check(track.TryWorkshop(blocks, player, 330_000, hit) && hit.Calls == 1,
+            "Gears and a pneumatic sender together qualify for the music");
+        area[^1] = (new Block { Code = new AssetLocation("game:helvehammerbase-east") }, player.AddCopy(5, 0, 0));
+        check(track.TryWorkshop(blocks, player, 630_000, hit) && hit.Calls == 2,
+            "A fully vanilla line of gears and a helve hammer qualifies without Gearwright blocks");
+
+        var calendar = Stub.Create<IClientGameCalendar>((m, _) => m.Name switch
+        {
+            "get_HourOfDay" => 18f, "get_HoursPerDay" => 24f,
+            "get_OnGetLatitude" => new GetLatitudeDelegate(_ => .5), _ => null
+        });
+        var world = Stub.Create<IClientWorldAccessor>((m, _) => m.Name switch
+        {
+            "get_BlockAccessor" => blocks, "get_Calendar" => calendar,
+            "get_ElapsedMilliseconds" => 2_000_000L, _ => null
+        });
+        var ints = Stub.Create<ISettingsClass<int>>((m, _) => m.Name == "get_Item" ? 1 : null);
+        var settings = Stub.Create<ISettings>((m, _) => m.Name == "get_Int" ? ints : null);
+        var api = Stub.Create<ICoreClientAPI>((m, _) => m.Name switch
+        {
+            "get_Settings" => settings, "get_World" => world, _ => null
+        });
+        IMusicTrack? playing = new SurfaceMusicTrack();
+        IMusicTrack? previous = null;
+        var engine = Stub.Create<IMusicEngine>((m, _) => m.Name switch
+        {
+            "get_CurrentTrack" => playing, "get_LastPlayedTrack" => previous, _ => null
+        });
+        track.Initialize(null!, api, engine);
+        track.BeginSort();
+        check(track.StartPriority is > 1 and < 2 && track.Priority == 1,
+            "Workshop music gets a selection chance before ordinary surface music and plays at normal priority");
+        var props = new TrackedPlayerProperties { PlayListCode = "survival" };
+        var climate = new ClimateCondition();
+        check(!track.ShouldPlay(props, climate, player) && searches == 5,
+            "An active track suppresses even the workshop search");
+        playing = null;
+        props.PlayListCode = "other";
+        check(!track.ShouldPlay(props, climate, player) && searches == 5,
+            "Workshop music honors the engine playlist");
+        props.PlayListCode = "creative";
+        track.ShouldPlay(props, climate, player);
+        check(searches == 6 && track.Name == "gearwright:music/the-last-turn.ogg",
+            "An indoor workshop is eligible in the evening and resolves the cylinder recording");
+        props.PlayListCode = "survival";
+        track.ShouldPlay(props, climate, player);
+        check(searches == 6, "Music engine polls during the same gap don't cause repeated scans");
+        previous = new SurfaceMusicTrack();
+        track.ShouldPlay(props, climate, player);
+        check(searches == 7, "A new Survival selection can use a vanilla workshop after another song");
+        previous = track;
+        check(!track.ShouldPlay(props, climate, player) && searches == 7,
+            "The native repeat rule prevents consecutive workshop songs");
+        ResonatorScroll(check, folder, track.Name);
+    }
+
+    private static void ResonatorScroll(Action<bool, string> check, string folder, string song)
+    {
+        var definition = JsonObject.FromJson(File.ReadAllText(Path.Combine(folder, "tuningcylinder-lastturn.json")));
+        var scroll = new Item(1) { Code = new AssetLocation("gearwright", definition["code"].AsString()),
+            Attributes = definition["attributes"] };
+        var hand = new DummySlot(new ItemStack(scroll));
+        var manager = Stub.Create<IPlayerInventoryManager>((m, args) =>
+        {
+            if (m.Name == "get_ActiveHotbarSlot") return hand;
+            if (m.Name != "TryGiveItemstack" || !hand.Empty) return null;
+            hand.Itemstack = (ItemStack)args![0]!;
+            return true;
+        });
+        var player = Stub.Create<IPlayer>((m, _) => m.Name == "get_InventoryManager" ? manager : null);
+        var blocks = Stub.Create<IBlockAccessor>((_, _) => null);
+        var logger = Stub.Create<ILogger>((_, _) => null);
+        var world = Stub.Create<IWorldAccessor>((m, _) => m.Name switch
+        {
+            "get_BlockAccessor" => blocks, "get_Logger" => logger, _ => null
+        });
+        var api = Stub.Create<ICoreAPI>((m, _) => m.Name switch
+        {
+            "get_Side" => EnumAppSide.Server, "get_World" => world, _ => null
+        });
+        var resonator = new BlockEntityResonator { Api = api, Pos = new BlockPos(10, 80, 10) };
+        resonator.Inventory.Api = api;
+        resonator.OnInteract(world, player);
+        check(hand.Empty && resonator.HasDisc &&
+            resonator.Inventory[0].Itemstack?.ItemAttributes?["musicTrack"]?.AsString() == song,
+            "The vanilla Resonator accepts the scroll and reads the ambient recording");
+        resonator.OnInteract(world, player);
+        check(!resonator.HasDisc && hand.Itemstack?.Item == scroll && hand.StackSize == 1,
+            "A second interaction returns exactly one scroll");
+    }
+
     internal static void Run(Action<bool, string> check)
     {
+        WorkshopMusic(check);
         check(MachineSoundPolicy.Range(MachineSoundKind.Constant) == 2 &&
             MachineSoundPolicy.Range(MachineSoundKind.Informational) == 5 &&
             MachineSoundPolicy.Range(MachineSoundKind.Warning) == 20,
@@ -55,6 +215,19 @@ internal static class MachineAudioFixture
         check(eventRanges.SequenceEqual(new[] { 5f }) && eventLocations.Single().ToString() ==
             "gearwright:sounds/machines/receiver-work.ogg",
             "Clients cannot broadcast work cues; authoritative events use the SDK's five-block sound range");
+        var gate = new WorkshopCue();
+        side = EnumAppSide.Client;
+        gate.Play(eventWorld, new BlockPos(0, 0, 0), "cast-gate");
+        side = EnumAppSide.Server;
+        gate.Play(eventWorld, new BlockPos(0, 0, 0), "cast-gate");
+        gate.Play(eventWorld, new BlockPos(0, 0, 0), "cast-gate");
+        var ring = new WorkshopCue();
+        ring.Play(eventWorld, new BlockPos(0, 0, 0), "rift-open", 3000);
+        ring.Play(eventWorld, new BlockPos(0, 0, 0), "rift-breach");
+        check(eventRanges.SequenceEqual(new[] { 5f, 5f, 5f, 20f }) &&
+            eventLocations[1].Path.StartsWith("sounds/machines/cast-gate") &&
+            eventLocations[3].Path.StartsWith("sounds/machines/rift-breach"),
+            "Server gates debounce, while a breach can always interrupt the quieter opening cue");
         List<SoundParams> requests = new();
         List<float> gains = new(), offsets = new();
         int starts = 0, stops = 0, disposals = 0, errors = 0;

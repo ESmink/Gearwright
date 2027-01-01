@@ -74,6 +74,19 @@ class PipeSupportReviewTests(unittest.TestCase):
             with self.subTest(state=state):
                 self.assert_no_pipe_clipping(candidate_shape("c-braced-trestle", state))
 
+    def test_sprinkler_clears_the_support_through_a_full_turn(self):
+        pieces = cuboids(candidate_shape("c-braced-trestle", "insulated-sprinkler"))
+        rotor = np.concatenate([p["points"] for name, p in pieces.items() if name.startswith("pipe-rotor-")])
+        # A cylinder bounds every pose of the rotor, including the angled nozzle tips.
+        radius = np.linalg.norm(rotor[:, (0, 2)] - .5, axis=1).max()
+        self.assertGreaterEqual(rotor[:, 1].min(), 0)
+        for name, piece in pieces.items():
+            if piece["group"] == "pipe" or piece["points"][:, 1].min() > rotor[:, 1].max():
+                continue
+            plane = piece["points"][:, (0, 2)]
+            nearest = np.clip(.5, plane.min(axis=0), plane.max(axis=0))
+            self.assertGreater(np.linalg.norm(nearest - .5), radius, name)
+
     def test_all_64_port_layouts_use_endpoint_collars_and_clear_the_pipe(self):
         for bits in itertools.product((False, True), repeat=6):
             faces = tuple(face for face, enabled in zip(FACES, bits) if enabled)

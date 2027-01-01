@@ -1,0 +1,11 @@
+{
+  "kind": "texture",
+  "output": "assets/gearwright/textures/block/planed-timber.png",
+  "width": 32,
+  "height": 32,
+  "layers": [
+    {"source": "survival:textures/block/wood/debarked/birch.png", "destination": [0,0,32,32], "mode": "stretch"},
+    {"source": "survival:textures/block/wood/debarked/oak.png", "destination": [0,0,32,32], "mode": "stretch", "opacity": 0.45, "flipX": true},
+    {"source": "survival:textures/block/wood/debarked/walnut.png", "destination": [0,0,32,32], "mode": "stretch", "opacity": 0.18}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "texture",
+  "output": "assets/gearwright/textures/block/brushed-brass.png",
+  "width": 32,
+  "height": 32,
+  "layers": [
+    {"source": "survival:textures/block/metal/sheet/brass1.png", "destination": [0,0,32,32], "mode": "stretch"},
+    {"source": "survival:textures/block/metal/sheet/tinbronze1.png", "destination": [0,0,32,32], "mode": "stretch", "opacity": 0.36, "flipX": true},
+    {"source": "survival:textures/block/metal/ingot/brass.png", "destination": [0,0,32,32], "mode": "stretch", "opacity": 0.21}
+  ]
+}

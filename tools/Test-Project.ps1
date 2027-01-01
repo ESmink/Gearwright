@@ -17,6 +17,7 @@ if ($LASTEXITCODE -ne 0) { throw 'The machine audio signal and timing checks fai
 
 $gamePath = Find-VintageStoryInstall $VintageStoryPath
 if ($null -ne $gamePath) {
+    Assert-GearwrightGameVersion $gamePath
     & (Join-Path $root 'tests/ContractDependencyChecks.ps1') -VintageStoryPath $gamePath
     if ($LASTEXITCODE -ne 0) { throw 'The contract dependency checks failed.' }
 }

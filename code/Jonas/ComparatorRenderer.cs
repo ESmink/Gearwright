@@ -1,4 +1,5 @@
 using System;
+using Gearwright.Audio;
 using Gearwright.Rendering;
 using Gearwright.Steam;
 using Vintagestory.API.Client;
@@ -12,10 +13,14 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
 {
     private readonly JonasComparator bench;
     private readonly ICoreClientAPI client;
+    private readonly LocalMachineContacts drive, brake;
     internal ComparatorRenderer(JonasComparator bench, ICoreClientAPI client) : base(bench,client)
     {
         this.bench = bench;
         this.client = client;
+        drive = new(client, bench.Pos, "comparator-drive");
+        brake = new(client, bench.Pos, "comparator-brake", MachineSoundKind.Informational,
+            MachineSoundPolicy.InformationalVolume);
     }
 
     private AnimationUtil? animation;
@@ -27,10 +32,12 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
 
     protected override void RenderFrame(float dt,EnumRenderStage stage)
     {
+        drive.Update(dt);
+        brake.Update(dt);
         var view=(bench.Pattern,bench.Stage!=0);
         if (previous!=view)
         {
-            DisposeResources();
+            ReleaseRig();
             previous=view;
             shown=from=target=bench.Progress;
             elapsed=0;
@@ -45,8 +52,15 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
             from=target<shown || target-shown>.1 ? target : shown;
             elapsed=0;
         }
+        double before = shown;
         elapsed=Math.Min(.125,elapsed+Math.Max(0,dt));
         shown=from+(target-from)*(elapsed/.125);
+        if (bench.Writable && bench.Stage != 0)
+        {
+            var (seat, gear) = ComparatorAudio.Crossings(before, shown, dt);
+            if (seat) brake.Trigger();
+            if (gear) drive.Trigger();
+        }
         pose.Apply(Math.Min(shown,.99999999),animation.animator.TransformationMatrices,
                    animation.animator.TransformationMatricesDefaultPose);
     }
@@ -69,6 +83,7 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
         animation.StartAnimation(new AnimationMetaData { Code="prove",Animation="prove",AnimationSpeed=0,
             EaseInSpeed=10000,EaseOutSpeed=10000,BlendMode=EnumAnimationBlendMode.Average }.Init());
         animation.OnRenderFrame(0,EnumRenderStage.Opaque);
+        animation.renderer.ShouldRender = true;
     }
 
     private static ShapeElement Joint(string name,double[] origin,ShapeElement[] children) =>
@@ -101,25 +116,35 @@ internal sealed class ComparatorRenderer : BlockEntityRenderer
         var mount=Joint("native-workpiece",[17.55,gearbox ? 14.30 : 14.16,8],[center]);
         mount.RotationY=90;
         benchShape.Elements=[..benchShape.Elements,mount];
+        // Vintage Story interpolates all three rotation components together.
+        // These runtime joints bypass the shape compiler's zero filling.
+        static AnimationKeyFrameElement Spin(double y=0, double z=0) =>
+            new() { RotationX=0, RotationY=y, RotationZ=z };
         foreach (var key in benchShape.Animations[0].KeyFrames)
         {
             double drive=key.Elements["gear-axis-0-rotor"].RotationZ ?? 0;
             if (gearbox)
             {
                 double angle=drive*.9/1.1;
-                key.Elements["sample-GearLarger1"]=new() { RotationY=angle };
-                key.Elements["sample-GearLarger26"]=new() { RotationY=-angle };
-                key.Elements["sample-GearLarger30"]=new() { RotationY=angle };
+                key.Elements["sample-GearLarger1"]=Spin(y:angle);
+                key.Elements["sample-GearLarger26"]=Spin(y:-angle);
+                key.Elements["sample-GearLarger30"]=Spin(y:angle);
             }
             else
             {
                 double rock=48*Math.Sin(drive*Math.PI/180);
-                key.Elements["sample-GearA1"]=new() { RotationZ=rock };
-                key.Elements["sample-GearA5"]=new() { RotationZ=-2*rock };
+                key.Elements["sample-GearA1"]=Spin(z:rock);
+                key.Elements["sample-GearA5"]=Spin(z:-2*rock);
             }
         }
     }
     protected override void DisposeResources()
+    {
+        drive.Dispose();
+        brake.Dispose();
+        ReleaseRig();
+    }
+    private void ReleaseRig()
     {
         if (animation!=null) { animation.renderer.ShouldRender=false; animation.Dispose(); }
         animation=null; pose=null;

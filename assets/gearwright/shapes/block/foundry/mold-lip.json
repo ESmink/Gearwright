@@ -2,10 +2,10 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "brick": "game:block/clay/brick/fire3",
-    "oak": "game:block/wood/debarked/oak",
-    "iron": "game:block/metal/sheet-plain/iron2",
-    "copper": "game:block/metal/sheet/copper1",
+    "brick": "gearwright:block/kiln-brick",
+    "oak": "gearwright:block/oiled-timber",
+    "iron": "gearwright:block/forged-iron",
+    "copper": "gearwright:block/worked-copper",
     "bronze": "game:block/metal/sheet/tinbronze1",
     "coal": "game:block/coal/charcoal",
     "ember": "game:block/coal/ember",
@@ -36,136 +36,322 @@
       ],
       "children": [
         {
-          "name": "outlet-drop-0",
+          "name": "outlet-lip",
           "from": [
-            -1.56,
-            4.47,
-            -10.0
-          ],
-          "to": [
-            1.56,
-            5.12,
+            0,
+            5.54,
             -8.0
           ],
-          "faces": {
-            "north": {
-              "texture": "#lining"
-            },
-            "east": {
-              "texture": "#lining"
-            },
-            "south": {
-              "texture": "#lining"
-            },
-            "west": {
-              "texture": "#lining"
-            },
-            "up": {
-              "texture": "#lining"
-            },
-            "down": {
-              "texture": "#lining"
-            }
-          }
-        },
-        {
-          "name": "outlet-drop-1",
-          "from": [
-            -1.56,
-            4.04,
-            -12.0
-          ],
           "to": [
-            1.56,
-            4.69,
-            -10.0
+            0,
+            5.54,
+            -8.0
           ],
-          "faces": {
-            "north": {
-              "texture": "#lining"
+          "rotationOrigin": [
+            0,
+            5.54,
+            -8.0
+          ],
+          "rotationX": -9.0,
+          "children": [
+            {
+              "name": "outlet-lip-floor",
+              "from": [
+                -1.72,
+                -0.54,
+                -5.8
+              ],
+              "to": [
+                1.72,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#lining"
+                },
+                "east": {
+                  "texture": "#lining"
+                },
+                "south": {
+                  "texture": "#lining"
+                },
+                "west": {
+                  "texture": "#lining"
+                },
+                "up": {
+                  "texture": "#lining"
+                },
+                "down": {
+                  "texture": "#lining"
+                }
+              }
             },
-            "east": {
-              "texture": "#lining"
+            {
+              "name": "outlet-lip-edge--1",
+              "from": [
+                -1.72,
+                0,
+                -5.8
+              ],
+              "to": [
+                -1.26,
+                0.68,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#refractory"
+                },
+                "east": {
+                  "texture": "#refractory"
+                },
+                "south": {
+                  "texture": "#refractory"
+                },
+                "west": {
+                  "texture": "#refractory"
+                },
+                "up": {
+                  "texture": "#refractory"
+                },
+                "down": {
+                  "texture": "#refractory"
+                }
+              }
             },
-            "south": {
-              "texture": "#lining"
+            {
+              "name": "outlet-lip-edge-1",
+              "from": [
+                1.26,
+                0,
+                -5.8
+              ],
+              "to": [
+                1.72,
+                0.68,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#refractory"
+                },
+                "east": {
+                  "texture": "#refractory"
+                },
+                "south": {
+                  "texture": "#refractory"
+                },
+                "west": {
+                  "texture": "#refractory"
+                },
+                "up": {
+                  "texture": "#refractory"
+                },
+                "down": {
+                  "texture": "#refractory"
+                }
+              }
             },
-            "west": {
-              "texture": "#lining"
+            {
+              "name": "outlet-lip-strap-0",
+              "from": [
+                -1.86,
+                -0.76,
+                -1.39
+              ],
+              "to": [
+                1.86,
+                -0.54,
+                -0.91
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
             },
-            "up": {
-              "texture": "#lining"
+            {
+              "name": "outlet-lip-tab--1-0",
+              "from": [
+                -1.89,
+                -0.54,
+                -1.39
+              ],
+              "to": [
+                -1.71,
+                0.38,
+                -0.91
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
             },
-            "down": {
-              "texture": "#lining"
+            {
+              "name": "outlet-lip-tab-1-0",
+              "from": [
+                1.71,
+                -0.54,
+                -1.39
+              ],
+              "to": [
+                1.89,
+                0.38,
+                -0.91
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "outlet-lip-strap-1",
+              "from": [
+                -1.86,
+                -0.76,
+                -5.49
+              ],
+              "to": [
+                1.86,
+                -0.54,
+                -5.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "outlet-lip-tab--1-1",
+              "from": [
+                -1.89,
+                -0.54,
+                -5.49
+              ],
+              "to": [
+                -1.71,
+                0.38,
+                -5.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
+            },
+            {
+              "name": "outlet-lip-tab-1-1",
+              "from": [
+                1.71,
+                -0.54,
+                -5.49
+              ],
+              "to": [
+                1.89,
+                0.38,
+                -5.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#iron"
+                },
+                "east": {
+                  "texture": "#iron"
+                },
+                "south": {
+                  "texture": "#iron"
+                },
+                "west": {
+                  "texture": "#iron"
+                },
+                "up": {
+                  "texture": "#iron"
+                },
+                "down": {
+                  "texture": "#iron"
+                }
+              }
             }
-          }
-        },
-        {
-          "name": "outlet-drop-2",
-          "from": [
-            -1.56,
-            3.61,
-            -14.0
-          ],
-          "to": [
-            1.56,
-            4.26,
-            -12.0
-          ],
-          "faces": {
-            "north": {
-              "texture": "#lining"
-            },
-            "east": {
-              "texture": "#lining"
-            },
-            "south": {
-              "texture": "#lining"
-            },
-            "west": {
-              "texture": "#lining"
-            },
-            "up": {
-              "texture": "#lining"
-            },
-            "down": {
-              "texture": "#lining"
-            }
-          }
-        },
-        {
-          "name": "outlet-drop-3",
-          "from": [
-            -1.56,
-            3.18,
-            -16.0
-          ],
-          "to": [
-            1.56,
-            3.83,
-            -14.0
-          ],
-          "faces": {
-            "north": {
-              "texture": "#lining"
-            },
-            "east": {
-              "texture": "#lining"
-            },
-            "south": {
-              "texture": "#lining"
-            },
-            "west": {
-              "texture": "#lining"
-            },
-            "up": {
-              "texture": "#lining"
-            },
-            "down": {
-              "texture": "#lining"
-            }
-          }
+          ]
         }
       ]
     }

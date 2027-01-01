@@ -2,7 +2,7 @@
   "type": "code",
   "modid": "gearwright",
   "name": "Gearwright",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "authors": [
     "kingedwin"
   ],
@@ -13,6 +13,6 @@
     "automation"
   ],
   "dependencies": {
-    "game": "1.22.3"
+    "game": "1.22.8"
   }
 }

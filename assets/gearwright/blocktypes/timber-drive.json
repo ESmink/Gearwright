@@ -1,0 +1,92 @@
+{
+  "code": "timberdrive",
+  "class": "GearwrightTimberDrive",
+  "entityClass": "Generic",
+  "entityBehaviors": [{ "name": "GearwrightTimberDrive" }],
+  "variantgroups": [
+    { "code": "device", "states": ["roller", "belt"] },
+    { "code": "facing", "states": ["north", "east", "south", "west"] }
+  ],
+  "behaviors": [{
+    "name": "Multiblock",
+    "propertiesByType": {
+      "*-roller-north": { "sizex": 1, "sizey": 1, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 0 } },
+      "*-roller-east": { "sizex": 2, "sizey": 1, "sizez": 1, "cposition": { "x": 1, "y": 0, "z": 0 } },
+      "*-roller-south": { "sizex": 1, "sizey": 1, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 1 } },
+      "*-roller-west": { "sizex": 2, "sizey": 1, "sizez": 1, "cposition": { "x": 0, "y": 0, "z": 0 } },
+      "*-belt-north": { "sizex": 2, "sizey": 1, "sizez": 1, "cposition": { "x": 0, "y": 0, "z": 0 } },
+      "*-belt-east": { "sizex": 1, "sizey": 1, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 0 } },
+      "*-belt-south": { "sizex": 2, "sizey": 1, "sizez": 1, "cposition": { "x": 1, "y": 0, "z": 0 } },
+      "*-belt-west": { "sizex": 1, "sizey": 1, "sizez": 2, "cposition": { "x": 0, "y": 0, "z": 1 } }
+    }
+  }],
+  "shapeInventoryByType": {
+    "*-roller-*": { "base": "gearwright:block/guided-roller" },
+    "*-belt-*": { "base": "gearwright:block/leather-belts" }
+  },
+  "shapeByType": {
+      "*-roller-north": { "base": "gearwright:block/guided-roller", "rotateY": 0 },
+      "*-roller-east": { "base": "gearwright:block/guided-roller", "rotateY": 270 },
+      "*-roller-south": { "base": "gearwright:block/guided-roller", "rotateY": 180 },
+      "*-roller-west": { "base": "gearwright:block/guided-roller", "rotateY": 90 },
+      "*-belt-north": { "base": "gearwright:block/leather-belts", "rotateY": 0 },
+      "*-belt-east": { "base": "gearwright:block/leather-belts", "rotateY": 270 },
+      "*-belt-south": { "base": "gearwright:block/leather-belts", "rotateY": 180 },
+      "*-belt-west": { "base": "gearwright:block/leather-belts", "rotateY": 90 }
+  },
+  "textures": {
+    "oak": { "base": "gearwright:block/oiled-timber" },
+    "boards": { "base": "gearwright:block/planed-timber" },
+    "iron": { "base": "gearwright:block/forged-iron" },
+    "brass": { "base": "gearwright:block/brushed-brass" },
+    "copper": { "base": "gearwright:block/worked-copper" },
+    "stone": { "base": "game:block/stone/polishedrock/basalt" },
+    "bronze": { "base": "game:block/metal/sheet/tinbronze1" },
+    "steel": { "base": "game:block/metal/sheet/steel1" },
+    "white": { "base": "game:block/clay/flintporcelain/fired" },
+    "hide": { "base": "game:block/leather/plain" }
+  },
+  "attributesByType": {
+    "*-roller-*": {
+      "handbook": {
+        "include": true, "groupBy": ["timberdrive-roller-*"],
+        "extraSections": [
+          { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-text-guided-roller" },
+          { "title": "gearwright:handbook-title-operating-sounds", "text": "gearwright:handbook-audio-timber-drive" }
+        ]
+      }
+    },
+    "*-belt-*": {
+      "handbook": {
+        "include": true, "groupBy": ["timberdrive-belt-*"],
+        "extraSections": [
+          { "title": "gearwright:handbook-title-how-to-use", "text": "gearwright:handbook-text-leather-belt" },
+          { "title": "gearwright:handbook-title-operating-sounds", "text": "gearwright:handbook-audio-timber-drive" }
+        ]
+      }
+    }
+  },
+  "creativeinventory": { "general": ["*-north"], "gearwright": ["*-north"] },
+  "blockmaterial": "Wood", "materialDensity": 850, "resistance": 4,
+  "lightAbsorption": 0, "sidesolid": { "all": false }, "sideopaque": { "all": false },
+  "rainPermeable": true, "maxStackSize": 8,
+  "drops": [{ "type": "block", "code": "gearwright:timberdrive-{device}-north" }],
+  "sounds": { "hit": "game:block/planks", "break": "game:block/planks", "place": "game:block/planks" },
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "guiTransformByType": {
+    "*-roller-*": {
+      "origin": { "x": 0.5, "y": 0.47, "z": 1 },
+      "translation": { "x": -0.5, "y": -0.8, "z": 0 },
+      "rotation": { "x": -17, "y": -57, "z": 0 },
+      "scale": 0.74
+    },
+    "*-belt-*": {
+      "origin": { "x": 1, "y": 0.42, "z": 0.5 },
+      "translation": { "x": -1, "y": -1.6, "z": 0 },
+      "rotation": { "x": -18, "y": -27, "z": 0 },
+      "scale": 0.74
+    }
+  },
+  "tpHandTransform": { "translation": { "x": -0.3, "y": -0.15, "z": -0.3 }, "scale": 0.48 },
+  "groundTransform": { "translation": { "y": 0.1 }, "scale": 0.54 }
+}

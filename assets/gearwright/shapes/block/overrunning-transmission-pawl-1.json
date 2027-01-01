@@ -2,12 +2,13 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "oakplanks": "game:block/wood/planks/oak1",
-    "plainoak": "survival:block/wood/plainoak",
-    "strippedoak": "survival:block/wood/debarked/oak",
-    "oakend": "survival:block/wood/treetrunk/debarked/oak",
+    "oakplanks": "gearwright:block/oiled-timber",
+    "plainoak": "gearwright:block/oiled-timber",
+    "strippedoak": "gearwright:block/oiled-timber",
+    "oakend": "game:block/wood/treetrunk/debarked/oak",
     "bronze": "game:block/metal/sheet/tinbronze1",
-    "brass": "game:block/metal/sheet/brass1"
+    "brass": "game:block/metal/sheet/brass1",
+    "springsteel": "game:block/metal/sheet/steel1"
   },
   "elements": [
     {
@@ -165,22 +166,22 @@
                   "group": "pawl-spring",
                   "faces": {
                     "north": {
-                      "texture": "#bronze"
+                      "texture": "#springsteel"
                     },
                     "east": {
-                      "texture": "#bronze"
+                      "texture": "#springsteel"
                     },
                     "south": {
-                      "texture": "#bronze"
+                      "texture": "#springsteel"
                     },
                     "west": {
-                      "texture": "#bronze"
+                      "texture": "#springsteel"
                     },
                     "up": {
-                      "texture": "#bronze"
+                      "texture": "#springsteel"
                     },
                     "down": {
-                      "texture": "#bronze"
+                      "texture": "#springsteel"
                     }
                   }
                 }

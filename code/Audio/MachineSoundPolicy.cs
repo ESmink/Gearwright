@@ -11,6 +11,9 @@ internal static class MachineSoundPolicy
 {
     internal const float ConstantRange = 2, InformationalRange = 5, WarningRange = 20;
     internal const float ConstantVolume = .5f, InformationalVolume = .34f, WarningVolume = 1;
+    internal const float FlywheelBellRange = 3 * WarningRange, FlywheelBellVolume = .42f;
+    internal static float BellGain(double distance) =>
+        FlywheelBellVolume * DistanceFade(distance, FlywheelBellRange, 2);
     internal const float AirflowVolume = .4f;
     internal const float IrrigationRange = 5;
     internal const int WorkVariations = 4;

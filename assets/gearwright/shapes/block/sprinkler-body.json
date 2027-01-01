@@ -2,7 +2,8 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "steel": "game:block/metal/sheet/steel1"
+    "steel": "game:block/metal/sheet/steel1",
+    "journal": "game:block/metal/sheet/tinbronze1"
   },
   "elements": [
     {
@@ -17,7 +18,6 @@
         6.25,
         10.5
       ],
-      "group": "sprinkler-body",
       "faces": {
         "north": {
           "texture": "#steel"
@@ -43,95 +43,14 @@
       "name": "spindle",
       "from": [
         7.5,
-        1.5,
+        1.9,
         7.5
       ],
       "to": [
         8.5,
-        6.0,
+        5.25,
         8.5
       ],
-      "group": "sprinkler-body",
-      "faces": {
-        "north": {
-          "texture": "#steel"
-        },
-        "east": {
-          "texture": "#steel"
-        },
-        "south": {
-          "texture": "#steel"
-        },
-        "west": {
-          "texture": "#steel"
-        },
-        "up": {
-          "texture": "#steel"
-        },
-        "down": {
-          "texture": "#steel"
-        }
-      }
-    },
-    {
-      "name": "left-yoke",
-      "from": [
-        4.75,
-        1.8,
-        6.75
-      ],
-      "to": [
-        6.1,
-        6.0,
-        9.25
-      ],
-      "rotationOrigin": [
-        5.4,
-        3.9,
-        8.0
-      ],
-      "rotationZ": -18.0,
-      "group": "sprinkler-body",
-      "faces": {
-        "north": {
-          "texture": "#steel"
-        },
-        "east": {
-          "texture": "#steel"
-        },
-        "south": {
-          "texture": "#steel"
-        },
-        "west": {
-          "texture": "#steel"
-        },
-        "up": {
-          "texture": "#steel"
-        },
-        "down": {
-          "texture": "#steel"
-        }
-      }
-    },
-    {
-      "name": "right-yoke",
-      "from": [
-        9.9,
-        1.8,
-        6.75
-      ],
-      "to": [
-        11.25,
-        6.0,
-        9.25
-      ],
-      "rotationOrigin": [
-        10.6,
-        3.9,
-        8.0
-      ],
-      "rotationZ": 18.0,
-      "group": "sprinkler-body",
       "faces": {
         "north": {
           "texture": "#steel"
@@ -165,7 +84,6 @@
         1.9,
         10.25
       ],
-      "group": "sprinkler-body",
       "faces": {
         "north": {
           "texture": "#steel"
@@ -191,33 +109,646 @@
       "name": "rotor-pin",
       "from": [
         7.4,
-        0.72,
+        0.65,
         7.4
       ],
       "to": [
         8.6,
-        1.35,
+        1.2,
         8.6
       ],
-      "group": "sprinkler-body",
       "faces": {
         "north": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "east": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "south": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "west": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "up": {
-          "texture": "#steel"
+          "texture": "#journal"
         },
         "down": {
-          "texture": "#steel"
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "bush",
+      "from": [
+        8.0,
+        2.25,
+        8.0
+      ],
+      "to": [
+        8.0,
+        2.25,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        2.25,
+        8.0
+      ],
+      "rotationX": -90.0,
+      "children": [
+        {
+          "name": "bush-0",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-1",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-2",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-3",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-4",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-5",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-6",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-7",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "left-yoke",
+      "from": [
+        5.83,
+        1.79,
+        7.15
+      ],
+      "to": [
+        6.61,
+        5.38,
+        8.85
+      ],
+      "rotationOrigin": [
+        6.22,
+        3.55,
+        8.0
+      ],
+      "rotationZ": 8.0,
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "pivot-left-0",
+      "from": [
+        5.97,
+        1.33,
+        5.61
+      ],
+      "to": [
+        6.47,
+        1.79,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "pivot-left-1",
+      "from": [
+        5.97,
+        5.45,
+        5.36
+      ],
+      "to": [
+        6.47,
+        5.91,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "right-yoke",
+      "from": [
+        9.39,
+        1.79,
+        7.15
+      ],
+      "to": [
+        10.17,
+        5.38,
+        8.85
+      ],
+      "rotationOrigin": [
+        9.78,
+        3.55,
+        8.0
+      ],
+      "rotationZ": -8.0,
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "pivot-right-0",
+      "from": [
+        9.53,
+        1.33,
+        5.61
+      ],
+      "to": [
+        10.03,
+        1.79,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "pivot-right-1",
+      "from": [
+        9.53,
+        5.45,
+        5.36
+      ],
+      "to": [
+        10.03,
+        5.91,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
         }
       }
     }

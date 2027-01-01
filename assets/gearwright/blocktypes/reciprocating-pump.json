@@ -6,10 +6,10 @@
   "shape": { "base": "gearwright:block/gearwright-empty" },
   "shapeInventory": { "base": "gearwright:block/reciprocating-pump-inventory" },
   "textures": {
-    "gw-oak": { "base": "game:block/wood/debarked/oak" },
-    "gw-iron": { "base": "game:block/metal/sheet-plain/iron2" },
+    "gw-oak": { "base": "gearwright:block/oiled-timber" },
+    "gw-iron": { "base": "gearwright:block/forged-iron" },
     "gw-bronze": { "base": "game:block/metal/sheet/tinbronze1" },
-    "gw-copper": { "base": "game:block/metal/sheet/copper1" },
+    "gw-copper": { "base": "gearwright:block/worked-copper" },
     "gw-glass": { "base": "gearwright:block/inspection-glass" },
     "gw-shadow": { "base": "gearwright:block/inspection-shadow" }
   },
@@ -43,8 +43,9 @@
     "walk": "game:walk/stone"
   },
   "guiTransform": {
-    "translation": { "x": 0, "y": -0.1, "z": 0 },
+    "origin": { "x": 0.5, "y": 0.884, "z": 0.5 },
+    "translation": { "x": -0.5, "y": -2.5, "z": 0 },
     "rotation": { "x": -20, "y": -35, "z": 0 },
-    "scale": 0.72
+    "scale": 0.78
   }
 }

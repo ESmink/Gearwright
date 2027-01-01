@@ -6,6 +6,7 @@ on the underside and each side. The side outlets are one model pixel lower
 than the approved review package, as requested for runtime.
 """
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.model import ModelPackage, Shape
 
 
@@ -53,6 +54,13 @@ def _tube(shape: Shape) -> None:
         faces=("east",),
         group="outlets",
     )
+
+
+    # Slim rolled bronze lips around the three original drilled outlets.
+    from graphics.models.parts.steam_workshop import Part
+    for i,(at,angle) in enumerate((((6.25,6.65,8),90),((9.75,6.65,8),-90),((8,6,8),180))):
+        boss = Part(shape).joint(f"outlet-{i}",at,(0,0,angle))
+        boss.sleeve("lip",(0,.10,0),"y",.69,.2,"bronze",thickness=.24)
 
 
 def _connection(shape: Shape) -> None:
@@ -115,20 +123,32 @@ def _support(shape: Shape) -> None:
         ("ceiling-beam", (4.25, 14.2, z0), (11.75, 16, z1)),
         ("west-drop", (5, 6, z0), (6.25, 14.2, z1)),
         ("east-drop", (9.75, 6, z0), (11, 14.2, z1)),
-        ("bottom-cradle", (5, 5, z0), (11, 6.2, z1)),
+        ("bottom-cradle", (5, 5, z0), (11, 6, z1)),
     ):
         shape.box(name, start, end, texture="#wood", group="support")
+
+
+    _pegs(shape,3.1,"support")
+
+
+def _pegs(shape,z,label):
+    for side in (-1,1):
+        x = 8+side*2.39
+        for y in (6.56,13.7):
+            shape.box(f"peg-{label}-{side}-{y}",(x-.24,y-.24,z-.90),(x+.24,y+.24,z+.90),
+                      texture="#wood",uv=(7,6,8,7),group="support")
 
 
 def _inventory(shape: Shape) -> None:
     _tube(shape)
     _textures(shape, wood=True)
     for suffix, z0, z1 in (("north", 2.35, 3.85), ("south", 12.15, 13.65)):
+        _pegs(shape,(z0+z1)/2,suffix)
         for name, start, end in (
             ("ceiling-beam", (4.25, 14.2, z0), (11.75, 16, z1)),
             ("west-drop", (5, 6, z0), (6.25, 14.2, z1)),
             ("east-drop", (9.75, 6, z0), (11, 14.2, z1)),
-            ("bottom-cradle", (5, 5, z0), (11, 6.2, z1)),
+            ("bottom-cradle", (5, 5, z0), (11, 6, z1)),
         ):
             shape.box(f"{suffix}-{name}", start, end, texture="#wood", group="support")
 
@@ -162,4 +182,4 @@ def build() -> ModelPackage:
     package.shape(_shape("irrigator-pipe-endpoint", _endpoint), "assets/gearwright/shapes/block/irrigator-pipe-endpoint.json")
     package.shape(_shape("irrigator-pipe-support", _support), "assets/gearwright/shapes/block/irrigator-pipe-support.json")
     package.shape(_shape("irrigator-pipe-inventory", _inventory), "assets/gearwright/shapes/block/irrigator-pipe-inventory.json")
-    return package
+    return finish_workshop(package)

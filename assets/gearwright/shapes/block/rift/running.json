@@ -3,13 +3,15 @@
   "textureHeight": 16,
   "textures": {
     "stone": "game:block/stone/polishedrock/basalt",
-    "iron": "game:block/metal/sheet-plain/iron2",
-    "copper": "game:block/metal/sheet/copper1",
+    "iron": "gearwright:block/forged-iron",
+    "copper": "gearwright:block/worked-copper",
     "bronze": "game:block/metal/sheet/tinbronze1",
     "clay": "game:block/clay/flintporcelain/fired",
-    "oak": "game:block/wood/debarked/oak",
+    "oak": "gearwright:block/oiled-timber",
     "dark": "game:block/coal/charcoal",
-    "temporal": "game:item/resource/temporalgear"
+    "temporal": "game:item/resource/temporalgear",
+    "patina": "game:block/metal/tarnished/copper",
+    "plate": "game:block/metal/plate/copper"
   },
   "elements": [
     {
@@ -2597,6 +2599,802 @@
           }
         }
       ]
+    },
+    {
+      "name": "skirt",
+      "from": [
+        8.0,
+        2.95,
+        8.0
+      ],
+      "to": [
+        8.0,
+        2.95,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        2.95,
+        8.0
+      ],
+      "rotationX": -90.0,
+      "children": [
+        {
+          "name": "skirt-0",
+          "from": [
+            -1.474600282,
+            3.33,
+            -0.37
+          ],
+          "to": [
+            1.474600282,
+            3.56,
+            0.37
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#patina"
+            },
+            "east": {
+              "texture": "#patina"
+            },
+            "south": {
+              "texture": "#patina"
+            },
+            "west": {
+              "texture": "#patina"
+            },
+            "up": {
+              "texture": "#patina"
+            },
+            "down": {
+              "texture": "#patina"
+            }
+          }
+        },
+        {
+          "name": "skirt-1",
+          "from": [
+            -1.474600282,
+            3.33,
+            -0.37
+          ],
+          "to": [
+            1.474600282,
+            3.56,
+            0.37
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#patina"
+            },
+            "east": {
+              "texture": "#patina"
+            },
+            "south": {
+              "texture": "#patina"
+            },
+            "west": {
+              "texture": "#patina"
+            },
+            "up": {
+              "texture": "#patina"
+            },
+            "down": {
+              "texture": "#patina"
+            }
+          }
+        },
+        {
+          "name": "skirt-2",
+          "from": [
+            -1.474600282,
+            3.33,
+            -0.37
+          ],
+          "to": [
+            1.474600282,
+            3.56,
+            0.37
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#patina"
+            },
+            "east": {
+              "texture": "#patina"
+            },
+            "south": {
+              "texture": "#patina"
+            },
+            "west": {
+              "texture": "#patina"
+            },
+            "up": {
+              "texture": "#patina"
+            },
+            "down": {
+              "texture": "#patina"
+            }
+          }
+        },
+        {
+          "name": "skirt-3",
+          "from": [
+            -1.474600282,
+            3.33,
+            -0.37
+          ],
+          "to": [
+            1.474600282,
+            3.56,
+            0.37
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#patina"
+            },
+            "east": {
+              "texture": "#patina"
+            },
+            "south": {
+              "texture": "#patina"
+            },
+            "west": {
+              "texture": "#patina"
+            },
+            "up": {
+              "texture": "#patina"
+            },
+            "down": {
+              "texture": "#patina"
+            }
+          }
+        },
+        {
+          "name": "skirt-4",
+          "from": [
+            -1.474600282,
+            3.33,
+            -0.37
+          ],
+          "to": [
+            1.474600282,
+            3.56,
+            0.37
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#patina"
+            },
+            "east": {
+              "texture": "#patina"
+            },
+            "south": {
+              "texture": "#patina"
+            },
+            "west": {
+              "texture": "#patina"
+            },
+            "up": {
+              "texture": "#patina"
+            },
+            "down": {
+              "texture": "#patina"
+            }
+          }
+        },
+        {
+          "name": "skirt-5",
+          "from": [
+            -1.474600282,
+            3.33,
+            -0.37
+          ],
+          "to": [
+            1.474600282,
+            3.56,
+            0.37
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#patina"
+            },
+            "east": {
+              "texture": "#patina"
+            },
+            "south": {
+              "texture": "#patina"
+            },
+            "west": {
+              "texture": "#patina"
+            },
+            "up": {
+              "texture": "#patina"
+            },
+            "down": {
+              "texture": "#patina"
+            }
+          }
+        },
+        {
+          "name": "skirt-6",
+          "from": [
+            -1.474600282,
+            3.33,
+            -0.37
+          ],
+          "to": [
+            1.474600282,
+            3.56,
+            0.37
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#patina"
+            },
+            "east": {
+              "texture": "#patina"
+            },
+            "south": {
+              "texture": "#patina"
+            },
+            "west": {
+              "texture": "#patina"
+            },
+            "up": {
+              "texture": "#patina"
+            },
+            "down": {
+              "texture": "#patina"
+            }
+          }
+        },
+        {
+          "name": "skirt-7",
+          "from": [
+            -1.474600282,
+            3.33,
+            -0.37
+          ],
+          "to": [
+            1.474600282,
+            3.56,
+            0.37
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#patina"
+            },
+            "east": {
+              "texture": "#patina"
+            },
+            "south": {
+              "texture": "#patina"
+            },
+            "west": {
+              "texture": "#patina"
+            },
+            "up": {
+              "texture": "#patina"
+            },
+            "down": {
+              "texture": "#patina"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "neck-band",
+      "from": [
+        8.0,
+        10.94,
+        8.0
+      ],
+      "to": [
+        8.0,
+        10.94,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        10.94,
+        8.0
+      ],
+      "rotationX": -90.0,
+      "children": [
+        {
+          "name": "neck-band-0",
+          "from": [
+            -0.7538686835,
+            1.68,
+            -0.19
+          ],
+          "to": [
+            0.7538686835,
+            1.82,
+            0.19
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#plate"
+            },
+            "east": {
+              "texture": "#plate"
+            },
+            "south": {
+              "texture": "#plate"
+            },
+            "west": {
+              "texture": "#plate"
+            },
+            "up": {
+              "texture": "#plate"
+            },
+            "down": {
+              "texture": "#plate"
+            }
+          }
+        },
+        {
+          "name": "neck-band-1",
+          "from": [
+            -0.7538686835,
+            1.68,
+            -0.19
+          ],
+          "to": [
+            0.7538686835,
+            1.82,
+            0.19
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#plate"
+            },
+            "east": {
+              "texture": "#plate"
+            },
+            "south": {
+              "texture": "#plate"
+            },
+            "west": {
+              "texture": "#plate"
+            },
+            "up": {
+              "texture": "#plate"
+            },
+            "down": {
+              "texture": "#plate"
+            }
+          }
+        },
+        {
+          "name": "neck-band-2",
+          "from": [
+            -0.7538686835,
+            1.68,
+            -0.19
+          ],
+          "to": [
+            0.7538686835,
+            1.82,
+            0.19
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#plate"
+            },
+            "east": {
+              "texture": "#plate"
+            },
+            "south": {
+              "texture": "#plate"
+            },
+            "west": {
+              "texture": "#plate"
+            },
+            "up": {
+              "texture": "#plate"
+            },
+            "down": {
+              "texture": "#plate"
+            }
+          }
+        },
+        {
+          "name": "neck-band-3",
+          "from": [
+            -0.7538686835,
+            1.68,
+            -0.19
+          ],
+          "to": [
+            0.7538686835,
+            1.82,
+            0.19
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#plate"
+            },
+            "east": {
+              "texture": "#plate"
+            },
+            "south": {
+              "texture": "#plate"
+            },
+            "west": {
+              "texture": "#plate"
+            },
+            "up": {
+              "texture": "#plate"
+            },
+            "down": {
+              "texture": "#plate"
+            }
+          }
+        },
+        {
+          "name": "neck-band-4",
+          "from": [
+            -0.7538686835,
+            1.68,
+            -0.19
+          ],
+          "to": [
+            0.7538686835,
+            1.82,
+            0.19
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#plate"
+            },
+            "east": {
+              "texture": "#plate"
+            },
+            "south": {
+              "texture": "#plate"
+            },
+            "west": {
+              "texture": "#plate"
+            },
+            "up": {
+              "texture": "#plate"
+            },
+            "down": {
+              "texture": "#plate"
+            }
+          }
+        },
+        {
+          "name": "neck-band-5",
+          "from": [
+            -0.7538686835,
+            1.68,
+            -0.19
+          ],
+          "to": [
+            0.7538686835,
+            1.82,
+            0.19
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#plate"
+            },
+            "east": {
+              "texture": "#plate"
+            },
+            "south": {
+              "texture": "#plate"
+            },
+            "west": {
+              "texture": "#plate"
+            },
+            "up": {
+              "texture": "#plate"
+            },
+            "down": {
+              "texture": "#plate"
+            }
+          }
+        },
+        {
+          "name": "neck-band-6",
+          "from": [
+            -0.7538686835,
+            1.68,
+            -0.19
+          ],
+          "to": [
+            0.7538686835,
+            1.82,
+            0.19
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#plate"
+            },
+            "east": {
+              "texture": "#plate"
+            },
+            "south": {
+              "texture": "#plate"
+            },
+            "west": {
+              "texture": "#plate"
+            },
+            "up": {
+              "texture": "#plate"
+            },
+            "down": {
+              "texture": "#plate"
+            }
+          }
+        },
+        {
+          "name": "neck-band-7",
+          "from": [
+            -0.7538686835,
+            1.68,
+            -0.19
+          ],
+          "to": [
+            0.7538686835,
+            1.82,
+            0.19
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#plate"
+            },
+            "east": {
+              "texture": "#plate"
+            },
+            "south": {
+              "texture": "#plate"
+            },
+            "west": {
+              "texture": "#plate"
+            },
+            "up": {
+              "texture": "#plate"
+            },
+            "down": {
+              "texture": "#plate"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "retainer--1-0",
+      "from": [
+        4.19,
+        3.45,
+        7.58
+      ],
+      "to": [
+        4.85,
+        3.95,
+        8.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "name": "retainer--1-1",
+      "from": [
+        4.19,
+        7.92,
+        7.58
+      ],
+      "to": [
+        4.85,
+        8.42,
+        8.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "name": "retainer-1-0",
+      "from": [
+        11.15,
+        3.45,
+        7.58
+      ],
+      "to": [
+        11.81,
+        3.95,
+        8.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "name": "retainer-1-1",
+      "from": [
+        11.15,
+        7.92,
+        7.58
+      ],
+      "to": [
+        11.81,
+        8.42,
+        8.42
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bronze"
+        },
+        "east": {
+          "texture": "#bronze"
+        },
+        "south": {
+          "texture": "#bronze"
+        },
+        "west": {
+          "texture": "#bronze"
+        },
+        "up": {
+          "texture": "#bronze"
+        },
+        "down": {
+          "texture": "#bronze"
+        }
+      }
     },
     {
       "name": "rotating-fork",

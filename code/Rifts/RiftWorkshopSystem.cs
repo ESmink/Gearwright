@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Gearwright.Cartography;
 using Gearwright.Steam;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
@@ -20,6 +21,41 @@ public sealed class RiftWorkshopSystem : ModSystem
     private ModSystemRifts? vanilla;
     private SystemTemporalStability? stability;
     private long listener;
+    private const string BreachChannel = "gearwright-rift-breaches";
+    private ICoreServerAPI? server;
+    private IServerNetworkChannel? channel;
+    private readonly Dictionary<string,BlockPos[]> visible = new();
+    private RiftBreachAreas breaches = new();
+    private volatile BlockPos[] centers = [];
+    private bool loaded;
+    private float elapsed;
+    internal const string WindowShader = "gearwrightcontainedrift";
+    private ICoreClientAPI? client;
+
+    public override void StartClientSide(ICoreClientAPI api)
+    {
+        client = api;
+        api.Network.RegisterChannel(BreachChannel).RegisterMessageType<RiftBreachSnapshot>()
+            .SetMessageHandler<RiftBreachSnapshot>(Receive);
+        api.Event.ReloadShader += LoadWindowShader;
+        LoadWindowShader();
+    }
+
+    // Natural rifts and their renderer can be disabled by world settings.
+    // Keep one file shader for all the contained openings on this client.
+    private bool LoadWindowShader()
+    {
+        var shaders = client!.Shader;
+        var program = shaders.NewShaderProgram();
+        program.AssetDomain = "gearwright";
+        program.VertexShader = shaders.NewShader(EnumShaderType.VertexShader);
+        program.FragmentShader = shaders.NewShader(EnumShaderType.FragmentShader);
+        shaders.RegisterFileShaderProgram(WindowShader, program);
+        if (program.Compile()) return true;
+        program.Dispose();
+        client.Logger.Error("[Gearwright] Could not compile the contained rift shader. Trying the natural rift effect.");
+        return false;
+    }
 
     public override void Start(ICoreAPI api)
     {
@@ -28,16 +64,65 @@ public sealed class RiftWorkshopSystem : ModSystem
         api.RegisterBlockEntityClass("GearwrightRiftMachine", typeof(RiftMachine));
         api.RegisterBlockBehaviorClass("GearwrightRiftRing", typeof(BlockBehaviorCartographyMultiblock));
         api.RegisterBlockBehaviorClass("GearwrightRiftFork", typeof(ProcessVatFootprint));
-        api.Event.OnGetClimate += Humidify;
         stability = api.ModLoader.GetModSystem<SystemTemporalStability>();
         if (stability != null) stability.OnGetTemporalStability += Stabilize;
     }
 
     public override void StartServerSide(ICoreServerAPI server)
     {
+        this.server = server;
+        channel = server.Network.RegisterChannel(BreachChannel).RegisterMessageType<RiftBreachSnapshot>();
+        server.Event.SaveGameLoaded += Load;
+        server.Event.SaveGameCreated += Load;
+        server.Event.GameWorldSave += Save;
+        server.Event.PlayerNowPlaying += Join;
+        server.Event.PlayerLeave += Leave;
         vanilla = server.ModLoader.GetModSystem<ModSystemRifts>();
         if (vanilla != null) vanilla.OnTrySpawnRift += PreventNatural;
         listener = server.Event.RegisterGameTickListener(Tick, 250);
+    }
+
+    private void Load()
+    {
+        if (loaded) return;
+        loaded = true;
+        breaches = RiftBreachAreas.Read(server!.WorldManager.SaveGame.GetData(RiftBreachAreas.Key),server.Logger);
+        centers = breaches.Centers;
+    }
+
+    private void Save()
+    {
+        if (!loaded || !breaches.Dirty || breaches.Write() is not { } bytes) return;
+        server!.WorldManager.SaveGame.StoreData(RiftBreachAreas.Key,bytes);
+        breaches.Saved();
+    }
+
+    private void Join(IServerPlayer player)
+    {
+        visible.Remove(player.PlayerUID);
+        UpdatePlayer(player);
+    }
+
+    private void Leave(IServerPlayer player) => visible.Remove(player.PlayerUID);
+
+    // Keep unrevealed workshops out of distant players' network packets.
+    private void UpdatePlayer(IServerPlayer player)
+    {
+        if (player.Entity?.Pos is not { } pos) return;
+        const double interest = RiftBreachAreas.Radius + 32;
+        var nearby = centers.Where(c => c.dimension == pos.Dimension &&
+            pos.SquareDistanceTo(c.X+.5,c.Y+.5,c.Z+.5) <= interest*interest).ToArray();
+        if (visible.TryGetValue(player.PlayerUID,out var prior) && prior.SequenceEqual(nearby)) return;
+        channel!.SendPacket(RiftBreachSnapshot.From(nearby),player);
+        visible[player.PlayerUID] = nearby;
+    }
+
+    internal void Receive(RiftBreachSnapshot snapshot) => centers = snapshot.Positions();
+
+    private void UpdatePlayers()
+    {
+        if (server == null) return;
+        foreach (var player in server.World.AllOnlinePlayers.OfType<IServerPlayer>()) UpdatePlayer(player);
     }
 
     internal void Add(RiftMachine m)
@@ -68,7 +153,13 @@ public sealed class RiftWorkshopSystem : ModSystem
 
     internal void Tick(float dt)
     {
-        if (machines.Count == 0 || !float.IsFinite(dt) || dt <= 0) return;
+        if (!float.IsFinite(dt) || dt <= 0) return;
+        if (breaches.Count > 0 && (elapsed += dt) >= 1)
+        {
+            elapsed = 0;
+            AdvanceBreaches();
+        }
+        if (machines.Count == 0) return;
         dt = Math.Min(dt, .25f);
         bool changed = false;
         foreach (var m in machines.Values)
@@ -81,10 +172,10 @@ public sealed class RiftWorkshopSystem : ModSystem
         if (changed) PublishSteam();
         foreach (var group in generators.Values)
             foreach (var m in group)
-                m.Drive(dt, CountForks(m.Pos));
+                if (!m.Creative) m.Drive(dt, CountForks(m.Pos));
     }
 
-    // Climate queries can run off-thread. Only publish immutable position snapshots.
+    // Publish immutable snapshots for stability and natural rift queries.
     internal void PublishSteam()
     {
         steam = machines.Values.Where(m => !m.Generator && m.Running)
@@ -119,14 +210,21 @@ public sealed class RiftWorkshopSystem : ModSystem
             handling = EnumHandling.PreventDefault;
     }
 
-    internal float Stabilize(float local, double x, double y, double z) =>
-        Math.Max(local, Math.Min(1.5f, local + Nearby(x,y,z) * .15f));
-
-    internal void Humidify(ref ClimateCondition condition, BlockPos pos, EnumGetClimateMode mode, double date)
+    internal float Stabilize(float local, double x, double y, double z)
     {
-        if (condition == null || pos.dimension != 0 || mode != EnumGetClimateMode.NowValues) return;
-        int count = Nearby(pos.X+.5, pos.Y+.5, pos.Z+.5);
-        if (count > 0) condition.Rainfall = Math.Max(condition.Rainfall, Math.Min(1, condition.Rainfall + .1f * count));
+        float value = Math.Max(local, Math.Min(1.5f, local + Nearby(x,y,z) * .15f));
+        const int radius = RiftBreachAreas.Radius;
+        double nearest = radius * radius;
+        foreach (var p in centers)
+        {
+            double dx = x-p.X-.5, dy = y-p.Y-.5, dz = z-p.Z-.5;
+            nearest = Math.Min(nearest,dx*dx + dy*dy + dz*dz);
+        }
+        if (nearest >= radius * radius) return value;
+        // A four-fork installation cannot cancel its own breach. Fade back
+        // to the local value in the outer half without boosting worse areas.
+        double t = Math.Max(0, Math.Sqrt(nearest) * 2 / radius - 1);
+        return (float)Math.Min(value, .05 + (value-.05)*t*t*(3-2*t));
     }
 
     internal RiftMachine? Source(BlockPos p)
@@ -140,11 +238,10 @@ public sealed class RiftWorkshopSystem : ModSystem
             if (!generators.TryGetValue((x,z), out var group)) continue;
             foreach (var m in group)
             {
-                if (!m.Supplying) continue;
                 var q = m.Pos;
                 int dx = q.X-p.X, dy = q.Y-p.Y, dz = q.Z-p.Z;
                 int distance = dx*dx + dy*dy + dz*dz;
-                if (distance > nearest || !SteamWorkshopSystem.SameClaim(m.Api.World, p, q)) continue;
+                if (distance > nearest || !SteamWorkshopSystem.SameClaim(m.Api.World, p, q) || !m.Supplying) continue;
                 if (distance == nearest && best != null && (q.X,q.Y,q.Z).CompareTo((best.Pos.X,best.Pos.Y,best.Pos.Z)) >= 0) continue;
                 best = m;
                 nearest = distance;
@@ -156,29 +253,56 @@ public sealed class RiftWorkshopSystem : ModSystem
     internal void Breach(RiftMachine m)
     {
         var world = m.Api.World;
+        double now = world.Calendar.TotalHours;
+        double day = world.Calendar.HoursPerDay;
+        if (!(day > 0) || !double.IsFinite(day)) day = 24;
+        breaches.Start(m.Pos,now,now+day);
+        centers = breaches.Centers;
+        UpdatePlayers();
+        ReleaseRifts(world,m.Pos,Range,now,now+day,m.Aperture);
+    }
+
+    private void AdvanceBreaches()
+    {
+        var world = api!.World;
+        double now = world.Calendar.TotalHours;
+        if (breaches.Expire(now)) centers = breaches.Centers;
+        UpdatePlayers();
+        if (breaches.TakeWave(now) is not { } wave ||
+            world.BlockAccessor.GetChunkAtBlockPos(wave.Center) == null) return;
+        ReleaseRifts(world,wave.Center,RiftBreachAreas.Radius,now,Math.Min(wave.Expires,now+6));
+    }
+
+    private void ReleaseRifts(IWorldAccessor world, BlockPos center, int radius, double now, double expires,
+        Vec3d? aperture = null)
+    {
         if (vanilla?.riftsById == null || world.Config?.GetString("temporalRifts", "visible") == "off") return;
-        var positions = new List<Vec3d> { m.Aperture };
+        var positions = new List<Vec3d>();
+        if (aperture != null) positions.Add(aperture);
+        var origin = aperture ?? center.ToVec3d().Add(.5,.5,.5);
+        int target = aperture == null ? 2 : 4;
         double phase = world.Rand.NextDouble() * Math.Tau;
-        for (int i = 0; i < 48 && positions.Count < 4; i++)
+        var access = world.BlockAccessor;
+        for (int i = 0; i < 48 && positions.Count < target; i++)
         {
-            double angle = phase + i * 2.4, radius = 4 + world.Rand.NextDouble() * (Range - 6);
-            var p = m.Pos.AddCopy((int)Math.Round(Math.Cos(angle)*radius), 0, (int)Math.Round(Math.Sin(angle)*radius));
-            var access = world.BlockAccessor;
+            double angle = phase + i * 2.4, distance = 4 + world.Rand.NextDouble() * (radius - 6);
+            var p = center.AddCopy((int)Math.Round(Math.Cos(angle)*distance), 0, (int)Math.Round(Math.Sin(angle)*distance));
             if (access.GetChunkAtBlockPos(p) == null) continue;
             int surface = access.GetRainMapHeightAt(p) + 1;
-            if (Math.Abs(surface - p.Y) <= 6) p.Y = surface;
+            if (Math.Abs(surface - p.Y) <= (aperture == null ? 24 : 6)) p.Y = surface;
             if (access.GetChunkAtBlockPos(p) == null || access.GetChunkAtBlockPos(p.UpCopy()) == null ||
                 access.GetBlock(p).Replaceable < 6000 || access.GetBlock(p.UpCopy()).Replaceable < 6000 ||
-                !SteamWorkshopSystem.SameClaim(world, m.Pos, p)) continue;
+                !SteamWorkshopSystem.SameClaim(world, center, p)) continue;
             var point = p.ToVec3d().Add(.5, 1, .5);
-            if (point.SquareDistanceTo(m.Aperture) <= Range*Range && positions.All(v => v.SquareDistanceTo(point) >= 9))
+            if (point.SquareDistanceTo(origin) <= radius*radius && positions.All(v => v.SquareDistanceTo(point) >= 9))
                 positions.Add(point);
         }
-        Spawn(vanilla, positions, world.Calendar.TotalHours);
+        if (positions.Count == 0) return;
+        Spawn(vanilla, positions, now, expires);
         vanilla.BroadCastRifts(null!);
     }
 
-    internal static void Spawn(ModSystemRifts rifts, IEnumerable<Vec3d> positions, double now)
+    private static void Spawn(ModSystemRifts rifts, IEnumerable<Vec3d> positions, double now, double expires)
     {
         // The vanilla save and broadcast use the ID index. ServerRifts is its cached snapshot.
         foreach (var position in positions)
@@ -186,7 +310,7 @@ public sealed class RiftWorkshopSystem : ModSystem
             int id = rifts.NextRiftId;
             while (rifts.riftsById.ContainsKey(id)) id = rifts.NextRiftId;
             var rift = new Rift { RiftId = id, Size = 2, Position = position, Visible = true,
-                SpawnedTotalHours = now, DieAtTotalHours = now + 48 };
+                SpawnedTotalHours = now, DieAtTotalHours = expires };
             rifts.riftsById.Add(rift.RiftId, rift);
             rifts.ServerRifts?.Add(rift);
         }
@@ -194,11 +318,18 @@ public sealed class RiftWorkshopSystem : ModSystem
 
     public override void Dispose()
     {
-        if (api != null)
+        if (client != null) client.Event.ReloadShader -= LoadWindowShader;
+        if (server != null)
         {
-            api.Event.OnGetClimate -= Humidify;
-            if (listener != 0) api.Event.UnregisterGameTickListener(listener);
+            server.Event.SaveGameLoaded -= Load;
+            server.Event.SaveGameCreated -= Load;
+            server.Event.GameWorldSave -= Save;
+            server.Event.PlayerNowPlaying -= Join;
+            server.Event.PlayerLeave -= Leave;
         }
+        centers = [];
+        visible.Clear();
+        if (listener != 0) api?.Event.UnregisterGameTickListener(listener);
         if (stability != null) stability.OnGetTemporalStability -= Stabilize;
         if (vanilla != null) vanilla.OnTrySpawnRift -= PreventNatural;
         machines.Clear();

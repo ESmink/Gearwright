@@ -6,6 +6,7 @@ from collections import OrderedDict
 from copy import deepcopy
 from typing import Mapping
 
+from graphics.models.parts.workshop_finish import finish as finish_workshop
 from gearwright_graphics.compiler import compile_shape
 from gearwright_graphics.model import ModelPackage, ReviewAssembly, ReviewScene, Shape, Vec3
 
@@ -94,6 +95,24 @@ def _arm(shape: Shape) -> None:
         shape.box(name, from_, to, texture=COPPER, group="attachment")
 
 
+    _socket(shape,"north",(0,180,0))
+
+
+def _socket(shape, label, rotation):
+    from graphics.models.parts.steam_workshop import Part
+    shape.texture("collar","game:block/metal/tarnished/copper")
+    shape.texture("plate","game:block/metal/plate/copper")
+    shape.texture("journal","game:block/metal/sheet/tinbronze1")
+    pipe = Part(shape).joint(label+"-tube",(8,8,8),rotation)
+    for side in range(4):
+        flat = pipe.joint("edge-"+str(side),(0,0,0),(0,0,90*side))
+        # Start beyond the adjacent socket's widest point on an elbow.
+        flat.box("socket",(-2,2,2.30),(2.27,2.27,3.10),"collar",uv=(2,2,7,3))
+        flat.box("keeper",(-.96,2.27,2.34),(.96,2.42,3.01),"plate")
+        for x in (-.6,.6):
+            flat.box("head-"+str(x),(x-.14,2.42,2.49),(x+.14,2.56,2.81),"journal")
+
+
 def _cap(shape: Shape) -> None:
     _textures(shape)
     shape.box("face-cap", (6.5, 6.5, 6), (9.5, 9.5, 6.5), texture=COPPER, group="attachment")
@@ -143,6 +162,10 @@ def _inventory(shape: Shape) -> None:
     shape.box("front-glass", (6.5, 6.5, 6), (9.5, 9.5, 6.5), texture="#glass", faces=("north",), uv=(0, 0, 16, 16), render_pass=1, group="window")
     for name, from_, to in (("west-cap", (6, 6.5, 6.5), (6.5, 9.5, 9.5)), ("bottom-cap", (6.5, 6, 6.5), (9.5, 6.5, 9.5)), ("top-cap", (6.5, 9.5, 6.5), (9.5, 10, 9.5))):
         shape.box(name, from_, to, texture=COPPER, group="attachment")
+
+
+    _socket(shape,"east",(0,90,0))
+    _socket(shape,"south",(0,0,0))
 
 
 def _intake(shape: Shape, *, installed: bool) -> None:
@@ -200,7 +223,7 @@ def build() -> ModelPackage:
     package.add_scene(ReviewScene("active-window-sprinkler", ({"asset": "gearwright:block/fluid-pipe-center", "state": {"north": "connection", "east": "window", "south": "intake", "down": "sprinkler"}, "pressure": 100, "role": "target"},), ("front-right", "top"), assemblies))
     package.add_scene(ReviewScene("normal", ({"asset": "gearwright:block/fluid-pipe-center", "state": {}, "role": "target"},), ("front-right",), assemblies))
     package.add_scene(ReviewScene("exploded", ({"asset": "gearwright:block/fluid-pipe-center", "state": {"north": "connection", "east": "window", "south": "intake", "down": "sprinkler"}, "pressure": 100, "role": "target"},), ("isometric",), assemblies))
-    return package
+    return finish_workshop(package)
 
 
 def compose_pipe_shape(state: Mapping[str, str], pressure: float = 0) -> dict:
@@ -224,7 +247,10 @@ def compose_pipe_shape(state: Mapping[str, str], pressure: float = 0) -> dict:
         elif attachment == "window":
             part = output_by_suffix["fluid-pipe-window"]
         elif attachment == "sprinkler":
-            part = output_by_suffix["sprinkler-body"] if "sprinkler-body" in output_by_suffix else None
+            part = deepcopy(output_by_suffix["sprinkler-body"])
+            rotor = output_by_suffix["sprinkler-rotor"]
+            part["textures"].update(rotor["textures"])
+            part["elements"].extend(rotor["elements"])
         elif attachment == "intake":
             part = output_by_suffix["fluid-pipe-intake"]
         elif attachment == "flange":

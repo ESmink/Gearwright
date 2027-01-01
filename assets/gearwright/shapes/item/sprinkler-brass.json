@@ -2,22 +2,23 @@
   "textureWidth": 16,
   "textureHeight": 16,
   "textures": {
-    "steel": "game:block/metal/sheet/steel1"
+    "steel": "game:block/metal/sheet/steel1",
+    "journal": "game:block/metal/sheet/tinbronze1",
+    "bore": "gearwright:block/inspection-shadow"
   },
   "elements": [
     {
       "name": "threaded-inlet",
       "from": [
         6.0,
-        12.0,
+        9.0,
         6.0
       ],
       "to": [
         10.0,
-        16.0,
+        13.0,
         10.0
       ],
-      "group": "sprinkler-body",
       "faces": {
         "north": {
           "texture": "#steel"
@@ -42,16 +43,15 @@
     {
       "name": "inlet-collar",
       "from": [
-        5.25,
-        11.0,
-        5.25
+        5.5,
+        8.0,
+        5.5
       ],
       "to": [
-        10.75,
-        12.5,
-        10.75
+        10.5,
+        9.0,
+        10.5
       ],
-      "group": "sprinkler-body",
       "faces": {
         "north": {
           "texture": "#steel"
@@ -76,96 +76,15 @@
     {
       "name": "spindle",
       "from": [
-        7.4,
-        4.0,
-        7.4
+        7.5,
+        4.65,
+        7.5
       ],
       "to": [
-        8.6,
-        12.0,
-        8.6
-      ],
-      "group": "sprinkler-body",
-      "faces": {
-        "north": {
-          "texture": "#steel"
-        },
-        "east": {
-          "texture": "#steel"
-        },
-        "south": {
-          "texture": "#steel"
-        },
-        "west": {
-          "texture": "#steel"
-        },
-        "up": {
-          "texture": "#steel"
-        },
-        "down": {
-          "texture": "#steel"
-        }
-      }
-    },
-    {
-      "name": "left-yoke",
-      "from": [
-        4.0,
-        4.5,
-        6.5
-      ],
-      "to": [
-        5.5,
-        11.5,
-        9.5
-      ],
-      "rotationOrigin": [
-        4.75,
+        8.5,
         8.0,
-        8.0
+        8.5
       ],
-      "rotationZ": -18.0,
-      "group": "sprinkler-body",
-      "faces": {
-        "north": {
-          "texture": "#steel"
-        },
-        "east": {
-          "texture": "#steel"
-        },
-        "south": {
-          "texture": "#steel"
-        },
-        "west": {
-          "texture": "#steel"
-        },
-        "up": {
-          "texture": "#steel"
-        },
-        "down": {
-          "texture": "#steel"
-        }
-      }
-    },
-    {
-      "name": "right-yoke",
-      "from": [
-        10.5,
-        4.5,
-        6.5
-      ],
-      "to": [
-        12.0,
-        11.5,
-        9.5
-      ],
-      "rotationOrigin": [
-        11.25,
-        8.0,
-        8.0
-      ],
-      "rotationZ": 18.0,
-      "group": "sprinkler-body",
       "faces": {
         "north": {
           "texture": "#steel"
@@ -190,16 +109,15 @@
     {
       "name": "distributor",
       "from": [
-        5.25,
-        3.25,
-        5.25
+        5.75,
+        3.95,
+        5.75
       ],
       "to": [
-        10.75,
-        4.5,
-        10.75
+        10.25,
+        4.65,
+        10.25
       ],
-      "group": "sprinkler-body",
       "faces": {
         "north": {
           "texture": "#steel"
@@ -218,90 +136,669 @@
         },
         "down": {
           "texture": "#steel"
-        }
-      }
-    },
-    {
-      "name": "rotor-ns",
-      "from": [
-        7.5,
-        2.5,
-        2.0
-      ],
-      "to": [
-        8.5,
-        3.4,
-        14.0
-      ],
-      "group": "rotor",
-      "faces": {
-        "north": {
-          "texture": "#brass"
-        },
-        "east": {
-          "texture": "#brass"
-        },
-        "south": {
-          "texture": "#brass"
-        },
-        "west": {
-          "texture": "#brass"
-        },
-        "up": {
-          "texture": "#brass"
-        },
-        "down": {
-          "texture": "#brass"
-        }
-      }
-    },
-    {
-      "name": "rotor-ew",
-      "from": [
-        2.0,
-        2.5,
-        7.5
-      ],
-      "to": [
-        14.0,
-        3.4,
-        8.5
-      ],
-      "group": "rotor",
-      "faces": {
-        "north": {
-          "texture": "#brass"
-        },
-        "east": {
-          "texture": "#brass"
-        },
-        "south": {
-          "texture": "#brass"
-        },
-        "west": {
-          "texture": "#brass"
-        },
-        "up": {
-          "texture": "#brass"
-        },
-        "down": {
-          "texture": "#brass"
         }
       }
     },
     {
       "name": "rotor-pin",
       "from": [
+        7.4,
+        3.4,
+        7.4
+      ],
+      "to": [
+        8.6,
+        3.95,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "bush",
+      "from": [
+        8.0,
+        5.0,
+        8.0
+      ],
+      "to": [
+        8.0,
+        5.0,
+        8.0
+      ],
+      "rotationOrigin": [
+        8.0,
+        5.0,
+        8.0
+      ],
+      "rotationX": -90.0,
+      "children": [
+        {
+          "name": "bush-0",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-1",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 45.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-2",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 90.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-3",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 135.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-4",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 180.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-5",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 225.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-6",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 270.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        },
+        {
+          "name": "bush-7",
+          "from": [
+            -0.4100714267,
+            0.49,
+            -0.35
+          ],
+          "to": [
+            0.4100714267,
+            0.99,
+            0.35
+          ],
+          "rotationOrigin": [
+            0,
+            0,
+            0
+          ],
+          "rotationZ": 315.0,
+          "faces": {
+            "north": {
+              "texture": "#journal"
+            },
+            "east": {
+              "texture": "#journal"
+            },
+            "south": {
+              "texture": "#journal"
+            },
+            "west": {
+              "texture": "#journal"
+            },
+            "up": {
+              "texture": "#journal"
+            },
+            "down": {
+              "texture": "#journal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "left-yoke",
+      "from": [
+        5.83,
+        4.54,
+        7.15
+      ],
+      "to": [
+        6.61,
+        8.13,
+        8.85
+      ],
+      "rotationOrigin": [
+        6.22,
+        6.3,
+        8.0
+      ],
+      "rotationZ": 8.0,
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "pivot-left-0",
+      "from": [
+        5.97,
+        4.08,
+        5.61
+      ],
+      "to": [
+        6.47,
+        4.54,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "pivot-left-1",
+      "from": [
+        5.97,
+        8.2,
+        5.36
+      ],
+      "to": [
+        6.47,
+        8.66,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "right-yoke",
+      "from": [
+        9.39,
+        4.54,
+        7.15
+      ],
+      "to": [
+        10.17,
+        8.13,
+        8.85
+      ],
+      "rotationOrigin": [
+        9.78,
+        6.3,
+        8.0
+      ],
+      "rotationZ": -8.0,
+      "faces": {
+        "north": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#steel",
+          "uv": [
+            4.0,
+            1.0,
+            5.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "pivot-right-0",
+      "from": [
+        9.53,
+        4.08,
+        5.61
+      ],
+      "to": [
+        10.03,
+        4.54,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "pivot-right-1",
+      "from": [
+        9.53,
+        8.2,
+        5.36
+      ],
+      "to": [
+        10.03,
+        8.66,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "rotor-hub",
+      "from": [
         7.2,
-        2.0,
+        2.83,
         7.2
       ],
       "to": [
         8.8,
-        4.0,
+        3.4,
         8.8
       ],
-      "group": "sprinkler-body",
+      "group": "rotor",
       "faces": {
         "north": {
           "texture": "#steel"
@@ -320,6 +817,402 @@
         },
         "down": {
           "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "arm-north",
+      "from": [
+        7.65,
+        2.91,
+        3.65
+      ],
+      "to": [
+        8.35,
+        3.32,
+        7.2
+      ],
+      "group": "rotor",
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "arm-south",
+      "from": [
+        7.65,
+        2.91,
+        8.8
+      ],
+      "to": [
+        8.35,
+        3.32,
+        12.35
+      ],
+      "group": "rotor",
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "arm-west",
+      "from": [
+        3.65,
+        2.91,
+        7.65
+      ],
+      "to": [
+        7.2,
+        3.32,
+        8.35
+      ],
+      "group": "rotor",
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "arm-east",
+      "from": [
+        8.8,
+        2.91,
+        7.65
+      ],
+      "to": [
+        12.35,
+        3.32,
+        8.35
+      ],
+      "group": "rotor",
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "nozzle-north",
+      "from": [
+        6.9,
+        2.78,
+        2.6
+      ],
+      "to": [
+        9.1,
+        3.5,
+        3.65
+      ],
+      "rotationOrigin": [
+        8.0,
+        3.14,
+        3.15
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "nozzle-north-orifice",
+      "from": [
+        7.64,
+        2.765,
+        2.97
+      ],
+      "to": [
+        8.36,
+        2.78,
+        3.33
+      ],
+      "rotationOrigin": [
+        8.0,
+        3.14,
+        3.15
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "down": {
+          "texture": "#bore"
+        }
+      }
+    },
+    {
+      "name": "nozzle-south",
+      "from": [
+        6.9,
+        2.78,
+        12.35
+      ],
+      "to": [
+        9.1,
+        3.5,
+        13.4
+      ],
+      "rotationOrigin": [
+        8.0,
+        3.14,
+        12.85
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "nozzle-south-orifice",
+      "from": [
+        7.64,
+        2.765,
+        12.67
+      ],
+      "to": [
+        8.36,
+        2.78,
+        13.03
+      ],
+      "rotationOrigin": [
+        8.0,
+        3.14,
+        12.85
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "down": {
+          "texture": "#bore"
+        }
+      }
+    },
+    {
+      "name": "nozzle-west",
+      "from": [
+        2.6,
+        2.78,
+        6.9
+      ],
+      "to": [
+        3.65,
+        3.5,
+        9.1
+      ],
+      "rotationOrigin": [
+        3.15,
+        3.14,
+        8.0
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "nozzle-west-orifice",
+      "from": [
+        2.97,
+        2.765,
+        7.64
+      ],
+      "to": [
+        3.33,
+        2.78,
+        8.36
+      ],
+      "rotationOrigin": [
+        3.15,
+        3.14,
+        8.0
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "down": {
+          "texture": "#bore"
+        }
+      }
+    },
+    {
+      "name": "nozzle-east",
+      "from": [
+        12.35,
+        2.78,
+        6.9
+      ],
+      "to": [
+        13.4,
+        3.5,
+        9.1
+      ],
+      "rotationOrigin": [
+        12.85,
+        3.14,
+        8.0
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "north": {
+          "texture": "#journal"
+        },
+        "east": {
+          "texture": "#journal"
+        },
+        "south": {
+          "texture": "#journal"
+        },
+        "west": {
+          "texture": "#journal"
+        },
+        "up": {
+          "texture": "#journal"
+        },
+        "down": {
+          "texture": "#journal"
+        }
+      }
+    },
+    {
+      "name": "nozzle-east-orifice",
+      "from": [
+        12.67,
+        2.765,
+        7.64
+      ],
+      "to": [
+        13.03,
+        2.78,
+        8.36
+      ],
+      "rotationOrigin": [
+        12.85,
+        3.14,
+        8.0
+      ],
+      "rotationY": -12.0,
+      "group": "rotor",
+      "faces": {
+        "down": {
+          "texture": "#bore"
         }
       }
     }

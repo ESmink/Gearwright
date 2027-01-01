@@ -27,12 +27,12 @@ actually proceeds, and rate-limit pressure creaks.
 
 ## Cartography Table
 
-The approved D mechanism uses finite original material contacts, with no idle
+The approved D mechanism uses finite material contacts, with no idle
 hum or continuous loop. Arm teeth have short iron/brass seating and softer
 wood/leather bearing detail; the helical cam has a lower, damped loaded contact.
 Clutch handoffs are small dry seats. The stamp is a rounded paper/wood thump
 with a short settling tail, allowed to finish across the following clutch.
-Four independently synthesized variants per action avoid identical repeated
+Four independently composed variants per action avoid identical repeated
 contacts without changing pitch or animation timing.
 
 `CartographyTableSoundController` follows the same authoritative frame and
@@ -48,10 +48,7 @@ with the source at the facing-transformed desk centre. There are at most two
 voices per table and eight loaded table sound banks per client. These short
 recordings represent individual contacts, not constant machinery beds.
 
-Rebuild only these assets with
-`python tools/audio/cartography_sound_assets.py --build`;
-use `--verify` to verify their manifest and decoded waveforms. This
-generator does not rewrite the accepted existing machine recordings.
+The shared audio build regenerates the table alongside the other machines.
 `tests/audio/test_cartography_sounds.py` checks source variation, decoded
 duration, edges, headroom, damping and spectral balance. The C#
 `CartographyAudioFixture` checks live timing, reverse and late work, range,
@@ -81,11 +78,86 @@ Play release and impact only at their authoritative motion boundaries; late
 arrival or re-entering range must not replay an old strike. The impact tail
 may finish while the machine returns to Skeleton.
 
-`python tools/audio/worldspike_sound_assets.py --build` rebuilds only these
-sixteen files; `--verify` checks the manifest, decoded duration and headroom.
-Every variant has a separate material/contact seed, without pitch-shifting
-playback. Current decoded peaks are 0.12–0.18 for controls and hoist, and
-0.52–0.66 for impact. In-game listening remains the final mix check.
+The shared build also checks these sixteen files. Each variant uses different
+recorded material and contact detail. Decoded peaks stay below 0.3 for the
+controls and hoist and below 0.8 for the impact. The ground layer carries
+most of the energy below 500 Hz.
+
+## Workshop music
+
+*The Last Turn* is a two-minute instrumental made with OpenAI Sound. The
+listening revision opens with a 96 BPM clockwork pulse. Wooden cogs and
+short iron gear runs from a separate Sound take mark changes of phrase,
+then slow to a final latch after the strings fall away. The decoded master
+measures about 0.102 RMS with a peak of 0.715. The soundtrack and Resonator
+share one 48 kHz stereo Vorbis file, separate from the machine loops.
+
+`WorkshopMusicTrack` uses the client's normal surface music selection,
+volume and repeat limits. It allows indoor play at any hour in the main
+world. Its starting priority of 1.05 lets it try before ordinary tracks
+with priority 1. Its playback priority stays at 1. It skips active music
+and checks loaded blocks at most once every 15 seconds when eligible.
+Three machines within eight blocks give one chance in ten. Count lines
+of machines along one wall and mixed workshops with ordinary gears,
+transmissions, drives or powered tools. Exclude filler blocks, axles,
+pipes and tubes. After a roll, wait until the engine has played another
+track or five minutes have passed. Native cooldowns and repeat rules
+still apply. The Resonator reads the same file directly from
+`gearwright:tuningcylinder-lastturn` and needs no nearby machinery.
+
+## Workshop sounds
+
+The 2026-12-25 pass adds original Sound recordings of an iron lever and
+stop in a wooden gearbox. The edited source `sources/workshop-catches.wav`
+contains four 160 ms takes each of the throw, return, latch and heavy bolt,
+in that order. The generator selects the corresponding take for each work
+variation. It filters and damps each cut separately before mixing it with
+the existing frame, leather and gear layers at the original contact times.
+No live service or private Sound files are needed to rebuild the effects.
+
+The throw accents the Sender's top stop, Receiver gate closure, Router
+gate, Comparator brake and Worldspike release. The return adds the lighter
+movement on the other stroke and the settling sound of a dropped casting.
+The short latch fits the pump valves, Router preparation, casting gates and
+Cartography Table clutch. Only the bloomery door uses the heavier bolt.
+The first pass left the continuous layers unchanged. The maintainer
+could barely hear a difference during play.
+
+The listening revision uses `sources/mill-gears.wav` from OpenAI Sound.
+The bank holds four 360 ms wooden loads, four 360 ms returns and four
+680 ms iron rolls. Mix different rolling sections through the four-minute
+flywheel and pump recordings. Give the Sender lift, Receiver gate and
+roller feed, and Router turn distinct gear travel within their original
+timings. Pump valve clicks combine a short wooden load with the latch.
+
+The hub, bellows link and steam crank use the two-block contact player at
+up to 0.32 gain. Their two contacts per revolution follow the shaft in
+either direction, with a 240 ms minimum interval. The steam piston reverses
+at a quarter and three quarters of a turn. Only a fitted or integral engine
+plays the stroke. A bare shaft stays quiet. Keep the bellows link out of
+the four-minute air layer so the link stops with the drive. Pump closures
+use up to 0.32 gain scaled by 0.9 for wet checks and 0.55 for dry reversals.
+
+| Source | Trigger |
+| --- | --- |
+| Shaking Table | The server reports washing and the deck reverses at a quarter or three quarters of an axle turn. Wood and wet grit land together. |
+| Process Vat | A pair of paddle passes per turn while stirring a full batch. A resting or finished batch stays quiet. |
+| Clockmaker’s Comparator | A vise seat at frame 12 and brake release at 86. Gear contacts follow the three spindle revolutions between them, including the speed ramps. |
+| Opening bloomery | The door moves during the first 0.6 seconds of heating and feeding. The rake scrapes during the sweep and more softly on return. A bloom hits the anvil only after placement succeeds. |
+| Casting | Taps and gates clack on actual changes. A pour starts once at the receiving mold. The hopper sounds only after taking a hardened casting. |
+| Heating | A quiet fire follows the furnace fuel or active bloomery heat. A firebox or burner bank plays one fire at its service hatch or inlet. Lighting the bank adds a short rush. |
+| Rift machinery | Bearings follow the generator drive. Steam follows the powered fork. The ring sounds on reaching full opening. A breach sounds once on the existing transition to a wreck. |
+
+The deck, paddles and comparator drive use the two-block contact controller
+at gain 0.20. Bearings, steam and fire use the existing bounded loop player.
+Each loop contains 240 seconds of changing material. The other actions use
+the five-block informational range and gain 0.34. Only the breach reaches 20
+blocks at normal gain. Keep the four rupture takes near 0.19 decoded RMS,
+about 6 dB above their original mix. Limit decoded peaks below 0.80 and
+50 ms RMS to 0.43. Play this warning once when the ring ruptures.
+Later waves of rifts do not repeat it. All contact variants have the same duration. No audio
+state is saved. The client tracks visible movement and the server broadcasts
+discrete actions after successful state changes.
 
 ## Accepted feedback (existing machinery)
 
@@ -142,6 +214,14 @@ playback. Current decoded peaks are 0.12–0.18 for controls and hoist, and
   Add independent, quiet 0.22–0.48-second pour accents every 7–14 seconds.
   Keep the sprinkler composition, runtime gains and range unchanged.
 
+- 2026-12-12: Remaster all active mod sounds to remove artificial chirps.
+  Include missing sounds for the previous workshop additions. Replace the
+  pitched contact bank, gate sweeps and bubble oscillators with processed
+  Vintage Story material. Keep the approved irrigation arrangement and apply
+  a light treble cut at matched level. Preserve the existing playback gains,
+  source durations and motion phases. Listen to the decoded assets in matched
+  groups and check the actual mix in game with the maintainer.
+
 Record subsequent feedback here, update the rules in `AGENTS.md`, and adjust
 the relevant sounds, policy constants, and tests together. Listening judgment
 belongs to the maintainer; automated checks establish signal and playback
@@ -171,14 +251,14 @@ These are listening thresholds; they do not add pressure damage.
 
 The Small Flywheel follows its live network speed and eight-spoke phase,
 including coasting on its standalone network. Its four-minute source combines
-diffuse rim air, quiet wooden bearing motion and subdued frame settling.
-The pump bed has leather and iron motion; transmission bearings use sparse,
+diffuse rim air, wooden bearing motion and short rolls of damped iron.
+The pump bed has leather and iron motion. Transmission bearings use sparse,
 soft bearing movement without discrete modal pings. These beds have no fixed pitched hum or independent valve
 or pawl rhythm. Runtime still supplies recurring contacts from live motion.
 
 The Reciprocating Pump reads the same presentation frame as the piston and
-checks. A four-minute dry mechanism bed follows piston travel; existing original
-water/air sources are mixed only for actual intake or delivery throughput.
+checks. A four-minute dry mechanism bed follows piston travel; the shared
+water and air recordings are mixed only for actual intake or delivery throughput.
 Dry-side stroke reversal and wet-check closure produce one softened contact
 cluster, with four variations. A stalled piston fades its mechanical layer;
 actual intake or discharge can keep flowing through an open displayed wet
@@ -229,14 +309,10 @@ replicated mechanism phase, including Sender empty return. It resumes at
 the current phase after a stall or range change and releases on parking or
 unload. It never drives simulation or creates a new saved field.
 
-Air and bellows have overlapping, nonperiodic breaths. Low pressure, throat
-turbulence and a much quieter air edge rise and fall at different points in
-each breath. Bellows add leather movement, wooden-frame contacts and soft
-compression. Water uses changing phrases of many small wet impacts and
-collapsing cavities above a subdued flow bed. Pipe flow uses diffuse liquid
-motion without low pitched cavity sweeps; outlets have scattered splashes;
-sprinklers and irrigators instead use inspected installed
-`survival:sounds/effect/watering-loop.ogg` and
+Air and bellows combine original pressure swells with recorded breaths,
+leather and frame detail. Filtered creek and waterwheel passages overlap
+inside pipes. Outlet water has more open splashes. Sprinklers and irrigators
+use `survival:sounds/effect/watering-loop.ogg` and
 `survival:sounds/effect/water-pour.ogg`. The generator removes rumble and bright
 spray hiss, then composes different excerpts, lengths, overlaps and wet impact
 groups. Sprinklers have crossing ribbons of fine spray; irrigators have
@@ -248,19 +324,20 @@ or a continuous noise floor. All continuous sources contain four minutes
 of actual evolving content, with a soft peak ceiling to keep sparse droplets
 from overwhelming their quieter detail.
 
-Moving mechanisms use damped, inharmonic iron, brass, wood and leather modes.
-A rounded contact force excites the body, short surface grain adds texture,
-and higher resonances decay before the lower body. Small rebounds and frame
-settling follow the contact. Quieter tooth-face and guide motion supports rack
-contacts; Receiver rollers have leather compression and surface detail. Gate
-releases retain gaps. Broadband friction does not carry the whole cycle.
-Each moving mechanism has four recordings with different contact strengths,
-resonances and small timing offsets. A new cycle avoids its previous variation.
-Pausing or temporarily leaving range retains the same variation so the action
-resumes consistently.
+The material bank in `workshop_foley.py` takes short cuts from the installed
+game. Gear faces, the body carrying the load and the stop are separate
+layers. Gate strain uses pieces of a creaking frame. The ratchet keeps a
+short, dry pawl edge. A book closing and turning pages give the stamp its
+paper contact. Stone fragments and heavy metal sit over a low, unpitched
+ground layer for the Worldspike. Every variation changes the recorded detail
+while keeping its mechanical timing.
 
-The build audits clipping, loop seams, short-term loudness, high-frequency
-energy, airflow pressure variation and mechanical spectral flatness. Short
+The build audits clipping, seams, short-term loudness, high-frequency energy,
+airflow variation and contact dynamics. It also measures the share of total
+energy carried by the strongest bin at or above 250 Hz in overlapping 40 ms
+windows. This follows a moving whistle that a full-file spectrum can hide.
+A fraction above 0.18 fails the build. The decoded tests apply a tighter
+limit to recurring contacts that sounded especially pitched. Short
 Vorbis cues use 20 ms pages to retain encoder preroll timing and their full
 decoded duration. Work contacts are clipped at the end of a cue; only loop
 content wraps. All assets are encoded and checked in staging before promotion.
@@ -277,16 +354,35 @@ of pressure or leaving range still releases it.
 `tools/Test-Project.ps1` includes these checks.
 They do not establish how natural or pleasant the result sounds in-game.
 
-For a matched-gain comparison, preserve the previous `sounds/machines` folder
-under `generated/machine-sound-review/current/before/machines` before building,
-then run `python tools/audio/review_machine_sounds.py`. The fixed review folder
-receives separate before/after mechanism and flow/bearing WAV reels, plus a
-timeline listing each cue and playback gain. Reels use the runtime category
-gains without independent loudness normalization. They are optional diagnostics;
-normal play remains the final listening check.
+The two Large Flywheel mounts use the same local bearing loop as the Small
+Flywheel, with six spoke passages per turn. The optional bell is a quieter
+60-block warning. The client follows the rendered shaft below the selected
+RPM and plays one strike when the rocker returns to the skirt in either
+direction. A stopped wheel cannot trigger a strike. The sound fades with
+distance from the bell itself. Other warnings retain their 20-block range.
 
-Rebuild with `tools/audio/Build-MachineSounds.ps1`; it discovers the installed
-game, or accepts `-VintageStoryPath`. `water_sound_sources.py --game-assets`
-audits the two inputs. Their logical references and hashes are recorded in the
-manifest; the source recordings are not copied into the repository. Verification
-of the packaged recordings does not need access to the original game samples.
+`python tools/audio/flywheel_bell.py --build --preview` synthesizes a single
+padded contact and a 2.4-second metal decay with a dominant mode near 423 Hz.
+The preview comes from decoding the shipped Ogg. Check its attack and tail
+by ear. The generator checks the onset, peak, dominant frequency, high band
+and late energy separately because this bell deliberately sustains a note.
+The Guided Roller Clutch stays seated when a branch stalls. Its light rubbing
+and periodic attempts to regain grip make no extra sound. The existing quiet
+bearing loop follows shaft travel.
+
+For a matched-gain comparison, run
+`python tools/audio/review_machine_sounds.py --capture` once before rebuilding.
+It preserves the machine folder under `generated/workshop-audio-review/current/before/`
+and refuses to overwrite an existing baseline. Run the same script without
+arguments after building for matched WAV reels and a cue timeline. The
+`--inspect` option takes the installed assets directory and names relative
+to `survival/sounds/` without the extension. It reports source envelopes and
+exports short listening excerpts. The `--profile` option takes the same
+directory and compares finite cue measurements with the captured baseline.
+
+Rebuild all three catalogs with `tools/audio/Build-MachineSounds.ps1`. The script
+discovers Vintage Story or accepts `-VintageStoryPath`. To rebuild one family
+directly, pass `--build --game-assets <assets-directory>` to that generator.
+Each manifest records the logical source references and hashes it used.
+Verification with `-Verify` needs the audio dependencies and the packaged
+recordings. It does not read the installed sources.
